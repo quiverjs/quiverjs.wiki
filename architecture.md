@@ -35,13 +35,15 @@ streamable.toJson() => Promise<json>
 ## Stream Handler
 
 ```javascript
-streamHandler(args, inputStreamable) => Promise<resultStreamable>
+streamHandler(args, inputStreamable) => 
+  Promise<resultStreamable>
 ```
 
 ## HTTP Handler
 
 ```javascript
-httpHandler(requestHead, requestStreamable) => Promise<[responseHead, responseStreamable]>
+httpHandler(requestHead, requestStreamable) => 
+  Promise<[responseHead, responseStreamable]>
 ```
 
 ## Builder
