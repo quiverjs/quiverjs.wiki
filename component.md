@@ -103,31 +103,33 @@ var routeList = new routeList()
 ## Static Route
 
 ```javascript
-router.addStaticRoute(handlerComponent, String staticPath) =>
-  router
+router.addStaticRoute(handlerComponent, String staticPath) => router
 ```
 
 ## Param Route
 
 ```javascript
-router.addParamRoute(handlerComponent, String paramRoute) =>
-  router
+router.addParamRoute(handlerComponent, String paramRoute) => router
 ```
 
 ## Regex Route
 
 ```javascript
-router.addRegexRoute(handlerComponent, regex, matchFields[]) =>
-  router
+router.addRegexRoute(handlerComponent, regex, matchFields[]) => router
 ```
 
 ## Dynamic Route
 
 ```javascript
-router.addDynamicRoute(handlerComponent, matcher) =>
-  router
+router.addDynamicRoute(handlerComponent, matcher) => router
 
 matcher(String path, args) => Bool matched
+```
+
+## Default Route
+
+```javascript
+router.setDefaultHandler(handlerComponent) => router
 ```
 
 # Filter Components
