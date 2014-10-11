@@ -1,5 +1,5 @@
   - [Home](home)
-  - [Core Libraries](core)
+  - [Core Libraries](core-lib)
   - [Core Components](core-component)
   - [Architecture Constructs](architecture)
   - [Component Types](component-types)
