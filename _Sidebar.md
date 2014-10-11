@@ -2,5 +2,6 @@
   - [Core Libraries](core)
   - [Core Components](core-component)
   - [Architecture Constructs](architecture)
-  - [Component Types](component)
+  - [Component Types](component-types)
+  - [Component System](component-system)
   - [Building Component Library](library)
