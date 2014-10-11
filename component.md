@@ -11,13 +11,23 @@ component.makePrivate(privateTable={}) => Component
 ## Handler Component
 
 ```javascript
-handlerComponent.get handleableBuilder() => handleableBuilder
+handlerComponent.get handleableBuilder() => 
+  handleableBuilder
+
+handlerComponent.addMiddleware(middlewareComponent) => 
+  handlerComponent
+
+handlerComponent.loadHandler(config) => Promise<handler>
 ```
 
 ## Middleware Component
 
 ```javascript
-middlewareComponent.get handleableMiddleware() => handleableMiddleware
+middlewareComponent.get handleableMiddleware() => 
+  handleableMiddleware
+
+middlewareComponent.addMiddleware(middlewareComponent) => 
+  middlewareComponent
 ```
 
 # Handler Components
@@ -80,38 +90,117 @@ handleableBuilder(config) => Promise<handleable>
 
 ## Router
 
+```javascript
+var router = new Router()
+```
+
 ## Route List
+
+```javascript
+var routeList = new routeList()
+```
 
 ## Static Route
 
+```javascript
+router.addStaticRoute(handlerComponent, String staticPath) =>
+  router
+```
+
 ## Param Route
+
+```javascript
+router.addParamRoute(handlerComponent, String paramRoute) =>
+  router
+```
 
 ## Regex Route
 
+```javascript
+router.addRegexRoute(handlerComponent, regex, matchFields[]) =>
+  router
+```
+
 ## Dynamic Route
+
+```javascript
+router.addDynamicRoute(handlerComponent, matcher) =>
+  router
+
+matcher(String path, args) => Bool matched
+```
 
 # Filter Components
 
 ## Stream Filter
 
+```javascript
+streamFilter(config, streamHandler) => Promise<streamHandler>
+```
+
 ## Args Filter
+
+```javascript
+argsFilter(args) => Promise<args>
+```
 
 ## Args Builder Filter
 
+```javascript
+argsBuilderFilter(config) => argsFilter
+```
+
 ## Error Filter
+
+```javascript
+errorFilter(error) => Promise<resultStreamable>
+```
 
 ## Transform Filter
 
+```javascript
+var filter = new TransformFilter(handlerComponent, transformMode)
+```
+
 ## Http Filter
 
+```javascript
+httpFilter(config, httpHandler) => Promise<httpHandler>
+```
+
 ## Handleable Filter
+
+```javascript
+handleableFilter(config, handleable) => Promise<handleable>
+```
 
 # Middleware Components
 
 ## Input Handler Middleware
 
+```javascript
+var middleware = new InputHandlerMiddleware(
+  handlerComponent, String toConfig, options)
+```
+
 ## Config Middleware
+
+```javascript
+configMiddleware(config) => Promise<config>
+```
 
 ## Config Override Middleware
 
+```javascript
+var middleware = new ConfigOverrideMiddleware({
+  key: newValue
+})
+```
+
 ## Config Alias Middleware
+
+```javascript
+var middleware = new ConfigAliasMiddleware({
+  originalKey: 'newKey'
+})
+```
