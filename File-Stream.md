@@ -19,6 +19,8 @@ fileStreamable(filePath) => Promise<streamable>
 ```javascript
 streamable.toFilePath() => Promise<filePath>
 
+streamable.toByteRangeStream(start, end) => Promise<readStream>
+
 streamable.toNodeStream() => Promise<nodeReadStream>
 
 streamable.contentLength => fileSize
@@ -32,4 +34,10 @@ streamable.offMemory => true
 
 ```javascript
 tempFileStreamable(tempPath) => Promise<streamable>
+```
+
+```javascript
+streamable.reusable => false
+
+streamable.tempFile => true
 ```
