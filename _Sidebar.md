@@ -1,4 +1,4 @@
-  - [Home](wiki)
+  - [Home](home)
   - [Core Libraries](core)
   - [Core Components](core-component)
   - [Architecture Constructs](architecture)
