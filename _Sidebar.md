@@ -2,6 +2,7 @@
   - [Core Libraries](core-lib)
   - [Core Components](core-component)
   - [Architecture Constructs](architecture)
+  - [Streamable Conventions](streamable)
   - [Component Types](component-types)
   - [Component System](component-system)
   - [Building Component Library](build-system)
