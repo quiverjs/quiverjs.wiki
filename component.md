@@ -1,22 +1,80 @@
 # Component
 
+```javascript
+component.get id() => Symbol
+```
+
+```javascript
+component.makePrivate(privateTable={}) => Component
+```
+
+## Handler Component
+
+```javascript
+handlerComponent.get handleableBuilder() => handleableBuilder
+```
+
+## Middleware Component
+
+```javascript
+middlewareComponent.get handleableMiddleware() => handleableMiddleware
+```
+
 # Handler Components
 
 ## Simple Handler
 
+```javascript
+simpleHandler(args, InputType input) => Promise<OutputType>
+```
+
 ## Simple Handler Builder
+
+```javascript
+simpleHandlerBuilder(config) => Promise<simpleHandler>
+```
 
 ## Stream Handler
 
+```javascript
+streamHandler(args, inputStreamable) => 
+  Promise<resultStreamable>
+```
+
 ## Stream Handler Builder
+
+```javascript
+streamHandlerBuilder(config) => Promise<streamHandler>
+```
 
 ## Http Handler
 
+```javascript
+httpHandler(requestHead, requestStreamable) =>
+  Promise<[responseHead, responseStreamable]>
+```
+
 ## Http Handler Builder
+
+```javascript
+httpHandlerBuilder(config) => Promise<httpHandler>
+```
 
 ## Handleable
 
-## HandleableBuilder
+```javascript
+handleable = {
+  streamHandler,
+  httpHandler,
+  ...
+}
+```
+
+## Handleable Builder
+
+```javascript
+handleableBuilder(config) => Promise<handleable>
+```
 
 # Router Handler
 
