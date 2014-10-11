@@ -46,6 +46,16 @@ httpHandler(requestHead, requestStreamable) =>
   Promise<[responseHead, responseStreamable]>
 ```
 
+## Handleable
+
+```javascript
+var handleable = {
+  streamHandler,
+  httpHandler,
+  ...
+}
+```
+
 ## Builder
 
 ```javascript
