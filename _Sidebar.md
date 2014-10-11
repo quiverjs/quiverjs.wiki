@@ -5,3 +5,4 @@
   - [Component Types](component-types)
   - [Component System](component-system)
   - [Building Component Library](build-system)
+  - [FAQ](faq)
