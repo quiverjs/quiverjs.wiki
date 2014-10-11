@@ -1,4 +1,4 @@
-  - [API References](api)
+  - [Core Libraries](core)
   - [Architecture Constructs](architecture)
   - [Component Types](component)
   - [Building Component Library](library)
