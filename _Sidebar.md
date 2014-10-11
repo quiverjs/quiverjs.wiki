@@ -4,4 +4,4 @@
   - [Architecture Constructs](architecture)
   - [Component Types](component-types)
   - [Component System](component-system)
-  - [Building Component Library](library)
+  - [Building Component Library](build-system)
