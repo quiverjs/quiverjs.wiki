@@ -1,3 +1,5 @@
+# File Stream
+
 ```bash
 $ npm install quiver-file-stream
 ```
