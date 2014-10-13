@@ -80,6 +80,10 @@ May be added by any user to hint on the content type of the underlying streamabl
 streamable.toText() => Promise<string>
 ```
 
+Gets the string representation of the underlying stream. The underlying raw stream MUST be encoded in UTF8. In the future conversion methods such as `toUTF16Text()` may be added to support texts of other encoding.
+
+The word "text" is used to refer to string representation of a streamable to avoid confusion with manipulation of plain JavaScript strings. In this case naming `streamable.toString()` would clash with the semantics of default `toString()` methods, which return string instead of Promise<string>.
+
 ## toJson()
 
 ```javascript
