@@ -18,12 +18,6 @@ The underlying stream content of a streamable MAY be "opened" multiple times eit
 
 When a streamable is not reusable, it MAY restrict the number of times the `toStream()` and other conversion methods may be called. Once the streamable is opened through one of the restricted methods, the streamable is put into a closed state in which further call to any methods result in rejected promise.
 
-## Adding Attributes to Streamable
-
-User MAY add any method or attribute to a streamable object if it is reusable. The attributes MAY be accessed from any owner that hold reference to the same streamable. User SHOULD NOT add attributes to non-reusable streamable, as they are expected to be disposed after being used once.
-
-It is a common practice to add conversion methods to a reusable stream if they have been parsed from a raw stream.
-
 ## Streamable Methods Invocation
 
 Any method on the streamable MUST NOT depend on the `this` object to be the same as the streamable object. i.e. streamable methods MAY be called as plain function:
@@ -33,6 +27,18 @@ var myToStream = streamable.toStream
 
 myToStream().then(...)
 ```
+
+## Adding Attributes to Streamable
+
+User MAY add any method or attribute to a streamable object if it is reusable. The attributes MAY be accessed from any owner that hold reference to the same streamable. User SHOULD NOT add reusable attributes to a non-reusable streamable, as they are expected to be disposed after being used once.
+
+It is a common practice to add conversion methods to a reusable stream if they have been parsed from a raw stream.
+
+## Attribute Semantics
+
+Streamable attributes is NOT the same as HTTP response headers. Any attribute that may change the way to interpret the underlying stream is PROHIBITED by the standard. For example, a gzip content encoding attribute is prohibited to be applied to streamable, because it force users to interpret the underlying read stream as a compressed stream rather than a raw stream.
+
+Attributes MAY be added to streamable for the purpose of setting metadata about the underlying stream, such as content length and content type. Attributes that contain only HTTP-specific semantics such as cookies is also PROHIBITED.
 
 # Standard Streamable Attributes
 
@@ -50,7 +56,7 @@ Open the underlying read stream of a streamable. If the streamable is reusable, 
 streamable.reusable :: bool
 ```
 
-Indicates whether a streamable is reusable.
+Indicates whether a streamable is reusable. A streamable is said to be reusable if it has truthy value and non-reusable if it has a falsy value.
 
 ## contentLength
 
@@ -58,12 +64,15 @@ Indicates whether a streamable is reusable.
 streamable.contentLength :: int
 ```
 
+Show the content length of the underlying stream if it is known beforehand.
 
 ## contentType
 
 ```javascript
 streamable.contentType :: string
 ```
+
+May be added by any user to hint on the content type of the underlying streamable.
 
 ## toText()
 
