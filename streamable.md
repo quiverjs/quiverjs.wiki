@@ -1,16 +1,18 @@
 # Streamable Conventions
 
+## reusable
+
+```javascript
+streamable.reusable :: bool
+```
+
 ## toStream()
 
 ```javascript
 streamable.toStream() => Promise<readStream>
 ```
 
-## reusable
-
-```javascript
-streamable.reusable :: bool
-```
+Open the underlying read stream of a streamable. If the streamable is reusable, then each call to `toStream()` returns a new readStream object which the caller has exclusive ownership. If the streamable is not reusable, then the streamable may only be opened once and further call to `toStream()` would return a rejected promise.
 
 ## contentLength
 
