@@ -90,11 +90,7 @@ The word "text" is used to refer to string representation of a streamable to avo
 streamable.toJson() => Promise<json>
 ```
 
-## toBuffers()
-
-```javascript
-streamable.toBuffers() => Promise<Buffer[]>
-```
+Gets the JSON representation of the underlying stream. Multiple calls to `toJson()` MUST return different copies of the parsed JSON object. Caller of `toJSON()` MAY modify the returned JSON object, but the changes MUST NOT be reflected back to the underlying stream.
 
 ## toBuffer()
 
@@ -102,11 +98,33 @@ streamable.toBuffers() => Promise<Buffer[]>
 streamable.toBuffer() => Promise<Buffer>
 ```
 
+Raw bytes representation of the underlying stream as a single [Buffer](http://nodejs.org/api/buffer.html) object.
+
+## toBuffers()
+
+```javascript
+streamable.toBuffers() => Promise<Buffer[]>
+```
+
+Array of raw `Buffer` objects that are collected from the underlying raw stream.
+
+## tempFile
+
+```javascript
+streamable.tempFile :: bool
+```
+
+Indicates that the underlying stream comes from a temporary file. The streamable SHOULD NOT be reusable and `toStream()` may be called only ONCE. At the end of streaming the temporary file is expected to be removed automatically.
+
 ## toFilePath()
 
 ```javascript
 streamable.toFilePath() => Promise<string>
 ```
+
+File representation of the underlying stream in the form of file path. This indicates that the same content of the streamable can be read directly from the given file.
+
+If the streamable represents a temporary file, either `toStream()` or `toFilePath()` may be called only ONCE. It is the caller's responsibility to remove the temporary file if `toFilePath()` is called.
 
 ## toByteRangeStream()
 
@@ -130,10 +148,4 @@ streamable.etag :: string
 
 ```javascript
 streamable.offMemory :: bool
-```
-
-## tempFile
-
-```javascript
-streamable.tempFile :: bool
 ```
