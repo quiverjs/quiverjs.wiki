@@ -132,11 +132,15 @@ If the streamable represents a temporary file, either `toStream()` or `toFilePat
 streamable.toByteRangeStream(start, end) => Promise<readStream>
 ```
 
+Indicates the underlying stream may be skipped to a specified range. The range is zero indexed and is EXCLUSIVE of the `end` position. In other words the convention follows the `Array.slice()` method in JavaScript and NOT the `Range` HTTP header.
+
 ## toNodeStream()
 
 ```javascript
 streamable.toNodeStream() => Promise<nodeStream>
 ```
+
+Indicates the underlying stream is converted from a [Node stream](http://nodejs.org/api/stream.html). The raw Node stream may be retrieved for optimized piping with other Node stream sources.
 
 ## etag
 
@@ -144,8 +148,14 @@ streamable.toNodeStream() => Promise<nodeStream>
 streamable.etag :: string
 ```
 
+A unique identifier that represent the content checksum of the underlying stream. Two streamables with the same etag are expected to have the same stream content.
+
 ## offMemory
 
 ```javascript
 streamable.offMemory :: bool
 ```
+
+Indicates that the underlying stream content is not cached in memory and is instead lazily loaded. For instance file streamables only open an underlying file stream when `toStream()` is called. This flag is useful for cases where user want to force cache entire stream content in memory for performance.
+
+The word `offMemory` is used because all attributes is optional and so the default falsy value indicates that reusable streamables are assumed to cache stream content in memory by default.
