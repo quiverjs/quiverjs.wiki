@@ -14,11 +14,13 @@ Any modification to the converted object MUST NOT be reflected back to the under
 
 ## Streamable Reusability
 
+The underlying stream content of a streamable MAY be "opened" multiple times either through the standard `toStream()` method or one of the optional conversion methods. A streamable is said to be _reusable_ if the underlying stream content can be "opened" multiple times.
+
+When a streamable is not reusable, it MAY restrict the number of times the `toStream()` and other conversion methods may be called. Once the streamable is opened through one of the restricted methods, the streamable is put into a closed state in which further call to any methods result in rejected promise.
 
 ## Streamable Methods Invocation
 
 Any method on the streamable MUST NOT depend on the `this` object to be the same as the streamable object. i.e. streamable methods MAY be called as plain function:
-
 
 ```javascript
 var myToStream = streamable.toStream
