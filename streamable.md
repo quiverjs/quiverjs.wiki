@@ -1,10 +1,32 @@
-# Streamable Conventions
+# Streamable
 
-## reusable
+A streamable is a plain object with one compulsory `toStream()` method. Streamable encapsulates an underlying read stream source that can be exposed in multiple ways. The `toStream()` method "opens" the underlying read stream and effectively convert the streamable into a read stream.
+
+## Conversion Methods
+
+Other than `toStream()`, a streamable may also contain any number of optional conversion methods and attributes that represent the same underlying stream in different representation format. For example, a streamable that has a `toText()` method indicates that the streamable has a string representation with the same content as the underlying read stream. 
+
+Users may use these conversion methods as a optimized way to convert the streamable into different representation without parsing. However because the methods may not exist, there must be a fallback way of parsing raw read stream content into the desired representation.
+
+The streamable conversion methods MUST return results that has the same semantics as the underlying read stream. If a conversion method is called multiple times, it MUST return different copy of converted objects. 
+
+Any modification to the converted object MUST NOT be reflected back to the underlying read stream. In other words, the underlying stream content of a streamable MUST be immutable.
+
+## Streamable Reusability
+
+
+## Streamable Methods Invocation
+
+Any method on the streamable MUST NOT depend on the `this` object to be the same as the streamable object. i.e. streamable methods MAY be called as plain function:
+
 
 ```javascript
-streamable.reusable :: bool
+var myToStream = streamable.toStream
+
+myToStream().then(...)
 ```
+
+# Standard Streamable Attributes
 
 ## toStream()
 
@@ -13,6 +35,12 @@ streamable.toStream() => Promise<readStream>
 ```
 
 Open the underlying read stream of a streamable. If the streamable is reusable, then each call to `toStream()` returns a new readStream object which the caller has exclusive ownership. If the streamable is not reusable, then the streamable may only be opened once and further call to `toStream()` would return a rejected promise.
+
+## reusable
+
+```javascript
+streamable.reusable :: bool
+```
 
 ## contentLength
 
