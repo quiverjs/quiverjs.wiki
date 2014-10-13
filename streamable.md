@@ -18,6 +18,12 @@ The underlying stream content of a streamable MAY be "opened" multiple times eit
 
 When a streamable is not reusable, it MAY restrict the number of times the `toStream()` and other conversion methods may be called. Once the streamable is opened through one of the restricted methods, the streamable is put into a closed state in which further call to any methods result in rejected promise.
 
+## Adding Attributes to Streamable
+
+User MAY add any method or attribute to a streamable object if it is reusable. The attributes MAY be accessed from any owner that hold reference to the same streamable. User SHOULD NOT add attributes to non-reusable streamable, as they are expected to be disposed after being used once.
+
+It is a common practice to add conversion methods to a reusable stream if they have been parsed from a raw stream.
+
 ## Streamable Methods Invocation
 
 Any method on the streamable MUST NOT depend on the `this` object to be the same as the streamable object. i.e. streamable methods MAY be called as plain function:
@@ -43,6 +49,8 @@ Open the underlying read stream of a streamable. If the streamable is reusable, 
 ```javascript
 streamable.reusable :: bool
 ```
+
+Indicates whether a streamable is reusable.
 
 ## contentLength
 
