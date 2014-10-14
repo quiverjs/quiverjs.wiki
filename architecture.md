@@ -193,3 +193,14 @@ filter(config, handler) => Promise<handler>
 ```javascript
 middleware(config, builder) => Promise<handler>
 ```
+
+### Filter-Middleware Conversion
+
+```javascript
+var filterToMiddleware = filter =>
+  (config, builder) =>
+    builder(config).then(handler =>
+      filter(config, handler))
+```
+
+### Handleable Middleware
