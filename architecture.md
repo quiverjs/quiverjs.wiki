@@ -31,6 +31,8 @@ If the `closed` value is truthy, it means the reader have finished reading all d
 
 The `read()` method MUST NOT be called again until the promise returned by previous `read()` call has been resolved. Any such call is considered an error and is potentially caused by sharing the read stream with multiple readers.
 
+If the reader do not wish to further consume the read stream, they SHOULD call the `closeRead()` method to signal the writer at the other end to stop writing. `closeRead()` MAY be called while the promise returned from `read()` is not yet resolved. However any promise returned from `read()` before `closeRead()` is called MAY still be resolved with a data result at later time.
+
 ```javascript
 writeStream.prepareWrite() => Promise<{closed}>
 
