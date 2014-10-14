@@ -88,6 +88,10 @@ The full [streamable specification](streamable) is available at a separate [wiki
 
 ## Handler
 
+```javascript
+nodeHandler(request, response)
+```
+
 Quiver has different approach for handler APIs from [Node](http://nodejs.org/api/http.html#http_event_request) and [Express](http://expressjs.com/4x/api.html#middleware.api). The typical way of defining a handler is to create a function that accepts a `request` object and a `response` object, in addition to other parameters such as `next` in Express. There are several problems with this approach that makes it hard to reuse handler functions:
 
   - Handler functions have to return results by writing directly to the `response` object. If user want to extend the handler by altering the results, they have to resort to ugly hacking on the response methods to intercept the write actions.
