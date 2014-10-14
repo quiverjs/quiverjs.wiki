@@ -139,13 +139,22 @@ As http handler returns promises, it can has a fail fast mode of returning simpl
 
 ### Handleable
 
+Handlers in Quiver are just plain functions. Currently there are two types of Quiver handlers, but there may be more handler types defined in the future. To make it easy to identify which handler type is behind a handler function, handlers are often wrapped around a plain object called _handleable_
+
 ```javascript
 var handleable = {
+  // optional
   streamHandler,
   httpHandler,
   ...
 }
 ```
+
+Handleable is a plain object with specific fields containing the actual handler functions. For example, a stream handler would be wrapped into a handleable with a `streamHandler` field pointing to the handler function.
+
+Handleable may contain multiple handler types simultaneously. For example, a handleable may have both the `streamHandler` and `httpHandler` fields defined. That would indicate that the handleable knows how to handle both stream and http requests in similar ways.
+
+Similar to streamable, handleable also provides a simple way to extend features around a handler. For example, a handleable may contain a `urlBuilder()` function that returns a URL that represents a way to access the given handler remotely.
 
 ## Builder
 
