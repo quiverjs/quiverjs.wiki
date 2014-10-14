@@ -82,25 +82,36 @@ streamable.toJson() => Promise<json>
 
 Streamable is a solution to these two problems by acting as a simple wrapper around read streams. A streamable represents an abstract object with an underlying read stream. By calling the `toStream()` method, the streamable expose the underlying read stream for the caller to consume.
 
-Streamable also has a concept of reusability. If a streamable is reusable, `toStream()` MAY be called multiple times with each call returning a separate `readStream` object having the same underlying stream content. However if a streamable is non-reusable, `toStream()` may be called only once and subsequent calls to `toStream()` would result in rejected promise. This provides a simple way to enforce the single ownership requirement of read streams, because if multiple users claim ownership of a non-reusable streamable, then trying to convert the streamable to read stream via `toStream()` would fail and the developer may quickly spot the error.
+Streamable also has a concept of reusability. If a streamable is reusable, `toStream()` MAY be called multiple times with each call returning a separate `readStream` object having the same underlying stream content. However if a streamable is non-reusable, `toStream()` may be called only once and subsequent calls to `toStream()` would result in rejected promise. This effectively provides a simple way to enforce the single ownership requirement of read streams.
 
 The full [streamable specification](streamable) is available at a separate [wiki page](streamable).
 
-## Stream Handler
+## Handler
+
+Quiver has different approach for handler APIs from [Node](http://nodejs.org/api/http.html#http_event_request) and [Express](http://expressjs.com/4x/api.html#middleware.api). The typical way of defining a handler is to create a function that accepts a `request` object and a `response` object, in addition to other parameters such as `next` in Express. There are several problems with this approach that makes it hard to reuse handler functions:
+
+  - Handler functions have to return results by writing directly to the `response` object. If user want to extend the handler by altering the results, they have to resort to ugly hacking on the response methods to intercept the write actions.
+  - The handler has to consider the full HTTP protocol and various ways of dealing with HTTP requests and responses. In most cases application logic is separated from HTTP logic, but the two logic are forced to be mixed in a HTTP handler implementation.
+  - Middleware has no place to store intermediary results to forward to the main handler. As a workaround intermediary results are often stored in the `request` object itself. This makes it hard to understand the `request` object or make a copy of it.
+  - It is hard to consume a handler function other than HTTP request coming from network. The `request` and `response` object are too complicated to create from scratch, and it is hard to interpret the results written into a `response` object.
+  - The semantics of `request` and `response` ownership is not clear. It is too easy to have multiple users to attempt to read from a request or write to a response.
+  - The handler cannot accept or return object representation other than streams. So simple representation such as string and json has to parsed over and over again if the handler is consumed internally.
+
+### Stream Handler
 
 ```javascript
 streamHandler(args, inputStreamable) => 
   Promise<resultStreamable>
 ```
 
-## HTTP Handler
+### HTTP Handler
 
 ```javascript
 httpHandler(requestHead, requestStreamable) => 
   Promise<[responseHead, responseStreamable]>
 ```
 
-## Handleable
+### Handleable
 
 ```javascript
 var handleable = {
