@@ -103,6 +103,8 @@ Quiver has different approach for handler APIs from [Node](http://nodejs.org/api
 
 Quiver solves the problem by defining two types of handlers: stream handler and http handler. The stream handler is suited for majority of application code that do not contain HTTP-related logic. The HTTP handler is used to handle full HTTP request only when necessary. Helper functions are provided to trivially convert a stream handler to http handler, so stream handlers can handle HTTP requests without being concerned of the protocol-specific details.
 
+Quiver handlers are all first class constructs, in the sense that they can be consumed internally just like regular functions. It is common practice for one handler to call another handler internally. In this sense Quiver handlers are more like regular functions with standard signatures, so that they can easily be interoperable with other tools in Quiver.
+
 ### Stream Handler
 
 ```javascript
