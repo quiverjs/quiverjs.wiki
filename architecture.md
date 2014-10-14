@@ -19,6 +19,10 @@ createChannel() => { readStream, writeStream }
 
 A channel constructor is a function that return fresh a readStream/writeStream pair that are interconnected from inside. Anything that is written to the writeStream will be readable from the readStream. The connection between the read stream and the write stream is hidden and inaccessible. Usually a stream constructor would create a channel pair internally and return one of the end point while reading/writing to the other end point.
 
+### Ownership
+
+Stream channels is strictly designed to be single ownership for each of the end point. It is a programming error to attempt to read a read stream by multiple readers, or write a writeStream by multiple writers. Users who wish to expose a read stream to multiple readers may use the [Stream Utilities](quiver-stream-util) library to split a read stream into multiple instances.
+
 ### Read Stream
 
 ```javascript
@@ -57,7 +61,15 @@ At the end of writing, the writer SHOULD call the `closeWrite()` method to signa
 
 Subsequent calls to `write()` is allowed after the write stream is closed. However the data provided will be silently discarded and not delivered to the reader. Calls to `prepareWrite()` after stream is closed will return either result with `closed` value set or with the promise rejected with given closed error.
 
+### Buffer Data
+
+The stream channel itself does not restrict on the type of data allowed to be transferred. However it is common practice to restrict the data type to either string or [Buffer](http://nodejs.org/api/buffer.html). Readers that intend to process raw byte content of a stream SHOULD use the `Buffer.isBuffer()` method to check whether a data is already a Buffer object, and use the Buffer constructor `new Buffer(data)` to wrap around non-Buffer data.
+ 
 ## Streamable
+
+Read streams are great for transferring data between different read/write sources. However they do not serve well as general function arguments due to several reasons. Because Quiver streams are single ownership, it is not clear that by the time a function receive a read stream, whether the same read stream has been claimed ownership by others.
+
+In most cases, functions that accept read streams usually intend to parse the entire stream content into some other representation, such as JSON, before doing the actual processing. In such cases the function become non-optimizable if the caller happen to already have the same object representation of the stream content.
 
 ```javascript
 streamable.toStream() => Promise<readStream>
@@ -65,7 +77,14 @@ streamable.toStream() => Promise<readStream>
 // Optional
 streamable.toText() => Promise<string>
 streamable.toJson() => Promise<json>
+...
 ```
+
+Streamable is a solution to these two problems by acting as a simple wrapper around read streams. A streamable represents an abstract object with an underlying read stream. By calling the `toStream()` method, the streamable expose the underlying read stream for the caller to consume.
+
+Streamable also has a concept of reusability. If a streamable is reusable, `toStream()` MAY be called multiple times with each call returning a separate `readStream` object having the same underlying stream content. However if a streamable is non-reusable, `toStream()` may be called only once and subsequent calls to `toStream()` would result in rejected promise. This provides a simple way to enforce the single ownership requirement of read streams, because if multiple users claim ownership of a non-reusable streamable, then trying to convert the streamable to read stream via `toStream()` would fail and the developer may quickly spot the error.
+
+The full [streamable specification](streamable) is available at a separate [wiki page](streamable).
 
 ## Stream Handler
 
