@@ -203,4 +203,12 @@ var filterToMiddleware = filter =>
       filter(config, handler))
 ```
 
+### Builder-Middleware Combination
+
+```javascript
+var combineBuilderMiddleware = (builder, middleware) =>
+  config =>
+    middleware(config, builder)
+```
+
 ### Handleable Middleware
