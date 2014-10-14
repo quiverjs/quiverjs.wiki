@@ -129,6 +129,14 @@ httpHandler(requestHead, requestStreamable) =>
   Promise<[responseHead, responseStreamable]>
 ```
 
+Http Handler is designed to handle full HTTP requests. Unlike conventional node handlers, Quiver http handler separates the request and response heads from the request and response bodies. The main reason is to separate the logic of handling bodies from the logic of handling headers. 
+
+Rather than writing to a response writer, the http handler also returns the response as a promise containing a two-member array. This allows HTTP middlewares to easily intercept the response results and perform transformations.
+
+Very often HTTP middlewares would want to intercept the body of a request or response and perform stream transformation based on the headers information. For example a compression middleware may want to compress the result stream and set the Content-Encoding header. With Quiver the middleware may simply create a new stream to replace the body streamable while keeping the response/request head.
+
+As http handler returns promises, it can has a fail fast mode of returning simple error rather than set the error as a full HTTP 5XX response. It is a common practice for http handlers to return generic errors which are then intercepted by HTTP middlewares to format the errors as full HTTP responses.
+
 ### Handleable
 
 ```javascript
