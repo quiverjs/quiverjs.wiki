@@ -9,17 +9,27 @@ The main reason Quiver made its own streams is because Node streams are too comp
 
 By contrast, Quiver streams are actually channels that are non-subclass-able. For example to "implement" a "concrete" read stream, one simply create a read/write stream channel pair, write to the write stream from any underlying source, and return the read stream end for caller to consume.
 
+It is technically more correct to refer to Quiver streams as channels and they may be used like a general purpose CSP channel. But we will refer to the channel construct as streams since the purpose is to use it specifically for streaming.
+
 ```javascript
 createChannel() => { readStream, writeStream }
 ```
 
 A channel constructor is a function that return fresh a readStream/writeStream pair that are interconnected from inside. Anything that is written to the writeStream will be readable from the readStream. The connection between the read stream and the write stream is hidden and inaccessible. Usually a stream constructor would create a channel pair internally and return one of the end point while reading/writing to the other end point.
 
+### Read Stream
+
 ```javascript
 readStream.read() => Promise<{closed, data}>
 
 readStream.closeRead(err)
 ```
+
+A read stream is a plain object with two compulsory methods. Calling `read()` will return a promise containing the read result. The read result is an object with either the `closed` or `data` key defined. 
+
+If the `closed` value is truthy, it means the reader have finished reading all data from the read stream. Otherwise the reader can get the read result from `data`. Both `closed` and `data` MUST NOT be set at the same time. i.e. If `closed` is truthy, then `data` MUST be either undefined or null.
+
+The `read()` method MUST NOT be called again until the promise returned by previous `read()` call has been resolved. Any such call is considered an error and is potentially caused by sharing the read stream with multiple readers.
 
 ```javascript
 writeStream.prepareWrite() => Promise<{closed}>
