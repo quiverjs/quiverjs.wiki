@@ -156,11 +156,31 @@ Handleable may contain multiple handler types simultaneously. For example, a han
 
 Similar to streamable, handleable also provides a simple way to extend features around a handler. For example, a handleable may contain a `urlBuilder()` function that returns a URL that represents a way to access the given handler remotely.
 
+### Handler Terminology
+
+To simplify terminology, the term "handler" is used to refer to any kind of Quiver handlers in general. In further sections there are higher order constructs that built on top of handlers. For each handler type there is a corresponding higher order construct of the specific handler type. Higher order constructs are then generalized by building on top of handleables so that they can act on any handler type.
+
 ## Builder
+
+Handler provides a universal interface to handle incoming requests. However before a handler can be defined there are often many configuration dependencies that need to be resolved. For example, a handler may require database access, which in turn require database credentials to connect to a database server.
+
+There is currently no standard solution to manage configuration dependencies. Often configurations are exposed pseudo-globally, and handlers are created synchronously through some custom constructor functions.
 
 ```javascript
 builder(config) => Promise<handler>
 ```
+
+Quiver specifically tackle the dependency management problem by introducing a universal _builder_ construct. The builder is a function that takes in a `config` plain object, and return a promise that contain the constructed handler.
+
+There are few crucial design decisions around the builder construct. First the constructor arguments are consolidated into one single `config` object. This makes it easy to manage builders as a general function without knowing the specific construction parameters. 
+
+The builder also returns promises instead of returning the result synchronously. This allows builder to perform asynchronous operations during the construction, such as connecting to the database server, and resolve the promise only after all operations succeeded. With that any asynchronous errors can be captured as promise rejection, instead of starting a server with broken dependencies.
+
+### Handleable Builder
+
+Because handlers often have external dependencies, it is common to wrap all handlers as builder functions so that they can all be managed in the same way. 
+
+As there are multiple types of handlers, there is also the problem of identifying which handler type a builder function corresponds to. To solve that all builders and handlers are converted into _handleable builders_ so that there is a unified way to manage all different constructs.
 
 ## Filter
 
