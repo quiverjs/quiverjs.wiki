@@ -101,12 +101,24 @@ Quiver has different approach for handler APIs from [Node](http://nodejs.org/api
   - The semantics of `request` and `response` ownership is not clear. It is too easy to have multiple users to attempt to read from a request or write to a response.
   - The handler cannot accept or return object representation other than streams. So simple representation such as string and json has to parsed over and over again if the handler is consumed internally.
 
+Quiver solves the problem by defining two types of handlers: stream handler and http handler. The stream handler is suited for majority of application code that do not contain HTTP-related logic. The HTTP handler is used to handle full HTTP request only when necessary. Helper functions are provided to trivially convert a stream handler to http handler, so stream handlers can handle HTTP requests without being concerned of the protocol-specific details.
+
 ### Stream Handler
 
 ```javascript
 streamHandler(args, inputStreamable) => 
   Promise<resultStreamable>
 ```
+
+A stream handler closely mimics the design of Unix processes. Similar to STDIN, stream handler accepts a input streamable as the standard stream input. Similar to STDOUT, stream handler returns a promise containing a result streamable for caller to read the standard output stream results. 
+
+Similar to command line arguments, stream handler also accepts an `args` plain object as first argument. The main difference is args may contain any JavaScript object in its key-value entries. It is a common practice for middlewares to preprocess some part of incoming requests and set the intermediary results in `args`.
+
+Having stream handler return a streamable (containing read stream) rather than writing results straight to a write stream has several advantages. This makes it trivial for middleware intermediaries to intercept the result stream, do some transformation, and return a different result stream in the final result.
+
+Returning streamable also allows stream handler to have implicit error signaling mechanism through the returned promise. Any error handling the incoming request will result in a rejected promise, which can easily propagate through the promise rejection mechanism. This provides clean separation of errors result from handling incoming requests rather from errors in transferring bytes through streams. For example, the stream handler may return a permission denied error straight as rejected promise, rather than obscuring it as an error when reading the result stream.
+
+By having stream handler accept and return streamables, the stream handler can be used for both processing network requests as well as internal consumption. For example an API handler that return JSON results may return a streamable containing `toJson()` method. With that internal consumer of the handler may convert the streamable directly to JSON without having to go through the penalty of parsing JSON from the raw stream.
 
 ### HTTP Handler
 
