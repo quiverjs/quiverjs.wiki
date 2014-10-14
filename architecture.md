@@ -232,9 +232,30 @@ The implementation might look tedious in trivial cases, but it can be very power
 
 ## Middleware
 
+Filters can easily extend the functionality of a handler, but it can't access the internal states of the handler nor how the handler is constructed. There are cases where a handler builder need some form of dependency injection to obtain external services from `config`. Some handler extensions may also want to alter how the handler is constructed in addition to extending the constructed handler.
+
 ```javascript
 middleware(config, builder) => Promise<handler>
 ```
+
+Middleware is the supertype cousin of filter that extends on a _builder_ instead of a constructed handler. With that a middleware can intercept the config and modify it before passing to the original builder. In addition the middleware can also intercept the handler result returned by the builder and return an extended handler.
+
+There is rarely cases where middlewares would intercept both config and builder results. More often middlewares are used to modify the config before passing it to the builder, while handler extensions are usually done using filters.
+
+### Depdency Injection
+
+With dependency injection, middlewares can often significantly simplify boilerplate handler construction code. In other words most heavyweight configurations are usually done in middleware, while a builder function simply captured ready-to-use config variables and return handler function closure.
+
+```javascript
+var databaseMiddleware = (config, builder) =>
+  createDatabase(config.dbUsername, config.dbPassword)
+  .then(db => {
+    config.db = db
+    return builder(config)
+  })
+```
+
+The above example shows a simple database middleware that extracts out the boilerplate of instantiating database object. It allows the input config to simply specify database credentials. The actual instantiation of the database is then done in the middleware which then injected into `config.db` by the time the builder receives the config.
 
 ### Filter-Middleware Conversion
 
@@ -245,6 +266,8 @@ var filterToMiddleware = filter =>
       filter(config, handler))
 ```
 
+It is trivial to convert a filter into a middleware. A filter is basically just a middleware that does not modify the input config and instead only extends on the result handler.
+
 ### Builder-Middleware Combination
 
 ```javascript
@@ -253,4 +276,16 @@ var combineBuilderMiddleware = (builder, middleware) =>
     middleware(config, builder)
 ```
 
+Given a builder and a middleware, it is trivial to combine the two into a new builder. An important consequence is that by converting all constructs into builders and middlewares, it become trivial to encapsulate very complex constructs arrangements into just a single builder.
+
 ### Handleable Middleware
+
+Same as builders, there is a need to distinguish the handler types of a middleware. Quiver generalize all middleware types into handleable middleware so that they can be handled the same way.
+
+One consequent of this is that it is possible to combine middlewares and builders of different handler types. The handler type incompatibility can only be detected at configuration time. For instance a stream filter would be converted into a handleable middleware that retrieves the `streamHandler` field of the result handleable. If the handleable turns out to be a http handler, the filtering would fail and the middleware would return an error instead.
+
+Note that any handleable middleware can theoretically convert the result handler from one type to another. Therefore it is not possible determine if the handler types are compatible when combining a handleable builder with handleable middleware. Nevertheless, this dynamic nature of handleable can prove to be useful in certain cases and make the trade off worthwhile.
+
+## Conclusion
+
+Builder and middleware are the two most powerful constructs in Quiver. Together with the Quiver [component system](component-system), this allows applications to be written as interconnected handler or middleware components. These components can be connected declaratively, all without having to know the configuration dependencies beforehand. All Quiver components can then be "magically" encapsulated into one handleable builder function.
