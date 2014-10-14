@@ -176,6 +176,20 @@ There are few crucial design decisions around the builder construct. First the c
 
 The builder also returns promises instead of returning the result synchronously. This allows builder to perform asynchronous operations during the construction, such as connecting to the database server, and resolve the promise only after all operations succeeded. With that any asynchronous errors can be captured as promise rejection, instead of starting a server with broken dependencies.
 
+### Closure Construction
+
+It is common to instantiate handlers in Quiver by capturing config variables through function [closures](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures). Closures is a neat way of keeping the config variables private and allow the handler function maintain the dependencies without explicitly storing it in special locations like `this`.
+
+```javascript
+var greetBuilder = config => {
+  var greet = config.greet || 'Hello'
+
+  return (args, streamable) => { ... }
+}
+```
+
+Above is an example of a greet handler that can be configured with custom greet words. The greet config is assigned the greet variable, and the builder then return the handler function that capture the greet variable.
+
 ### Handleable Builder
 
 Because handlers often have external dependencies, it is common to wrap all handlers as builder functions so that they can all be managed in the same way. 
@@ -184,9 +198,37 @@ As there are multiple types of handlers, there is also the problem of identifyin
 
 ## Filter
 
+There are many middleware architectures around that provide ways to extend functionality of a handler. Quiver also has two constructs made for handler extensions - filter and middleware. Filter is a subtype of middleware and middleware is the general construct for handler extensions. But filter has a simpler function signature and is often used for simpler kind of extensions.
+
 ```javascript
 filter(config, handler) => Promise<handler>
 ```
+
+The filter function accepts two arguments, a `config` plain object and a handler function, and return a promise containing a new handler function that wraps around the original handler.
+
+With the wrapping, the filter has full control over the input and output of the original handler. The filter design also makes it easy to intercept both the input and output while keeping states around.
+
+Because handler is just a function closure, it is effectively a black box and a filter has no access to the internal states of the handler. This enforce the encapsulation of the handler and force extension to be done through composition instead of traditional inheritance with shared states.
+
+Other than the original handler, the filter also accepts a config object, which also allow it to have complex configuration dependencies. Returning promises also allow the filter to perform asynchronous operations before extending a handler, or return errors as rejected promises.
+
+The encapsulation of filter also allow the extended handler to be handled as a single object. The filter also gets the guarantee that the original handler it extends remain the same for every incoming request. By contrast in some other middleware designs the downstreams are dynamically provided together with request arguments. This makes it hard to reason about the middleware chains as they might be changed in runtime.
+
+Filters are designed to be even allowed to return a completely different handler from the original handler. It is also possible for filters to issue internal requests to the original handler before deciding how to extend the handler.
+
+
+### Filter Closure
+
+```javascript
+var uppercaseResultFilter = (config, handler) =>
+  (args, inputStreamable) =>
+    handler(args, inputStreamable)
+    .then(resultStreamable => { ... })
+```
+
+Similar to builder, filters extend handlers by creating new handler function closure that capture the original handler variable. The example above is a filter that converts the original handler result to uppercase.
+
+The implementation might look tedious in trivial cases, but it can be very powerful when trying to implement more advanced filters. There are also [helper components](component-types) that allow users to easily define simpler kind of filter constructs. 
 
 ## Middleware
 
