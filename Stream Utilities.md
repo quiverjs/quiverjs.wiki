@@ -11,6 +11,8 @@
   - [Text Conversion](#text-conversion)
     - [`streamToText(readStream)`](#streamtotext)
     - [`streamableToText(streamable)`](#streamabletotext)
+    - [`textToStream(string)`](#texttostream)
+    - [`textToStreamable(string, contentType)`](#texttostreamable)
 
 ## Introduction
 
@@ -77,7 +79,7 @@ textToStream(string) => readStream
 ### textToStreamable()
 
 ```javascript
-textToStreamable(string, contentType) => streamable
+textToStreamable(string, contentType='text/plain') => streamable
 ```
 
 ## Json Conversion
