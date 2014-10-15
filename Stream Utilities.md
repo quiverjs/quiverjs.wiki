@@ -160,11 +160,15 @@ var textStreamable = {
 streamToJson(readStream) => Promise<json>
 ```
 
+Parse the read stream content to json. If the content is not a valid json format, the promise is rejected with error code 400 Bad Request.
+
 ### streamableToJson()
 
 ```javascript
 streamableToJson(streamable) => Promise<json>
 ```
+
+Converts a streamable to json. If the streamable has a `toJson()` method, call that as optimized way to get the json result. Otherwise use `streamableToText()` for optimize convert it into string and `JSON.parse()` the result text. If the streamable if reusable, attach a `toJson()` method to return copy of the same json result for future optimized usage.
 
 ### jsonToStream()
 
