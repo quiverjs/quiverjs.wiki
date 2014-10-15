@@ -1,5 +1,3 @@
-# Core Libraries
-
   - [Error](quiver-error)
   - [Promises](quiver-promise)
   - [Copy](copy)
