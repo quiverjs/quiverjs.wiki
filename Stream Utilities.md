@@ -1,17 +1,19 @@
-## Table of Contents
+# Table of Contents
 
   - [Introduction](#introduction)
   - [createChannel()](#createchannel)
   - [emptyStreamable()](#emptystreamable)
   - [streamToStreamable(readStream)](#streamtostreamable)
 
-## Introduction
+# Introduction
 
 The `quiver-stream-util` package provides common stream utility functions to manipulate and convert Quiver streams. In most simple cases user rarely need to read directly to Quiver streams.
 
 ```bash
 $ npm install quiver-stream-util
 ```
+
+# Stream Construction
 
 ## createChannel()
 
@@ -25,21 +27,27 @@ createChannel() => { readStream, writeStream }
 emptyStreamable() => streamable
 ```
 
+# Streamable Conversion
+
 ## streamToStreamable()
 
 ```javascript
 streamToStreamable(readStream) => streamable
 ```
 
+## reuseStream()
+
 ```javascript
 reuseStream(readStream) => Promise<streamable>
 ```
+
+## reuseStreamable()
 
 ```javascript
 reuseStreamable(streamable) => Promise<streamable>
 ```
 
-## Text Conversion
+# Text Conversion
 
 ```javascript
 streamToText(readStream) => Promise<string>
