@@ -38,7 +38,7 @@
 
 ## Introduction
 
-The `quiver-stream-util` package provides common stream utility functions to manipulate and convert Quiver streams. In most simple cases user rarely need to read directly to Quiver streams.
+The [`quiver-stream-util`](https://github.com/quiverjs/stream-util) package provides common stream utility functions to manipulate and convert Quiver streams. In most simple cases user rarely need to read directly to Quiver streams.
 
 ```bash
 $ npm install quiver-stream-util
@@ -51,6 +51,10 @@ $ npm install quiver-stream-util
 ```javascript
 createChannel() => { readStream, writeStream }
 ```
+
+Creates a readStream-writeStream pair for streaming data. The API for the stream methods is available at the [stream architecture](Architecture-Overview#stream-channel) page.
+
+This is the reference implementation for creating stream channels. The actual code resides on the [`quiver-stream-channel`](https://github.com/quiverjs/stream-channel) package but reexported by `quiver-stream-util` for convenience. Third party implementations may be written as long as the stream APIs conform to the standard.
 
 ### emptyStreamable()
 
