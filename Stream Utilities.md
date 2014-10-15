@@ -193,6 +193,7 @@ var jsonStreamable = {
   reusable: true,
   contentType: 'application/json',
   get contentLength() => Buffer(stringify(json)).length,
+  toJson: () => Promise<copy(json)>
   toText: () => Promise<stringify(json)>,
   toBuffer: () => Promise<Buffer(stringify(json))>,
   toBuffers: () => Promise<[Buffer(stringify(json))]>,
