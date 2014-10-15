@@ -80,6 +80,12 @@ var streamable = {
 tempFileStreamable(tempPath, [fileStats]) => Promise<streamable>
 ```
 
+Creates a file streamable from a temporary file. The streamable takes ownership of the temporary file. If `toStream()` is called, will remove it at the end of streaming. 
+
+If `toFilePath()` is called, the caller takes ownership of the temporary file. The caller MUST check that the `tempFile` attribute is true and therefore is responsible for removing it after consuming the file.
+
+Temp file streamable is non-reusable and its conversion methods can be opened only once. i.e. Once `toStream()` is called any subsequent call to `toFilePath()` will result in rejected promise.
+
 ```javascript
 var tempFileStreamable = {
   reusable: false,
@@ -87,6 +93,7 @@ var tempFileStreamable = {
   offMemory: true,
   etag: lastModified,
   contentLength: fileSize,
+  toStream: () => Promise<readStream>,
   toFilePath: () => Promise<filePath>,
   toByteRangeStream: (start, end) => Promise<readStream>,
   toNodeStream: () => Promise<nodeReadStream>
