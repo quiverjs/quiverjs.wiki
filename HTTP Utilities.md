@@ -1,5 +1,3 @@
-# HTTP
-
 ```bash
 $ npm install quiver-http
 ```
