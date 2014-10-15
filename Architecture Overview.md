@@ -1,6 +1,13 @@
 ## Table of Contents
 
-  - [Stream Channel](#Stream-Channel)
+  - [Stream Channel](#stream-channel)
+  - [Streamable](#streamable)
+  - [Handler](#handler)
+    - [Stream Handler](#stream-handler)
+    - [HTTP Handler](#http-handler)
+    - [Handleable](#handleable)
+  - [Filter](#filter)
+  - [Middleware](#middleware)
 
 ## Stream Channel
 
