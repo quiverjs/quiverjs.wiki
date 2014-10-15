@@ -331,8 +331,20 @@ var nodeStreamable = {
 pipeStream(readStream, writeStream) => Promise<>
 ```
 
+Pipe the content of a read stream to a write stream. Returns a promise that would be fulfilled when the piping completed successfully, or rejected when there are errors occured in either the read or write stream end.
+
 ### pushbackStream()
 
 ```javascript
-pushbackStream(readStream, buffers=[]) => readStream
+pushbackStream(readStream, buffers) => readStream
 ```
+
+Push back buffers to a read stream. The push back implementation is done through composition and may return a new read stream. The original read stream MUST NOT be accessed anymore and future reads MUST be performed on the returned read stream.
+
+### closeStreamable()
+
+```javascript
+closeStreamable(streamable) => Promise<>
+```
+
+Close the underlying stream of a streamable if it is non-reusable. If the streamable is reusable no action will be performed. Owners of streamables MUST close a non-reusable streamable if they do not intend to read from it. Otherwise there can potentially be writers hanging at the write stream end and cause memory leaks.
