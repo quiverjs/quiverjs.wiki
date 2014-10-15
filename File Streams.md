@@ -1,5 +1,7 @@
 ## Table of Contents
 
+  - [`statFile(filePath)`](#statfile)
+  - [`fileExists(filePath)`](#fileexists)
   - [`fileReadStream(filePath)`](#filereadstream)
   - [`fileWriteStream(filePath)`](#filewritestream)
   - [`fileStreamable(filePath)`](#filestreamable)
@@ -12,6 +14,18 @@
 
 ```bash
 $ npm install quiver-file-stream
+```
+
+## statFile()
+
+```javascript
+statFile(filePath) => Promise<fileStats>
+```
+
+## fileExists()
+
+```javascript
+fileExists(filePath) => Promise.bool
 ```
 
 ## fileReadStream()
