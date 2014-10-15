@@ -1,6 +1,7 @@
 ## Table of Contents
 
   - [Introduction](introduction)
+  - [createChannel()](createchannel)
 
 ## Introduction
 
@@ -10,41 +11,19 @@ The `quiver-stream-util` package provides common stream utility functions to man
 $ npm install quiver-stream-util
 ```
 
-## Stream Channel
+## createChannel()
 
 ```javascript
 createChannel() => { readStream, writeStream }
 ```
 
-## Read Stream
-
-```javascript
-readStream.read() => Promise<{closed, data}>
-```
-
-```javascript
-readStream.closeRead(err)
-```
-
-## Write Stream
-
-```javascript
-writeStream.prepareWrite() => Promise<{closed}>
-```
-
-```javascript
-writeStream.write(data)
-```
-
-```javascript
-writeStream.closeWrite(err)
-```
-
-## Streamable
+## emptyStreamable()
 
 ```javascript
 emptyStreamable() => streamable
 ```
+
+## streamToStreamable(readStream)
 
 ```javascript
 streamToStreamable(readStream) => streamable
