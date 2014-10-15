@@ -1,3 +1,7 @@
+## Table of Contents
+
+  - [Stream Channel](#Stream-Channel)
+
 ## Stream Channel
 
 Quiver has its own streams that are different from standard [Node streams](http://nodejs.org/api/stream.html). Rather than comparing with conventional concept of streams, Quiver streams are much more similar to the channel concept in [Communicating Sequential Processes](http://www.wikiwand.com/en/Communicating_sequential_processes) (CSP) and [Go](https://golang.org/doc/effective_go.html#channels).
