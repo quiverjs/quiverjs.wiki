@@ -1,7 +1,7 @@
   - [Home](home)
   - [Core Libraries](core-lib)
   - [Core Components](core-component)
-  - [Architecture Constructs](architecture)
+  - [Architecture Overview](Architecture-Overview)
   - [Streamable Conventions](streamable)
   - [Component Types](component-types)
   - [Component System](component-system)
