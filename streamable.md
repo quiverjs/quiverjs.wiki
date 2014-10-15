@@ -1,5 +1,3 @@
-# Streamable
-
 A streamable is a plain object with one compulsory `toStream()` method. Streamable encapsulates an underlying read stream source that can be exposed in multiple ways. The `toStream()` method "opens" the underlying read stream and effectively convert the streamable into a read stream.
 
 ## Conversion Methods
