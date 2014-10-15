@@ -50,6 +50,8 @@ The optional `fileStats` parameter can be provided to let the function skip call
 fileWriteStream(filePath) => Promise<writeStream>
 ```
 
+Create a file write stream writing to the given file path. The function wraps directly around [`fs.createWriteStream()`](http://nodejs.org/api/fs.html#fs_fs_createwritestream_path_options) and do not check whether the destination is writable.
+
 ## fileStreamable()
 
 ```javascript
