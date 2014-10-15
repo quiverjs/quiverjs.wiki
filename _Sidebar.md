@@ -5,5 +5,5 @@
   - [Streamable](Streamable)
   - [Component Types](Component-Types)
   - [Component System](Component-System)
-  - [Building System](Build-System)
+  - [Build System](Build-System)
   - [FAQ](faq)
