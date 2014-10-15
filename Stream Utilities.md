@@ -1,9 +1,13 @@
 ## Table of Contents
 
   - [Introduction](#introduction)
-  - [createChannel()](#createchannel)
-  - [emptyStreamable()](#emptystreamable)
-  - [streamToStreamable(readStream)](#streamtostreamable)
+  - [Stream Construction](#stream-construction)
+    - [createChannel()](#createchannel)
+    - [emptyStreamable()](#emptystreamable)
+  - [Streamable Conversion](#streamable-conversion)
+    - [streamToStreamable(readStream)](#streamtostreamable)
+    - [reuseStream(readStream)](#reusestream)
+    - [reuseStreamable(streamable)](#reusestreamable)
 
 ## Introduction
 
