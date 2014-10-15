@@ -1,9 +1,9 @@
 ## Table of Contents
 
-  - [Introduction](introduction)
-  - [createChannel()](createChannel)
-  - [emptyStreamable()](emptyStreamable)
-  - [streamToStreamable(readStream)](streamToStreamable)
+  - [Introduction](#introduction)
+  - [createChannel()](#createChannel)
+  - [emptyStreamable()](#emptyStreamable)
+  - [streamToStreamable(readStream)](#streamToStreamable)
 
 ## Introduction
 
