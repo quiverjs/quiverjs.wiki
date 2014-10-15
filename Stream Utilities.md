@@ -1,5 +1,3 @@
-# Stream Utilities
-
 ```bash
 $ npm install quiver-stream-util
 ```
