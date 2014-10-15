@@ -106,6 +106,8 @@ var tempFileStreamable = {
 streamToFile(readStream, filePath) => Promise<>
 ```
 
+Streams the content of a read stream to the given file path. Returns a Promise to indicate the success status of the streaming.
+
 ## streamableToFile()
 
 ```javascript
@@ -114,6 +116,10 @@ streamableToFile(streamable, getTempPath) =>
 
 getTempPath() => Promise?<tempPath>
 ```
+
+Converts a streamable to a file. The return result is a promise containing two-item array. The first result is the file path and the second result indicates whether the file is a temporary file. If `isTemp`is true the caller SHOULD remove the temporary file after processing it.
+
+If the streamable has a `toFilePath()` method, the function will use that as optimization and return the file path from there. Otherwise it would call the provided `getTempPath()` function to generate a temporary file path to write the stream content to. `getTempPath()` may return either immediate or promised value of unique temporary path.
 
 ## toFileStreamable()
 
