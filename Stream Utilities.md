@@ -1,3 +1,11 @@
+## Table of Contents
+
+  - [Introduction](introduction)
+
+## Introduction
+
+The `quiver-stream-util` package provides common stream utility functions to manipulate and convert Quiver streams. In most simple cases user rarely need to read directly to Quiver streams.
+
 ```bash
 $ npm install quiver-stream-util
 ```
