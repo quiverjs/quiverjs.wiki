@@ -297,11 +297,15 @@ var bufferStreamable = {
 nodeToQuiverReadStream(nodeReadStream) => readStream
 ```
 
+Converts a [Node readable stream](http://nodejs.org/api/stream.html#stream_class_stream_readable) to Quiver read stream. The function claims exclusive ownership of the Node read stream, and the stream MUST NOT be in flowing mode.
+
 ### nodeToQuiverWriteStream()
 
 ```javascript
 nodeToQuiverWriteStream(nodeWriteStream) => writeStream
 ```
+
+Converts a [Node writable stream](http://nodejs.org/api/stream.html#stream_class_stream_writable) to a Quiver write stream.
 
 ### nodeReadToStreamable()
 
@@ -309,8 +313,14 @@ nodeToQuiverWriteStream(nodeWriteStream) => writeStream
 nodeReadToStreamable(nodeReadStream) => streamable
 ```
 
+Converts a [Node readable stream](http://nodejs.org/api/stream.html#stream_class_stream_readable) to a non-reusable streamable. The streamable has the optimized `toNodeStream()` method to convert the streamable back to Node stream.
+
 ```javascript
-streamable.toNodeStream() => Promise<nodeReadStream>
+var nodeStreamable = {
+  reusable: true,
+  toStream: () => Promise<readStream>
+  toNodeStream: () => Promise<nodeReadStream>
+}
 ```
 
 ## Misc
