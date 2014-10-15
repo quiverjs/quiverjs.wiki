@@ -1,5 +1,3 @@
-# Errors
-
 ```bash
 $ npm install quiver-error
 ```
