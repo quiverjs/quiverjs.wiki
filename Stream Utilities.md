@@ -13,6 +13,11 @@
     - [`streamableToText(streamable)`](#streamabletotext)
     - [`textToStream(string)`](#texttostream)
     - [`textToStreamable(string, contentType)`](#texttostreamable)
+  - [JSON Conversion](#json-conversion)
+    - [`streamToJson(readStream)`](#streamtojson)
+    - [`streamableToJson(streamable)`](#streamabletojson)
+    - [`jsonToStream(json)`](#jsontostream)
+    - [`jsonToStreamable(json)`](#jsontostreamable)
 
 ## Introduction
 
