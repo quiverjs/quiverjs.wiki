@@ -1,28 +1,48 @@
 ## Table of Contents
 
   - [Introduction](#introduction)
+
   - [Stream Construction](#stream-construction)
     - [`createChannel()`](#createchannel)
     - [`emptyStreamable()`](#emptystreamable)
+
   - [Streamable Conversion](#streamable-conversion)
     - [`streamToStreamable(readStream)`](#streamtostreamable)
     - [`reuseStream(readStream)`](#reusestream)
     - [`reuseStreamable(streamable)`](#reusestreamable)
+
   - [Text Conversion](#text-conversion)
     - [`streamToText(readStream)`](#streamtotext)
     - [`streamableToText(streamable)`](#streamabletotext)
     - [`textToStream(string)`](#texttostream)
     - [`textToStreamable(string, contentType)`](#texttostreamable)
+
   - [JSON Conversion](#json-conversion)
     - [`streamToJson(readStream)`](#streamtojson)
     - [`streamableToJson(streamable)`](#streamabletojson)
     - [`jsonToStream(json)`](#jsontostream)
     - [`jsonToStreamable(json)`](#jsontostreamable)
+
   - [Buffers Conversion](#buffers-conversion)
     - [`streamToBuffers(readStream)`](#streamtobuffers)
     - [`streamableToBuffers(streamable)`](#streamabletobuffers)
     - [`buffersToStream(buffers)`](#bufferstostream)
     - [`buffersToStreamable(buffers)`](#bufferstostreamable)
+
+  - [Buffer Conversion](#buffer-conversion)
+    - [`streamToBuffer(readStream)`](#streamtobuffer)
+    - [`streamableToBuffer(streamable)`](#streamabletobuffer)
+    - [`bufferToStream(buffer)`](#buffertostream)
+    - [`bufferToStreamable(buffer)`](#buffertostreamable)
+
+  - [Node Stream Conversion](#node-stream-conversion)
+    - [`nodeToQuiverReadStream(nodeReadStream)`](#nodetoquiverreadstream)
+    - [`nodeToQuiverWriteStream(nodeWriteStream)`](#nodetoquiverwritestream)
+    - [`nodeReadToStreamable(nodeReadStream)`](#nodereadtostreamable)
+
+  - [Misc](#misc)
+    - [`pipeStream(readStream, writeStream)`](#pipestream)
+    - [`pushbackStream(readStream, buffers)`](#pushbackstream)
 
 ## Introduction
 
@@ -170,7 +190,7 @@ bufferToStream(buffer) => readStream
 bufferToStreamable(buffer) => streamable
 ```
 
-## Node Stream
+## Node Stream Conversion
 
 ### nodeToQuiverReadStream()
 
