@@ -35,6 +35,7 @@
   - [Misc](#misc)
     - [`pipeStream(readStream, writeStream)`](#pipestream)
     - [`pushbackStream(readStream, buffers)`](#pushbackstream)
+    - [`closeStreamable(streamable)`](#closestreamable)
 
 ## Introduction
 
