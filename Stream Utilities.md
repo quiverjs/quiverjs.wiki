@@ -1,7 +1,9 @@
 ## Table of Contents
 
   - [Introduction](introduction)
-  - [createChannel()](createchannel)
+  - [createChannel()](createChannel)
+  - [emptyStreamable()](emptyStreamable)
+  - [streamToStreamable(readStream)](streamToStreamable)
 
 ## Introduction
 
@@ -23,7 +25,7 @@ createChannel() => { readStream, writeStream }
 emptyStreamable() => streamable
 ```
 
-## streamToStreamable(readStream)
+## streamToStreamable()
 
 ```javascript
 streamToStreamable(readStream) => streamable
