@@ -126,3 +126,5 @@ If the streamable has a `toFilePath()` method, the function will use that as opt
 ```javascript
 toFileStreamable(streamable, getTempPath) => Promise<streamable>
 ```
+
+Converts a streamable to a file streamable. If the given streamable already has a `toFilePath()` method, return the same streamable. Otherwise stream the content to a temporary file path and create a temp file streamable from it.
