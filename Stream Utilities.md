@@ -18,6 +18,11 @@
     - [`streamableToJson(streamable)`](#streamabletojson)
     - [`jsonToStream(json)`](#jsontostream)
     - [`jsonToStreamable(json)`](#jsontostreamable)
+  - [Buffers Conversion](#buffers-conversion)
+    - [`streamToBuffers(readStream)`](#streamtobuffers)
+    - [`streamableToBuffers(streamable)`](#streamabletobuffers)
+    - [`buffersToStream(buffers)`](#bufferstostream)
+    - [`buffersToStreamable(buffers)`](#bufferstostreamable)
 
 ## Introduction
 
@@ -87,7 +92,7 @@ textToStream(string) => readStream
 textToStreamable(string, contentType='text/plain') => streamable
 ```
 
-## Json Conversion
+## JSON Conversion
 
 ### streamToJson()
 
