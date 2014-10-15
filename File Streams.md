@@ -58,6 +58,10 @@ Create a file write stream writing to the given file path. The function wraps di
 fileStreamable(filePath, [fileStats]) => Promise<streamable>
 ```
 
+Creates a file streamable from a given file path. The file is expected to permanently exist and the result streamable is reusable. An optional `fileStats` can be provided to save time verifying the file stats.
+
+A file streamable has the following attributes define:
+
 ```javascript
 var streamable = {
   reusable: true,
