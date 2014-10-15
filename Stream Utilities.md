@@ -176,10 +176,28 @@ Converts a streamable to json. If the streamable has a `toJson()` method, call t
 jsonToStream(json) => readStream
 ```
 
+Converts a json to stream using `JSON.stringify()`. The function will throw any error from failure to stringify.
+
 ### jsonToStreamable()
 
 ```javascript
 jsonToStreamable(json) => streamable
+```
+
+Lazily converts a json to streamable. The json is only stringified and cached at the first call to any method/getter other than `toJson()` on the streamable. This is to avoid overhead of eager stringify overhead when the streamable is only consumed internally. One thing to be caution of is that any failure to stringify will only throw error when the streamable is accessed instead of when it is created.
+
+A json streamable has the following attributes:
+
+```javascript
+var jsonStreamable = {
+  reusable: true,
+  contentType: 'application/json',
+  get contentLength() => Buffer(stringify(json)).length,
+  toText: () => Promise<stringify(json)>,
+  toBuffer: () => Promise<Buffer(stringify(json))>,
+  toBuffers: () => Promise<[Buffer(stringify(json))]>,
+  toStream: () => Promise<readStream>
+}
 ```
 
 ## Buffers Conversion
