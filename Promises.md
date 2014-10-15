@@ -1,5 +1,3 @@
-# Promises
-
 ```javascript
 createPromise(constructor) => Promise
 ```
