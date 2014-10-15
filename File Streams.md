@@ -22,11 +22,15 @@ $ npm install quiver-file-stream
 statFile(filePath) => Promise<fileStats>
 ```
 
+Simple wrapper around [`fs.stat()`](http://nodejs.org/api/fs.html#fs_fs_stat_path_callback) to make it return promises.
+
 ## fileExists()
 
 ```javascript
-fileExists(filePath) => Promise.bool
+fileExists(filePath) => Promise<bool>
 ```
+
+Simple wrapper around [`fs.exists()`](http://nodejs.org/api/fs.html#fs_fs_exists_path_callback) to make it return promises.
 
 ## fileReadStream()
 
@@ -34,7 +38,11 @@ fileExists(filePath) => Promise.bool
 fileReadStream(filePath, [fileStats]) => Promise<readStream>
 ```
 
-Opens a file read stream from the given file path. The function will check the file stats to make sure the path contains a valid file. [`fs.stat()`](http://nodejs.org/api/fs.html#fs_fs_stat_path_callback) will be called to obtain the file stats unless an optional `fileStats` is given. The function then creates a node stream using [`fs.createReadStream()`](http://nodejs.org/api/fs.html#fs_fs_createreadstream_path_options) and converts it into Quiver stream.
+Opens a file read stream from the given file path. The function will check the file stats to make sure the path contains a valid file. The function then creates a node stream using [`fs.createReadStream()`](http://nodejs.org/api/fs.html#fs_fs_createreadstream_path_options) and converts it into Quiver stream.
+
+### fileStats Parameter
+
+The optional `fileStats` parameter can be provided to let the function skip calling `statFile()` to get the file stats. `fileStats` may be either an instance of [`fs.Stats`](http://nodejs.org/api/fs.html#fs_class_fs_stats) or a JSON representation of the file stats. A file stats JSON has all method fields such as `isFile()` converted to become attributes of the same name.
 
 ## fileWriteStream()
 
