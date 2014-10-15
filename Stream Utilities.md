@@ -62,6 +62,20 @@ This is the reference implementation for creating stream channels. The actual co
 emptyStreamable() => streamable
 ```
 
+Creates a streamable with empty content. An empty streamable has the following attributes defined:
+
+```javascript
+var emptyStreamable = {
+  reusable: true,
+  contentLength: 0,
+  toStream: () => Promise<emptyStream>,
+  toText: () => Promise<''>,
+  toBuffer: () => Promise<Buffer(0)>
+}
+```
+
+A new streamable is created with each call to `emptyStreamable()`. User SHOULD NOT reuse the same empty streamable in different contexts. This is because middlewares may add extra attributes to streamables for optimization in different contexts.
+
 ## Streamable Conversion
 
 ### streamToStreamable()
