@@ -1,11 +1,11 @@
-# Table of Contents
+## Table of Contents
 
   - [Introduction](#introduction)
   - [createChannel()](#createchannel)
   - [emptyStreamable()](#emptystreamable)
   - [streamToStreamable(readStream)](#streamtostreamable)
 
-# Introduction
+## Introduction
 
 The `quiver-stream-util` package provides common stream utility functions to manipulate and convert Quiver streams. In most simple cases user rarely need to read directly to Quiver streams.
 
@@ -13,53 +13,61 @@ The `quiver-stream-util` package provides common stream utility functions to man
 $ npm install quiver-stream-util
 ```
 
-# Stream Construction
+## Stream Construction
 
-## createChannel()
+### createChannel()
 
 ```javascript
 createChannel() => { readStream, writeStream }
 ```
 
-## emptyStreamable()
+### emptyStreamable()
 
 ```javascript
 emptyStreamable() => streamable
 ```
 
-# Streamable Conversion
+## Streamable Conversion
 
-## streamToStreamable()
+### streamToStreamable()
 
 ```javascript
 streamToStreamable(readStream) => streamable
 ```
 
-## reuseStream()
+### reuseStream()
 
 ```javascript
 reuseStream(readStream) => Promise<streamable>
 ```
 
-## reuseStreamable()
+### reuseStreamable()
 
 ```javascript
 reuseStreamable(streamable) => Promise<streamable>
 ```
 
-# Text Conversion
+## Text Conversion
+
+### streamToText()
 
 ```javascript
 streamToText(readStream) => Promise<string>
 ```
 
+### streamableToText()
+
 ```javascript
 streamableToText(streamable) => Promise<string>
 ```
 
+### textToStream()
+
 ```javascript
 textToStream(string) => readStream
 ```
+
+### textToStreamable()
 
 ```javascript
 textToStreamable(string, contentType) => streamable
@@ -67,17 +75,25 @@ textToStreamable(string, contentType) => streamable
 
 ## Json Conversion
 
+### streamToJson()
+
 ```javascript
 streamToJson(readStream) => Promise<json>
 ```
+
+### streamableToJson()
 
 ```javascript
 streamableToJson(streamable) => Promise<json>
 ```
 
+### jsonToStream()
+
 ```javascript
 jsonToStream(json) => readStream
 ```
+
+### jsonToStreamable()
 
 ```javascript
 jsonToStreamable(json) => streamable
@@ -85,17 +101,25 @@ jsonToStreamable(json) => streamable
 
 ## Buffers Conversion
 
+### streamToBuffers()
+
 ```javascript
 streamToBuffers(readStream) => Promise<Buffer[]>
 ```
+
+### streamableToBuffers()
 
 ```javascript
 streamableToBuffers(streamable) => Promise<Buffer[]>
 ```
 
+### buffersToStream()
+
 ```javascript
 buffersToStream(buffers) => readStream
 ```
+
+### buffersToStreamable()
 
 ```javascript
 buffersToStreamable(buffers) => streamable
@@ -103,45 +127,63 @@ buffersToStreamable(buffers) => streamable
 
 ## Buffer Conversion
 
+### streamToBuffer()
+
 ```javascript
 streamToBuffer(readStream) => Promise<Buffer>
 ```
+
+### streamableToBuffer()
 
 ```javascript
 streamableToBuffer(streamable) => Promise<Buffer>
 ```
 
+### bufferToStream()
+
 ```javascript
 bufferToStream(buffer) => readStream
 ```
+
+### bufferToStreamable()
 
 ```javascript
 bufferToStreamable(buffer) => streamable
 ```
 
-## Pipe Stream
-
-```javascript
-pipeStream(readStream, writeStream) => Promise<>
-```
-
 ## Node Stream
+
+### nodeToQuiverReadStream()
 
 ```javascript
 nodeToQuiverReadStream(nodeReadStream) => readStream
 ```
 
+### nodeToQuiverWriteStream()
+
 ```javascript
 nodeToQuiverWriteStream(nodeWriteStream) => writeStream
 ```
 
+### nodeReadToStreamable()
+
 ```javascript
 nodeReadToStreamable(nodeReadStream) => streamable
+```
 
+```javascript
 streamable.toNodeStream() => Promise<nodeReadStream>
 ```
 
-## Pushback
+## Misc
+
+### pipeStream()
+
+```javascript
+pipeStream(readStream, writeStream) => Promise<>
+```
+
+### pushbackStream()
 
 ```javascript
 pushbackStream(readStream, buffers=[]) => readStream
