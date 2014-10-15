@@ -1,5 +1,3 @@
-# Component
-
 ```javascript
 component.get id() => Symbol
 ```
