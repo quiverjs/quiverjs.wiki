@@ -1,5 +1,3 @@
-# Object Copying
-
 ```bash
 $ npm install quiver-object
 ```
