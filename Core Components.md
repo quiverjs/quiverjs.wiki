@@ -1,5 +1,3 @@
-# Core Components
-
   - [File Component](quiver-file-component)
   - [Cache Component](quiver-cache-component)
   - [Stream Component](quiver-stream-component)
