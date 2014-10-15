@@ -2,15 +2,15 @@
 
   - [Introduction](#introduction)
   - [Stream Construction](#stream-construction)
-    - [createChannel()](#createchannel)
-    - [emptyStreamable()](#emptystreamable)
+    - [`createChannel()`](#createchannel)
+    - [`emptyStreamable()`](#emptystreamable)
   - [Streamable Conversion](#streamable-conversion)
     - [`streamToStreamable(readStream)`](#streamtostreamable)
-    - [reuseStream(readStream)](#reusestream)
-    - [reuseStreamable(streamable)](#reusestreamable)
+    - [`reuseStream(readStream)`](#reusestream)
+    - [`reuseStreamable(streamable)`](#reusestreamable)
   - [Text Conversion](#text-conversion)
-    - [streamToText(readStream)](#streamtotext)
-    - [streamableToText(streamable)](#streamabletotext)
+    - [`streamToText(readStream)`](#streamtotext)
+    - [`streamableToText(streamable)`](#streamabletotext)
 
 ## Introduction
 
