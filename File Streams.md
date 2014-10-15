@@ -20,6 +20,8 @@ $ npm install quiver-file-stream
 fileReadStream(filePath, [fileStats]) => Promise<readStream>
 ```
 
+Opens a file read stream from the given file path. The function will check the file stats to make sure the path contains a valid file. [`fs.stat()`](http://nodejs.org/api/fs.html#fs_fs_stat_path_callback) will be called to obtain the file stats unless an optional `fileStats` is given. The function then creates a node stream using [`fs.createReadStream()`](http://nodejs.org/api/fs.html#fs_fs_createreadstream_path_options) and converts it into Quiver stream.
+
 ## fileWriteStream()
 
 ```javascript
@@ -72,7 +74,8 @@ streamToFile(readStream, filePath) => Promise<>
 ## streamableToFile()
 
 ```javascript
-streamableToFile(streamable, getTempPath) => Promise<[filePath, isTemp]>
+streamableToFile(streamable, getTempPath) => 
+  Promise<[filePath, isTemp]>
 
 getTempPath() => Promise?<tempPath>
 ```
