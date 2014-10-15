@@ -203,28 +203,46 @@ var jsonStreamable = {
 
 ## Buffers Conversion
 
+Clarification: The "buffers" in buffers conversion may NOT be [Buffer](http://nodejs.org/api/buffer.html) instances. Rather they are the raw objects collected from or sent to a read stream.
+
 ### streamToBuffers()
 
 ```javascript
-streamToBuffers(readStream) => Promise<Buffer[]>
+streamToBuffers(readStream) => Promise<data[]>
 ```
+
+Collect all buffer objects from a read stream and return it as an array.
 
 ### streamableToBuffers()
 
 ```javascript
-streamableToBuffers(streamable) => Promise<Buffer[]>
+streamableToBuffers(streamable) => Promise<data[]>
 ```
+
+If the streamable has `toBuffers()` method, use that to return optimized result. Otherwise call `toStream()` to obtain the read stream and use `streamToBuffers()` to collect the buffers. If the streamable is reusable, attach a `toBuffers()` method for future optimized usage.
 
 ### buffersToStream()
 
 ```javascript
-buffersToStream(buffers) => readStream
+buffersToStream(data[]) => readStream
 ```
+
+Converts an array of buffer objects to read stream. This essentially creates a stream channel and immediately write all objects in the array to the write stream, and returning the read stream end.
 
 ### buffersToStreamable()
 
 ```javascript
-buffersToStreamable(buffers) => streamable
+buffersToStreamable(data[]) => streamable
+```
+
+Convert an array of buffer objects into a reusable streamable. The streamable has the optimized `toBuffers()` method which returns a copy of the original buffer array.
+
+```javascript
+var buffersStreamable = {
+  reusable: true,
+  toBuffers: () => Promise<buffers.slice()>
+  toStream: () => Promise<readStream>
+}
 ```
 
 ## Buffer Conversion
@@ -235,11 +253,15 @@ buffersToStreamable(buffers) => streamable
 streamToBuffer(readStream) => Promise<Buffer>
 ```
 
+Collects all buffers from a read stream and convert them into a single Buffer object using [Buffer.concat](http://nodejs.org/api/buffer.html#buffer_class_method_buffer_concat_list_totallength). The buffers are normalized to be Buffer instances before they are concatenated.
+
 ### streamableToBuffer()
 
 ```javascript
 streamableToBuffer(streamable) => Promise<Buffer>
 ```
+
+Convert a streamable to single Buffer object. If the streamable has `toBuffer()` method, use that to return optimized result. If the streamable has `toBuffers()` method, use that to get buffer array and combine them using `Buffer.concat`. In the end if the streamable is reusable, attach a `toBuffer()` method for future optimized usage.
 
 ### bufferToStream()
 
@@ -247,10 +269,24 @@ streamableToBuffer(streamable) => Promise<Buffer>
 bufferToStream(buffer) => readStream
 ```
 
+Converts a single buffer to read stream. The buffer is normalized into Buffer instance if it is not.
+
 ### bufferToStreamable()
 
 ```javascript
 bufferToStreamable(buffer) => streamable
+```
+
+Converts a single buffer to a reusable streamable. The streamable has the following attributes:
+
+```javascript
+var bufferStreamable = {
+  reusable: true,
+  contentLength: buffer.length,
+  toBuffer: () => Promise<buffer>
+  toBuffers: () => Promise<[buffer]>
+  toStream: () => Promise<readStream>
+}
 ```
 
 ## Node Stream Conversion
