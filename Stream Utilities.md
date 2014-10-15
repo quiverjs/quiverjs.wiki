@@ -5,9 +5,12 @@
     - [createChannel()](#createchannel)
     - [emptyStreamable()](#emptystreamable)
   - [Streamable Conversion](#streamable-conversion)
-    - [streamToStreamable(readStream)](#streamtostreamable)
+    - [`streamToStreamable(readStream)`](#streamtostreamable)
     - [reuseStream(readStream)](#reusestream)
     - [reuseStreamable(streamable)](#reusestreamable)
+  - [Text Conversion](#text-conversion)
+    - [streamToText(readStream)](#streamtotext)
+    - [streamableToText(streamable)](#streamabletotext)
 
 ## Introduction
 
