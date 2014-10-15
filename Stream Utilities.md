@@ -54,7 +54,7 @@ createChannel() => { readStream, writeStream }
 
 Creates a readStream-writeStream pair for streaming data. The API for the stream methods is available at the [stream architecture](Architecture-Overview#stream-channel) page.
 
-This is the reference implementation for creating stream channels. The actual code resides on the [`quiver-stream-channel`](https://github.com/quiverjs/stream-channel) package but reexported by `quiver-stream-util` for convenience. Third party implementations may be written as long as the stream APIs conform to the standard.
+This is the reference implementation for creating stream channels. The actual code resides on the [`quiver-stream-channel`](https://github.com/quiverjs/stream-channel) package but re-exported by `quiver-stream-util` for convenience. Third party implementations may be written as long as the stream APIs conform to the standard.
 
 ### emptyStreamable()
 
@@ -65,7 +65,7 @@ emptyStreamable() => streamable
 Creates a streamable with empty content. An empty streamable has the following attributes defined:
 
 ```javascript
-var emptyStreamable = {
+var streamable = {
   reusable: true,
   contentLength: 0,
   toStream: () => Promise<emptyStream>,
@@ -84,11 +84,17 @@ A new streamable is created with each call to `emptyStreamable()`. User SHOULD N
 streamToStreamable(readStream) => streamable
 ```
 
+Wraps a stream into a non-reusable streamable. The result `streamable.toStream()` method may be opened only once and further calls will result in rejected promise.
+
 ### reuseStream()
 
 ```javascript
 reuseStream(readStream) => Promise<streamable>
 ```
+
+Creates a reusable streamable from a read stream. The entire content of the given read stream is eagerly cached in memory. the result `streamable.toStream()` may be called multiple times.
+
+If error occured in the middle of read stream, the `streamable.toStream()` method will be changed to immediately return a rejected promise. Any call to `streamable.toStream()` prior to the error first occured will continue to receive data until the exact position of the read stream error.
 
 ### reuseStreamable()
 
@@ -96,7 +102,11 @@ reuseStream(readStream) => Promise<streamable>
 reuseStreamable(streamable) => Promise<streamable>
 ```
 
+If the given streamable is already reusable, return the same streamable. Otherwise converts a non-reusable streamable into a reusable streamable. The reusable streamable will be different object from the original non-reusable streamable.
+
 ## Text Conversion
+
+In Quiver the term "text" is used over "string" to specifically refer to streams containing string content. This is to avoid confusion and ambiguous methods such as `toString()`.
 
 ### streamToText()
 
@@ -104,11 +114,15 @@ reuseStreamable(streamable) => Promise<streamable>
 streamToText(readStream) => Promise<string>
 ```
 
+Gather all content in a read stream and convert it to string. The conversion is done in UTF8 encoding and is safe for Unicode characters.
+
 ### streamableToText()
 
 ```javascript
 streamableToText(streamable) => Promise<string>
 ```
+
+Converts a streamable to string. If the streamable has a `toText()` method, use it as optimized way of getting the text result. Otherwise get the read stream from `toStream()` and perform conversion from there. At the end of success conversion, if the streamable is reusable then attach a `toText()` method to it for future optimized usage.
 
 ### textToStream()
 
@@ -116,10 +130,26 @@ streamableToText(streamable) => Promise<string>
 textToStream(string) => readStream
 ```
 
+Converts a string to a read stream encoded in UTF8.
+
 ### textToStreamable()
 
 ```javascript
 textToStreamable(string, contentType='text/plain') => streamable
+```
+
+Converts a string to a reusable streamable. The content type of the streamable can be customized through a second optional parameter. The result streamable has the following attributes defined:
+
+```javascript
+var textStreamable = {
+  reusable: true,
+  contentLength: Buffer(string).length,
+  contentType: 'text/plain',
+  toText: () => Promise<string>,
+  toBuffer: () => Promise<Buffer(string)>,
+  toBuffers: () => Promise<[Buffer(string)]>,
+  toStream: () => Promise<readStream>
+}
 ```
 
 ## JSON Conversion
