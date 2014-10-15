@@ -1,36 +1,46 @@
+## Table of Contents
+  - [`fileReadStream(filePath)`](#filereadstream)
+  - [`fileWriteStream(filePath)`](#filewritestream)
+  - [`fileStreamable(filePath)`](#filestreamable)
+  - [`tempFileStreamable(tempPath)`](#tempfilestreamable)
+
+## Introduction
+
 ```bash
 $ npm install quiver-file-stream
 ```
 
-## File Streams
+## fileReadStream()
 
 ```javascript
 fileReadStream(filePath) => Promise<readStream>
+```
 
+## fileWriteStream()
+
+```javascript
 fileWriteStream(filePath) => Promise<writeStream>
 ```
 
-## File Streamable
+## fileStreamable()
 
 ```javascript
 fileStreamable(filePath) => Promise<streamable>
 ```
 
 ```javascript
-streamable.toFilePath() => Promise<filePath>
-
-streamable.toByteRangeStream(start, end) => Promise<readStream>
-
-streamable.toNodeStream() => Promise<nodeReadStream>
-
-streamable.contentLength => fileSize
-
-streamable.reusable => true
-
-streamable.offMemory => true
+var streamable = {
+  reusable: true,
+  offMemory: true,
+  etag: lastModified,
+  contentLength: fileSize,
+  toFilePath: () => Promise<filePath>,
+  toByteRangeStream: (start, end) => Promise<readStream>,
+  toNodeStream: () => Promise<nodeReadStream>
+}
 ```
 
-## Temp File Streamable
+## tempFileStreamable()
 
 ```javascript
 tempFileStreamable(tempPath) => Promise<streamable>
