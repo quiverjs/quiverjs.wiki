@@ -47,7 +47,14 @@ tempFileStreamable(tempPath) => Promise<streamable>
 ```
 
 ```javascript
-streamable.reusable => false
-
-streamable.tempFile => true
+var tempFileStreamable = {
+  reusable: false,
+  tempFile: true,
+  offMemory: true,
+  etag: lastModified,
+  contentLength: fileSize,
+  toFilePath: () => Promise<filePath>,
+  toByteRangeStream: (start, end) => Promise<readStream>,
+  toNodeStream: () => Promise<nodeReadStream>
+}
 ```
