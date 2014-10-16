@@ -1,5 +1,18 @@
+# Table of Contents
+
+  - [Abstract Base Classes](#abstract-base-classes)
+    - [Component](#component)
+    - [Handler Component](#handler-component)
+    - [Middleware Component](#middleware-component)
+  - [Handler Components](#handler-components)
+    - [Simple Handler](#simple-handler)
+
+# Abstract Base Classes
+
+## Component
+
 ```javascript
-component.get id() => Symbol
+component.id :: Symbol
 ```
 
 ```javascript
@@ -9,12 +22,15 @@ component.makePrivate(privateTable={}) => Component
 ## Handler Component
 
 ```javascript
-handlerComponent.get handleableBuilder() => 
-  handleableBuilder
+handlerComponent.handleableBuilder :: handleableBuilder
+```
 
+```javascript
 handlerComponent.addMiddleware(middlewareComponent) => 
   handlerComponent
+```
 
+```javascript
 handlerComponent.loadHandler(config) => Promise<handler>
 ```
 
