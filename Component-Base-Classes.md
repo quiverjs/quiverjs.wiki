@@ -5,6 +5,8 @@ class Component {
   get id() => Symbol
 
   makePrivate(privateTable={}) => Component
+
+  privatize(privateInstance, privateTable)
 }
 ```
 
@@ -12,7 +14,7 @@ class Component {
 
 ```javascript
 class HandlerComponent extends Component {
-  get handleableBuilder()
+  abstract get handleableBuilder()
 
   loadHandler(config) => Promise<handler>
 }
@@ -22,6 +24,30 @@ class HandlerComponent extends Component {
 
 ```javascript
 class MiddlewareComponent extends Component {
+  abstract get handleableMiddleware()
+}
+```
+
+## Extensible Handler
+
+```javascript
+class ExtensibleHandler extends HandlerComponent {
+  abstract get mainHandleableBuilder()
+
+  addMiddleware(middlewareComponent) => this
+
+  get handleableBuilder()
+}
+```
+
+## Extensible Middleware
+
+```javascript
+class ExtensibleMiddleware extends MiddlewareComponent {
+  abstract get mainHandleableMiddleware()
+
+  addMiddleware(middlewareComponent) => this
+
   get handleableMiddleware()
 }
 ```
