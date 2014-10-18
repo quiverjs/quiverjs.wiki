@@ -13,6 +13,8 @@ class Component {
 ```javascript
 class HandlerComponent extends Component {
   get handleableBuilder()
+
+  loadHandler(config) => Promise<handler>
 }
 ```
 
