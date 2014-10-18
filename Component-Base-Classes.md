@@ -3,6 +3,8 @@
 ```javascript
 class Component {
   get id() => Symbol
+
+  makePrivate(privateTable={}) => Component
 }
 ```
 
