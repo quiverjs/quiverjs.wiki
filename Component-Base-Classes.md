@@ -4,6 +4,8 @@
 class Component {
   get id() => Symbol
 
+  get subComponents() => Object
+
   makePrivate(privateTable={}) => Component
 
   privatize(privateInstance, privateTable)
