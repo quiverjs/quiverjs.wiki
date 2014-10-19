@@ -33,7 +33,7 @@ The `StreamHandler` component is constructed from an [unnormalized](Component-Sy
 streamHandler(streamHandlerFunc) => ExtensibleHandler
 ```
 
-The `streamHandler()` [component definer function](Component-System#component-definer), not to be confused with [stream handler function](Architecture-Overview#stream-handler), wraps around the constructor of `StreamHandler` and returns a new component instance.
+The `streamHandler()` [component definer function](Component-System#component-definer), not to be confused with [stream handler function](Architecture-Overview#stream-handler), wraps around the constructor of `StreamHandler` and returns a new component instance. From caller perspective, the returned component from `streamHandler()` SHOULD NOT be assumed to be instance of `StreamHandler`, but instead a generic `ExtensibleHandler` instance.
 
 ### Example
 
