@@ -2,23 +2,23 @@
 
 ```javascript
 class Component {
-  get id() => Symbol
+  id :: Symbol
+
+  subComponents :: Object
 
   makePrivate(privateTable={}) => Component
 
   privatize(privateInstance, privateTable)
-
-  get subComponents() => Object
 }
 ```
 
-### Component.prototype.get id()
+### component.id
 
-### Component.prototype.makePrivate()
+### component.subComponents
 
-### Component.prototype.privatize()
+### component.makePrivate()
 
-### Component.prototype.get subComponents()
+### component.privatize()
 
 ## Handler Component
 
@@ -27,12 +27,16 @@ class HandlerComponent extends Component {
   abstract get handleableBuilder()
 
   loadHandler(config) => Promise<handler>
+
+  handlerLoader :: handleableLoader
 }
 ```
 
-### HandlerComponent.prototype.get handleableBuilder()
+### handlerComponent.handleableBuilder
 
-### HandlerComponent.prototype.loadHandler()
+### handlerComponent.loadHandler
+
+### handlerComponent.handlerLoader
 
 ## Middleware Component
 
