@@ -4,7 +4,7 @@
 function simpleHandlerFunc(args, body :: InputType) => 
   Promise?<OutputType>
 
-class SimpleHandler extends... HandlerComponent {
+class SimpleHandler extends... ExtensibleHandler {
   constructor(simpleHandlerFunc, 
     inputType, outputType, options={})
 
