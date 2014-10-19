@@ -12,6 +12,14 @@ class Component {
 }
 ```
 
+### Component.prototype.get id()
+
+### Component.prototype.get subComponents()
+
+### Component.prototype.makePrivate()
+
+### Component.prototype.privatize()
+
 ## Handler Component
 
 ```javascript
