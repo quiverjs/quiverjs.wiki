@@ -110,6 +110,16 @@ simpleHandler(simpleHandlerFunc, inputType, outputType) =>
   ExtensibleHandler
 ```
 
+### Example
+
+```javascript
+import { simpleHandler } from 'quiver-component'
+
+var hello = simpleHandler(
+  (args, name) => 'Hello, ' + name,
+  'text', 'text')
+```
+
 ## Simple Handler Builder
 
 ```javascript
