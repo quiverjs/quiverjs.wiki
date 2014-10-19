@@ -4,21 +4,21 @@
 class Component {
   get id() => Symbol
 
-  get subComponents() => Object
-
   makePrivate(privateTable={}) => Component
 
   privatize(privateInstance, privateTable)
+
+  get subComponents() => Object
 }
 ```
 
 ### Component.prototype.get id()
 
-### Component.prototype.get subComponents()
-
 ### Component.prototype.makePrivate()
 
 ### Component.prototype.privatize()
+
+### Component.prototype.get subComponents()
 
 ## Handler Component
 
@@ -29,6 +29,10 @@ class HandlerComponent extends Component {
   loadHandler(config) => Promise<handler>
 }
 ```
+
+### HandlerComponent.prototype.get handleableBuilder()
+
+### HandlerComponent.prototype.loadHandler()
 
 ## Middleware Component
 
