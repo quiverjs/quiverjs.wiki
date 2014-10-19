@@ -36,6 +36,6 @@ class SimpleHandlerBuilder extends... ExtensibleHandler {
 
 
 ```javascript
-simpleHandlerBuilder(simpleHandlerBuilderFunc, inputType, outputType) => 
-  HandlerComponent
+simpleHandlerBuilder(simpleHandlerBuilderFunc, 
+  inputType, outputType) => HandlerComponent
 ```
