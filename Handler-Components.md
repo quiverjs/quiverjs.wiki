@@ -1,3 +1,7 @@
+## Table of Contents
+
+  - [Simple Handler](#simple-handler)
+
 ## Simple Handler
 
 ```javascript
