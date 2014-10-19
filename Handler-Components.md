@@ -20,6 +20,8 @@ simpleHandler(simpleHandlerFunc, inputType, outputType) =>
   HandlerComponent
 ```
 
+### Simple Handler Builder
+
 ```javascript
 simpleHandlerBuilderFunc(config) => simpleHandlerFunc
 ```
