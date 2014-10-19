@@ -24,7 +24,7 @@ Quiver name the construction functions the same as the component classes except 
 ```javascript
 class StreamHandler { ... }
 
-// Strictly should have been called makeStreamHandler()
+// Strictly should have been called makeStreamHandlerComponent()
 streamHandler(...) => StreamHandler
 ```
 
