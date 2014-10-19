@@ -71,7 +71,7 @@ streamHandlerBuilder(streamHandlerBuilderFunc) => ExtensibleHandler
 
 ## Simple Handler
 
-In many cases
+In many cases a stream handler implementation might just return basic types that do not require the complicated [stream manipulation](Architecture-Overview#stream-channel) features in Quiver. For these simple cases Quiver provides the `SimpleHandler` component to reduce the boilerplate of stream handler functions and give more focus on application logic.
 
 ```javascript
 simpleHandlerFunc(args, body :: InputType) => 
@@ -81,12 +81,14 @@ simpleHandlerFunc(args, body :: InputType) =>
 ```javascript
 class SimpleHandler extends... StreamHandler {
   constructor(simpleHandlerFunc, 
-    inputType, outputType, options={})
+    inputType :: string, outputType :: string, options={})
 
   get handlerLoader :: simpleHandlerLoader(
     inputType, outputType)
 }
 ```
+
+The `SimpleHandler` component accepts a custom handler function and two additional string parameters to define what kind of input streams the handler function expects. The component then generates a stream handler that implicitly use the [stream utilities](Stream-Utilities) conversion functions to convert input streamables to the custom simple type, and convert the custom result returned into a streamable.
 
 ### Simple Types
 
