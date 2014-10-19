@@ -7,6 +7,9 @@ function simpleHandlerFunc(args, body :: InputType) =>
 class SimpleHandler extends... HandlerComponent {
   constructor(simpleHandlerFunc, 
     inputType, outputType, options={})
+
+  handlerLoader :: simpleHandlerLoader(
+    inputType, outputType)
 }
 
 simpleHandler(simpleHandlerFunc, inputType, outputType) => 
