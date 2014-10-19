@@ -22,16 +22,21 @@ Quiver name the construction functions the same as the component classes except 
 ### Example
 
 ```javascript
+// Strictly should be called StreamHandlerComponent
 class StreamHandler { ... }
 
-// Strictly should have been called makeStreamHandlerComponent()
+// Strictly should be called makeStreamHandlerComponent()
 streamHandler(...) => StreamHandler
 ```
+
+As an example, the stream handler component is called `StreamHandler` rather than `StreamHandlerComponent`. Corresponds to that the `quiver-component` library exports the `streamHandler()` function that is really a constructor function that has the same signature as the `StreamHandler` constructor.
 
 ```
 // At architecture level streamHandler is referred to this function
 streamHandlerFunc(args, streamable) => Promise<streamable>
 ```
+
+This can potentially be confused with the actual [streamHandler](Architecture-Overview#stream-handler) architecture construct. In ambiguous context, the architecture constructs are postfixed with `Func` to indicate that they are the actual functions that are passed to the constructor.
 
 ## Denormalized Architecture Constructs
 
