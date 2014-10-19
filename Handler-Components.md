@@ -1,11 +1,14 @@
-## Stream Handler
+## Simple Handler
 
 ```javascript
-function simpleHandlerFunc(args, body :: InputType) => Promise?<OutputType>
+function simpleHandlerFunc(args, body :: InputType) => 
+  Promise?<OutputType>
 
-class SimpleHandler {
-  constructor(simpleHandlerFunc, inputType, outputType, options={})
+class SimpleHandler extends... HandlerComponent {
+  constructor(simpleHandlerFunc, 
+    inputType, outputType, options={})
 }
 
-simpleHandler(simpleHandlerFunc, inputType, outputType) => SimpleHandler
+simpleHandler(simpleHandlerFunc, inputType, outputType) => 
+  SimpleHandler
 ```
