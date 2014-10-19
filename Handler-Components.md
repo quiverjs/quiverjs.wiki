@@ -101,3 +101,19 @@ class HttpHandler extends... ExtensibleHandler {
 ```javascript
 httpHandler(httpHandlerFunc) => ExtensibleHandler
 ```
+
+## Http Handler Builder
+
+```javascript
+httpHandlerBuilderFunc(config) => Promise?<httpHandlerFunc>
+```
+
+```javascript
+class HttpHandlerBuilder extends... ExtensibleHandler {
+  constructor(httpHandlerBuilderFunc, options={})
+}
+```
+
+```javascript
+httpHandlerBuilder(httpHandlerBuilderFunc) => ExtensibleHandler
+```
