@@ -1,9 +1,14 @@
 ## Table of Contents
 
+  - [Introduction](#introduction)
   - [Stream Handler](#stream-handler)
   - [Simple Handler](#simple-handler)
   - [Http Handler](#http-handler)
   - [Handleable](#handleable)
+
+## Introduction
+
+
 
 ## Stream Handler
 
@@ -22,6 +27,15 @@ class StreamHandler extends... ExtensibleHandler {
 
 ```javascript
 streamHandler(streamHandlerFunc) => ExtensibleHandler
+```
+
+### Example
+
+```javascript
+import { streamHandler } from 'quiver-component'
+
+var myHandlerComponent = streamHandler(
+  (args, streamable) => { ... })
 ```
 
 ## Stream Handler Builder
