@@ -6,7 +6,7 @@ $ npm install quiver-component
 
 ## Component Constructs
 
-  - [Component Base Classes](Component-Base-Classes)
+  - [Base Components](Base-Components)
   - [Handler Components](Handler-Components)
   - [Filter Components](Filter-Components)
   - [Middleware Components](Middleware-Components)
