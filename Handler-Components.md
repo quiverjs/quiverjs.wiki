@@ -117,6 +117,10 @@ To avoid ambiguity, the term "text" is used to refer to string content of stream
 
 #### html
 
+The `html` simple type is almost the same as the `text` simple type, except when used as output type the result streamable will have its content type attribute as 'text/html' instead of 'text/plain'.
+
+Note that the `html` simple type DO NOT parse the HTML content into DOM, and MAY contain invalid HTML.
+
 #### json
 
 #### stream
@@ -136,7 +140,7 @@ simpleHandler(simpleHandlerFunc, inputType, outputType) =>
 import { simpleHandler } from 'quiver-component'
 
 var hello = simpleHandler(
-  (args, name) => 'Hello, <b>' + name + '</b>,
+  (args, name) => 'Hello, <b>' + name + '</b>',
   'text', 'html')
 ```
 
