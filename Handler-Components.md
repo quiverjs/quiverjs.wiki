@@ -1,7 +1,7 @@
 ## Simple Handler
 
 ```javascript
-function simpleHandlerFunc(args, body :: InputType) => 
+simpleHandlerFunc(args, body :: InputType) => 
   Promise?<OutputType>
 ```
 
@@ -17,5 +17,25 @@ class SimpleHandler extends... ExtensibleHandler {
 
 ```javascript
 simpleHandler(simpleHandlerFunc, inputType, outputType) => 
-  SimpleHandler
+  HandlerComponent
+```
+
+```javascript
+simpleHandlerBuilderFunc(config) => simpleHandlerFunc
+```
+
+```javascript
+class SimpleHandlerBuilder extends... ExtensibleHandler {
+  constructor(simpleHandlerBuilderFunc, 
+    inputType, outputType, options={})
+
+  handlerLoader :: simpleHandlerLoader(
+    inputType, outputType)
+}
+```
+
+
+```javascript
+simpleHandlerBuilder(simpleHandlerBuilderFunc, inputType, outputType) => 
+  HandlerComponent
 ```
