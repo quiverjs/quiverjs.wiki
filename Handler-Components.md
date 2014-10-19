@@ -150,6 +150,8 @@ var hello = simpleHandler(
   'text', 'html')
 ```
 
+The example above shows a simple handler component defined with handler function that converts its input type into string and returns a string containing HTML code.
+
 ## Simple Handler Builder
 
 ```javascript
