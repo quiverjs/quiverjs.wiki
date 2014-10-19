@@ -19,15 +19,25 @@ streamFilterFunc(config, streamHandler) =>
   Promise?<streamHandlerFunc>
 ```
 
+```javascript
+class StreamFilter extends... ExtensibleMiddleware {
+  constructor(streamFilterFunc, options={})
+}
+```
+
+```javascript
+streamFilter(streamFilterFunc) => ExtensibleMiddleware
+```
+
 ## Args Filter
 
 ```javascript
-argsHandler(args) => Promise?<args?>
+argsHandlerFunc(args) => Promise?<args?>
 ```
 
 ```javascript
 class ArgsFilter extends... StreamFilter {
-  constructor(argsHandler, options={})
+  constructor(argsHandlerFunc, options={})
 }
 ```
 
@@ -39,16 +49,24 @@ var argsFilterToStreamFilter = argsHandler =>
       handler(newArgs, streamable))
 ```
 
+```javascript
+argsFilter(argsHandlerFunc) => ExtensibleMiddleware
+```
+
 ## Args Builder Filter
 
 ```javascript
-argsBuilder(config) => Promise?<argsHandler>
+argsBuilderFunc(config) => Promise?<argsHandlerFunc>
 ```
 
 ```javascript
 class ArgsBuilderFilter extends... StreamFilter {
-  constructor(argsBuilder, options={})
+  constructor(argsBuilderFunc, options={})
 }
+```
+
+```javascript
+argsBuilderFilter(argsBuilderFunc) => ExtensibleMiddleware
 ```
 
 ## Http Filter
