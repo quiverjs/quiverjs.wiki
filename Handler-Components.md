@@ -131,6 +131,8 @@ The `stream` type performs trivial conversion between streamable and stream usin
 
 #### streamable
 
+The `streamable` type do not perform any conversion. It is available so that simple handler functions with only custom input or output type to be defined.
+
 ### Definer
 
 ```javascript
