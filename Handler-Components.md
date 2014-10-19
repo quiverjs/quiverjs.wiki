@@ -168,6 +168,10 @@ class SimpleHandlerBuilder extends... StreamHandler {
 }
 ```
 
+Similar to `SimpleHandler`, `SimpleHandlerBuilder` is constructed from an unnormalized [builder function](Architecture-Overview#builder) that yields a simple handler function of provided simple types.
+
+### Definer
+
 ```javascript
 simpleHandlerBuilder(simpleHandlerBuilderFunc, 
   inputType, outputType) => ExtensibleHandler
