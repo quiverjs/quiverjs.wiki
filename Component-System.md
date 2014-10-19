@@ -14,6 +14,23 @@ $ npm install quiver-component
   - [Bundle Component](Bundle-Component)
   - [Abstract Components](Abstract-Components)
 
+## Component Classes
+
+Each component types in Quiver is represented by a component class inheriting from the [`Component`](Base-Components#component) class. For expressiveness in exchange of ambiguity, the component classes are named the same as the architecture constructs they built from, except with first letter in upper case.
+
+Other than that, for simplicity in documentation, the component classes use the pseudo-keyword `extends...` to indicate that the component class is indirectly inherited from the given parent class. This is because the direct parent class is really implementation details and can potentially cause confusion to newcomers.
+
+### Example
+
+```javascript
+// Strictly should be called StreamHandlerComponent
+class StreamHandler extends... HandlerComponent { 
+  ... 
+}
+```
+
+As an example, the stream handler component class is called `StreamHandler` rather than `StreamHandlerComponent`. The class is indirectly inherited from the `HandlerComponent` class, with the direct parent class being non-relevant from documentation purpose.
+
 ## Component Constructor Functions
 
 The Quiver component system is made of ES6 classes inherited from the root class `Component`. The conventional way to instantiate a class is by calling the `new` operator on the class object. Quiver however favors the classic factory pattern by exporting component constructor functions that act as thin wrapper around direct instantiation through `new`. This allows the component classes evolve independent of the component construction mechanism.
@@ -23,14 +40,11 @@ Quiver name the construction functions the same as the component classes except 
 ### Example
 
 ```javascript
-// Strictly should be called StreamHandlerComponent
-class StreamHandler { ... }
-
 // Strictly should be called makeStreamHandlerComponent()
 streamHandler(...) => StreamHandler
 ```
 
-As an example, the stream handler component is called `StreamHandler` rather than `StreamHandlerComponent`. Corresponds to that the `quiver-component` library exports the `streamHandler()` function that is really a constructor function that has the same signature as the `StreamHandler` constructor.
+As an example, the `quiver-component` library exports the `streamHandler()` function that is really a constructor function that has the same signature as the `StreamHandler` constructor.
 
 ```
 // At architecture level streamHandler is referred to this function
