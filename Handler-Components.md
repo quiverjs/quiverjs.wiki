@@ -177,6 +177,20 @@ simpleHandlerBuilder(simpleHandlerBuilderFunc,
   inputType, outputType) => ExtensibleHandler
 ```
 
+### Example
+
+```javascript
+import { simpleHandlerBuilder } from 'quiver-component'
+
+var greeter = simpleHandlerBuilder(
+  config => {
+    var { greet='Hello' } = config
+    return (args, name) => 
+      greet + ', <b>' + name + '</b>'
+  }, 
+  'text', 'html')
+```
+
 ## Http Handler
 
 ```javascript
