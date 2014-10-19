@@ -50,9 +50,13 @@ To represent the denormalized functions, the return value of the function signat
 
 ### Example
 
+As an example, at architecture level the [stream handler](Architecture-Overview#stream-handler) signature is as follow:
+
 ```javascript
 streamHandler(args, streamable) => Promise<streamable>
 ```
+
+While at the component system level, the name is postfixed with `Func` and may return immediate results or throw errors:
 
 ```javascript
 streamHandlerFunc(args, streamable) => Promise?<streamable>
