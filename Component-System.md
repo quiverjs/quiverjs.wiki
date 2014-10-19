@@ -4,6 +4,26 @@
 $ npm install quiver-component
 ```
 
+## Denormalized Architecture Constructs
+
+The normalized Quiver [architecture functions](Architecture-Overview), such as handlers and builders, always return their results wrapped in promises. This allows the functions to perform asynchronous operations before returning the results.
+
+In practice the construct implementations often can return results immediately. In such cases it might be tedious and even error-prone to have to always call `Promise.resolve()` every time to wrap the immediate results in promises.
+
+As a result the component system allow the implementation to return either immediate results or promises. The component classes will wrap around these _denormalized_ functions and make them always return promises. The wrapper also catch any immediate exceptions thrown in the implementation and converts them into rejected promises.
+
+To represent the denormalized functions, the return value of the function signature are written as `Promise?<result>`, with an additional question mark behind `Promise` to indicate it is optional to wrap the results as promises.
+
+### Example
+
+```javascript
+streamHandler(args, streamable) => Promise<streamable>
+```
+
+```javascript
+streamHandlerFunc(args, streamable) => Promise?<streamable>
+```
+
 ## Component Constructs
 
   - [Component Base Classes](Component-Base-Classes)
