@@ -8,6 +8,7 @@ $ npm install quiver-component
 
   - [Component Base Classes](Component-Base-Classes)
   - [Handler Components](Handler-Components)
+  - [Filter Components](Filter-Components)
   - [Middleware Components](Middleware-Components)
   - [Router Component](Router-Component)
   - [Bundle Component](Bundle-Component)
