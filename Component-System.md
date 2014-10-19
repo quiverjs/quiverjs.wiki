@@ -4,6 +4,16 @@
 $ npm install quiver-component
 ```
 
+## Component Constructor Functions
+
+### Example
+
+```javascript
+class StreamHandler { ... }
+
+streamHandler(...) => StreamHandler
+```
+
 ## Denormalized Architecture Constructs
 
 The normalized Quiver [architecture functions](Architecture-Overview), such as handlers and builders, always return their results wrapped in promises. This allows the functions to perform asynchronous operations before returning the results.
