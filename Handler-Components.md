@@ -107,7 +107,9 @@ Currently there are six simple types that can be used for the input or output ty
 
 #### void
 
-The input type `void` indicates that the simple handler ignores the given input stream and only processes `args`. The wrapper will call [closeStreamable()](Stream-Utilities#closestreamable) to close the underlying input stream and the second parameter of the handler function will be `undefined`.
+A `void` input type indicates that the simple handler ignores the given input stream and only processes `args`. The wrapper will call [closeStreamable()](Stream-Utilities#closestreamable) to close the underlying input stream and the second parameter of the handler function will be `undefined`.
+
+A `void` output type indicates that the simple handler returns empty result. The wrapper will ignore any result returned by the handler and create new [empty streamable](Stream-Utilities#emptystreamable) as the result streamable.
 
 #### text
 
