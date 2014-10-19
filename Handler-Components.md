@@ -113,6 +113,8 @@ A `void` output type indicates that the simple handler returns empty result. The
 
 #### text
 
+To avoid ambiguity, the term "text" is used to refer to string content of streams in Quiver. The wrapper for `text` input type will convert input streamable to string using [streamableToText()](Stream-Utilities#streamabletotext). The wrapper for `text` output type will convert any string returned by the handler to streamable using [textToStreamable](Stream-Utilities#texttostreamable).
+
 #### html
 
 #### json
