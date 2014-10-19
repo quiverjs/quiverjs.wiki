@@ -14,7 +14,7 @@ class SimpleHandler extends... ExtensibleHandler {
   constructor(simpleHandlerFunc, 
     inputType, outputType, options={})
 
-  handlerLoader :: simpleHandlerLoader(
+  get handlerLoader :: simpleHandlerLoader(
     inputType, outputType)
 }
 ```
@@ -35,7 +35,7 @@ class SimpleHandlerBuilder extends... ExtensibleHandler {
   constructor(simpleHandlerBuilderFunc, 
     inputType, outputType, options={})
 
-  handlerLoader :: simpleHandlerLoader(
+  get handlerLoader :: simpleHandlerLoader(
     inputType, outputType)
 }
 ```
@@ -44,4 +44,22 @@ class SimpleHandlerBuilder extends... ExtensibleHandler {
 ```javascript
 simpleHandlerBuilder(simpleHandlerBuilderFunc, 
   inputType, outputType) => HandlerComponent
+```
+
+## Stream Handler
+
+```javascript
+streamHandlerFunc(args, streamable) => Promise?<streamable>
+```
+
+```javascript
+class StreamHandler extends... ExtensibleHandler {
+  constructor(streamHandlerFunc, options={})
+
+  get handlerLoader :: streamHandlerLoader
+}
+```
+
+```javascript
+streamHandler(streamHandlerFunc) => HandlerComponent
 ```
