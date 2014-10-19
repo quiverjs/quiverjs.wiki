@@ -2,6 +2,8 @@
 
   - [Stream Handler](#stream-handler)
   - [Simple Handler](#simple-handler)
+  - [Http Handler](#http-handler)
+  - [Handleable](#handleable)
 
 ## Stream Handler
 
@@ -116,4 +118,28 @@ class HttpHandlerBuilder extends... ExtensibleHandler {
 
 ```javascript
 httpHandlerBuilder(httpHandlerBuilderFunc) => ExtensibleHandler
+```
+
+## Handleable
+
+```javascript
+class Handleable extends... ExtensibleHandler {
+  constructor(handleableObj, options={})
+}
+```
+
+```javascript
+handleable(handleableObj) => ExtensibleHandler
+```
+
+## HandleableBuilder
+
+```javascript
+class HandleableBuilder extends... ExtensibleHandler {
+  constructor(handleableBuilderFunc, options={})
+}
+```
+
+```javascript
+handleableBuilder(handleableBuilderFunc) => ExtensibleHandler
 ```
