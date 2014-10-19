@@ -103,6 +103,20 @@ SimpleTypes :: {
 }
 ```
 
+Currently there are six simple types that can be used for the input or output type of simple handler.
+
+#### void
+
+#### text
+
+#### html
+
+#### json
+
+#### stream
+
+#### streamable
+
 ### Definer
 
 ```javascript
@@ -116,8 +130,8 @@ simpleHandler(simpleHandlerFunc, inputType, outputType) =>
 import { simpleHandler } from 'quiver-component'
 
 var hello = simpleHandler(
-  (args, name) => 'Hello, ' + name,
-  'text', 'text')
+  (args, name) => 'Hello, <b>' + name + '</b>,
+  'text', 'html')
 ```
 
 ## Simple Handler Builder
