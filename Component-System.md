@@ -4,7 +4,18 @@
 $ npm install quiver-component
 ```
 
+## Component Constructs
+
+  - [Component Base Classes](Component-Base-Classes)
+  - [Handler Components](Handler-Components)
+  - [Middleware Components](Middleware-Components)
+  - [Router Component](Router-Component)
+  - [Bundle Component](Bundle-Component)
+  - [Abstract Components](Abstract-Components)
+
 ## Component Constructor Functions
+
+The Quiver component system is made of ES6 classes inherited from the root class `Component`. The conventional way to instantiate a class is by calling the `new` operator on the class object. Quiver however favors the classic factory pattern by exporting component constructor functions that act as thin wrapper around direct instantiation through `new`. This allows the component classes evolve while independent of the component construction mechanism.
 
 ### Example
 
@@ -33,12 +44,3 @@ streamHandler(args, streamable) => Promise<streamable>
 ```javascript
 streamHandlerFunc(args, streamable) => Promise?<streamable>
 ```
-
-## Component Constructs
-
-  - [Component Base Classes](Component-Base-Classes)
-  - [Handler Components](Handler-Components)
-  - [Middleware Components](Middleware-Components)
-  - [Router Component](Router-Component)
-  - [Bundle Component](Bundle-Component)
-  - [Abstract Components](Abstract-Components)
