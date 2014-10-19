@@ -60,6 +60,9 @@ class StreamHandlerBuilder extends... ExtensibleHandler {
 }
 ```
 
+Similar to `StreamHandler` component, the `StreamHandlerBuilder` component is built from an unnormalized [builder](Architecture-Overview#builder) function which returns an unnormalized stream handler function.
+
+### Definer
 ```javascript
 streamHandlerBuilder(streamHandlerBuilderFunc) => ExtensibleHandler
 ```
