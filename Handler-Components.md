@@ -25,6 +25,8 @@ class StreamHandler extends... ExtensibleHandler {
 }
 ```
 
+The `StreamHandler` component is constructed from an [unnormalized](Component-System#unnormalized-architecture-constructs) [stream handler function](Architecture-Overview#stream-handler).
+
 ```javascript
 streamHandler(streamHandlerFunc) => ExtensibleHandler
 ```
