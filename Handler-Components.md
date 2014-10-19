@@ -8,7 +8,7 @@
 
 ## Introduction
 
-
+The handler component classes wraps around different types of handler and eventually convert them into [handleable builders](Architecture-Overview#handleable-builder). The handler component classes also extend from [ExtensibleHandler](Base-Components#extensible-handler), making them easily extensible with middleware components.
 
 ## Stream Handler
 
