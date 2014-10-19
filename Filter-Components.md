@@ -69,4 +69,8 @@ class ArgsBuilderFilter extends... StreamFilter {
 argsBuilderFilter(argsBuilderFunc) => ExtensibleMiddleware
 ```
 
+## Error Filter
+
+## TransformFilter
+
 ## Http Filter
