@@ -2,9 +2,9 @@
 
 ```javascript
 class Component {
-  id :: Symbol
+  get id :: Symbol
 
-  subComponents :: Object
+  get subComponents :: Object
 
   makePrivate(privateTable={}) => Component
 
@@ -24,7 +24,7 @@ class Component {
 
 ```javascript
 class HandlerComponent extends Component {
-  abstract get handleableBuilder()
+  abstract get handleableBuilder
 
   loadHandler(config) => Promise<handler>
 
@@ -42,7 +42,7 @@ class HandlerComponent extends Component {
 
 ```javascript
 class MiddlewareComponent extends Component {
-  abstract get handleableMiddleware()
+  abstract get handleableMiddleware
 }
 ```
 
@@ -50,11 +50,11 @@ class MiddlewareComponent extends Component {
 
 ```javascript
 class ExtensibleHandler extends HandlerComponent {
-  abstract get mainHandleableBuilder()
+  abstract get mainHandleableBuilder
 
   addMiddleware(middlewareComponent) => this
 
-  get handleableBuilder()
+  get handleableBuilder
 }
 ```
 
@@ -62,10 +62,10 @@ class ExtensibleHandler extends HandlerComponent {
 
 ```javascript
 class ExtensibleMiddleware extends MiddlewareComponent {
-  abstract get mainHandleableMiddleware()
+  abstract get mainHandleableMiddleware
 
   addMiddleware(middlewareComponent) => this
 
-  get handleableMiddleware()
+  get handleableMiddleware
 }
 ```
