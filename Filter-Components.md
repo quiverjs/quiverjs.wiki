@@ -21,4 +21,34 @@ streamFilterFunc(config, streamHandler) =>
 
 ## Args Filter
 
+```javascript
+argsHandler(args) => Promise?<args?>
+```
+
+```javascript
+class ArgsFilter extends... StreamFilter {
+  constructor(argsHandler, options={})
+}
+```
+
+```javascript
+var argsFilterToStreamFilter = argsHandler =>
+  (args, streamable) =>
+    resolve(argsHandler(args))
+    .then((newArgs=args) => 
+      handler(newArgs, streamable))
+```
+
+## Args Builder Filter
+
+```javascript
+argsBuilder(config) => Promise?<argsHandler>
+```
+
+```javascript
+class ArgsBuilderFilter extends... StreamFilter {
+  constructor(argsBuilder, options={})
+}
+```
+
 ## Http Filter
