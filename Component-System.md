@@ -31,20 +31,20 @@ class StreamHandler extends... HandlerComponent {
 
 As an example, the stream handler component class is called `StreamHandler` rather than `StreamHandlerComponent`. The class is indirectly inherited from the `HandlerComponent` class, with the direct parent class being non-relevant from documentation purpose.
 
-## Component Constructor Functions
+## Component Definer
 
-The Quiver component system is made of ES6 classes inherited from the root class `Component`. The conventional way to instantiate a class is by calling the `new` operator on the class object. Quiver however favors the classic factory pattern by exporting component constructor functions that act as thin wrapper around direct instantiation through `new`. This allows the component classes evolve independent of the component construction mechanism.
+The Quiver component system is made of ES6 classes inherited from the root class `Component`. The conventional way to instantiate a class is by calling the `new` operator on the class object. Quiver however favors the classic factory pattern by exporting _component definer_ functions that act as thin wrapper around direct instantiation through `new`. This allows the component classes evolve independent of the component construction mechanism.
 
-Quiver name the construction functions the same as the component classes except starting with lower case. This is to make the component API more expressive in the expense of potential confusion on ambiguous names. In practice Quiver functions are almost always wrapped around the component constructor functions and rarely exist on their own. As a result there is a rare chance of naming collision in application code.
+Quiver name the definer functions the same as the component classes except starting with lower case. This is to make the component API more expressive in the expense of potential confusion on ambiguous names. In practice Quiver functions are almost always wrapped around the component definer functions and rarely exist on their own. As a result there is a rare chance of naming collision in application code.
 
 ### Example
 
 ```javascript
-// Strictly should be called makeStreamHandlerComponent()
+// Strictly should be called defineStreamHandlerComponent()
 streamHandler(...) => StreamHandler
 ```
 
-As an example, the `quiver-component` library exports the `streamHandler()` function that is really a constructor function that has the same signature as the `StreamHandler` constructor.
+As an example, the `quiver-component` library exports the `streamHandler()` function that is really a definer function that has the same signature as the `StreamHandler` constructor.
 
 ```
 // At architecture level streamHandler is referred to this function
