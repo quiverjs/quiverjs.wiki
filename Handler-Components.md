@@ -29,6 +29,8 @@ The `StreamHandler` component is constructed from an [unnormalized](Component-Sy
 
 `StreamHandler` overrides the handlerLoader to be a stream handler loader. So calling [loadHandler()](Base-Components#handlercomponentloadhandler) on the component instance should yield a stream handler function, assuming the attribute is not overridden.
 
+### Definer
+
 ```javascript
 streamHandler(streamHandlerFunc) => ExtensibleHandler
 ```
@@ -69,6 +71,8 @@ streamHandlerBuilder(streamHandlerBuilderFunc) => ExtensibleHandler
 
 ## Simple Handler
 
+In many cases
+
 ```javascript
 simpleHandlerFunc(args, body :: InputType) => 
   Promise?<OutputType>
@@ -83,6 +87,21 @@ class SimpleHandler extends... StreamHandler {
     inputType, outputType)
 }
 ```
+
+### Simple Types
+
+```javascript
+SimpleTypes :: {
+  void,
+  text,
+  html,
+  json,
+  stream,
+  streamable
+}
+```
+
+### Definer
 
 ```javascript
 simpleHandler(simpleHandlerFunc, inputType, outputType) => 
