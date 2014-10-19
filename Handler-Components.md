@@ -123,7 +123,11 @@ Note that the `html` simple type DO NOT parse the HTML content into DOM, and MAY
 
 #### json
 
+The `json` type allows json objects as input/output types. The wrapper converts any input streamable or output result using the [json conversion functions](Stream-Utilities#json-conversion).
+
 #### stream
+
+The `stream` type performs trivial conversion between streamable and stream using [`streamable.toStream()`](Streamable#tostream) and [`streamToStreamable()`](Stream-Utilities#streamtostreamable). It is useful for handler functions that do not care about streamable optimization and just want to manipulate on the raw streams.
 
 #### streamable
 
