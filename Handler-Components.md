@@ -25,7 +25,7 @@ class StreamHandler extends... ExtensibleHandler {
 }
 ```
 
-The `StreamHandler` component is constructed from an [unnormalized](Component-System#unnormalized-architecture-constructs) [stream handler function](Architecture-Overview#stream-handler). Skipping the builder function, the stream handler component will ignore the provided `config` during handler loading time and return the stream handler function straight.
+The `StreamHandler` component is constructed from an [unnormalized](Component-System#function-normalization) [stream handler function](Architecture-Overview#stream-handler). Skipping the builder function, the stream handler component will ignore the provided `config` during handler loading time and return the stream handler function straight.
 
 `StreamHandler` overrides the handlerLoader to be a stream handler loader. So calling [loadHandler()](Base-Components#handlercomponentloadhandler) on the component instance should yield a stream handler function, assuming the attribute is not overridden.
 
