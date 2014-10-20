@@ -4,6 +4,11 @@
   - [Http Head](#http-head)
   - [Request Head](#request-head)
   - [Response Head](#response-head)
+  - [`subrequest(requestHead, requestStream)`](#subrequest)
+  - [`getRequest(url, requestStream)`](#getrequest)
+  - [`streamToHttpHandler(streamHandler)`](#streamtohttphandler)
+  - [`httpToNodeHandler(httpHandler)`](#httptonodehandler)
+  - [`startServer(handlerComponent, config)`](#startserver)
 
 ## Introduction
 
