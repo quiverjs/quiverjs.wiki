@@ -38,6 +38,8 @@ class HandleableMiddleware extends... ExtensibleMiddleware {
 }
 ```
 
+The `HandleableMiddleware` component is constructed from [unnormalized](Component-System#function-normalization) [middleware function](Architecture-Overview#middleware).
+
 ### Definer
 
 ```javascript
