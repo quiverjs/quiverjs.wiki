@@ -107,6 +107,8 @@ var main = simpleHandlerBuilder(
   .addMiddleware(clockMiddleware)
 ```
 
+The above example shows two handler component `clock` and `main`, with the `main` handler depends on the `clock` handler. A `clockMiddleware` is defined to load the `clock` handler into `config.clockHandler`. The `main` handler then defines a builder function to capture the clock handler stored in config. The builder then returns an [async generator](Promises#async) handler function. For each request the handler function calls the clock handler to get the time and add the time to the result body.
+
 ### Manual Loading
 
 Users SHOULD NOT manually load other handlers without using input handler middleware. Due to the [component privatization](Component-Privatization) mechanism, hard-coding the handler loading will cause all private copy of the components to load the same instance of the handler component and may cause unintended side effects.
