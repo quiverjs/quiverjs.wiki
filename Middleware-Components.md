@@ -138,6 +138,19 @@ class ConfigMiddleware extends ExtensibleMiddleware {
 }
 ```
 
+The `ConfigMiddleware` component simplifies the manipulation of config by accepting a config handler and converts it into a handleable middleware.
+
+### Conversion
+
+```javascript
+var configHandlerToMiddleware = configHandler =>
+  (config, builder) =>
+    new Promise(resolve =>
+      resolve(configHandler(config)))
+    .then((newConfig=config) =>
+      builder(newConfig))
+```
+
 ### Definer
 
 ```javascript
