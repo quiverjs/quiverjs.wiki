@@ -28,10 +28,52 @@ class HandleableMiddleware extends... ExtensibleMiddleware {
 ### Definer
 
 ```javascript
-handleableMiddleware(handleableMiddlewareFunc) => ExtensibleMiddleware
+handleableMiddleware(handleableMiddlewareFunc) => 
+  ExtensibleMiddleware
 ```
 
 ## Input Handler Middleware
+
+```javascript
+class InputHandlerMiddleware extends... ExtensibleMiddleware {
+  constructor(handlerComponent, configKey, options={})
+}
+```
+
+### Definer
+
+```javascript
+inputHandlerMiddleware(handlerComponent, configKey) =>
+  ExtensibleMiddleware
+```
+
+### Example
+
+```javascript
+import { async } from 'quiver-promise'
+
+import { 
+  simpleHandler, 
+  simpleHandlerBuilder,
+  inputHandlerMiddleware 
+} from 'quiver-component'
+
+var clock = simpleHandler(
+  args => new Date().toString(),
+  'void', 'text')
+
+var main = simpleHandlerBuilder(
+  config => {
+    var { clock } = config
+
+    return async(function*(args, name) {
+      var time = yield clock({})
+      return 'Hello, ' + name + '. ' +
+        'The time now is ' + time + '.'
+    })
+  },
+  'text', 'text)
+```
 
 ## Config Override Middleware
 
