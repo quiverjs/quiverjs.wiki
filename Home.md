@@ -7,6 +7,7 @@ This documentation wiki is currently being actively developed. For complete docu
 
   - [Architecture Overview](Architecture-Overview)
   - [Streamable](Streamable)
+  - [Component-System](Component-System)
   - [Stream Utilities](Stream-Utilities)
   - [File Streams](File-Streams)
 
