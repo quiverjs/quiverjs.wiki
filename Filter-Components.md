@@ -221,7 +221,7 @@ var uppercaseResultFilter = transformFilter(
 
 Above is an example trivial transform handler that converts the original handler result to uppercase. Because the transform handler is defined as a simple handler, it is much simpler to perform string conversion directly.
 
-Defining the same filter as a stream handler otherwise would result in a lot of boilerplate code that makes it hard to understand and reusable.
+Defining the same filter as a stream handler otherwise would result in a lot of boilerplate code that makes it hard to understand and less-reusable:
 
 ```javascript
 import { streamFilter } from 'quiver-component'
@@ -238,5 +238,7 @@ var uppercaseResultFilter = streamFilter(
         result.toUpperCase())
       .then(textToStreamable)
 ```
+
+There are more practical use cases for using transform filter, such as rendering json results with html templates, or perform stream conversions such as compression or encryption.
 
 ## Http Filter
