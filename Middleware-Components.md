@@ -308,3 +308,5 @@ var config = {
 
 ...
 ```
+
+The above example shows a practical use case of making [private copies](Component-Privatization) a file handler and specialize them to serve different file directories. The result are two new handlers that serve files specified in `config.imagePath` and `config.docPath` instead of `config.filePath`.
