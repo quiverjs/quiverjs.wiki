@@ -1,8 +1,13 @@
 ## Table of Contents
 
+  - [Introduction](#introduction)
   - [Stream Filter](#stream-filter)
   - [Args Filter](#args-filter)
+  - [Error Filter](#error-filter)
+  - [Transform Filter](#transform-filter)
   - [Http Filter](#http-filter)
+
+## Introduction
 
 ## Stream Filter
 
