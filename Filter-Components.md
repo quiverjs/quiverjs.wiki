@@ -130,9 +130,21 @@ errorHandlerFunc(err) => Promise?<resultStreamable>
 
 ```javascript
 class ErrorFilter extends... StreamFilter {
-  constructor(errorHandlerFunc
+  constructor(errorHandlerFunc, options={})
 }
 ```
+
+```javascript
+var errorHandlerToErrorFilter = errorHandler =>
+  (config, handler) =>
+    resolve((args, streamable) =>
+      handler(args, streamable).catch(err => 
+        resolve(errorHandler(err))
+        .then(result) {
+          if(!result) throw err
+        }))
+```
+
 ## TransformFilter
 
 ## Http Filter
