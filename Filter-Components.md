@@ -71,11 +71,12 @@ Args filter is different from regular stream handler function that accept and re
 
 ```javascript
 var argsHandlerToStreamFilter = argsHandler =>
-  (args, streamable) =>
-    new Promise(resolve =>
-      resolve(argsHandler(args))
-    .then((newArgs=args) => 
-      handler(newArgs, streamable))
+  (config, handler) =>
+    resolve((args, streamable) =>
+      new Promise(resolve =>
+        resolve(argsHandler(args))
+      .then((newArgs=args) => 
+        handler(newArgs, streamable)))
 ```
 
 Converting an args handler to stream filter is relatively straight forward. The code above demonstrates how the conversion can be done. Wrapping the call to `argsHandler` inside `new Promise()` would normalize return values into promises as well as catching any thrown exceptions and converting them into rejected promises.
@@ -113,12 +114,25 @@ class ArgsBuilderFilter extends... StreamFilter {
 }
 ```
 
+Similar to `ArgsFilter`, the `ArgsBuilderFilter` accepts unnormalized [builder function](Architecture-Overview#builder) that yields a args handler function. This allows args filters to be configurable with `config` while remain simple.
+
+### Definer
+
 ```javascript
 argsBuilderFilter(argsBuilderFunc) => ExtensibleMiddleware
 ```
 
 ## Error Filter
 
+```javascript
+errorHandlerFunc(err) => Promise?<resultStreamable>
+```
+
+```javascript
+class ErrorFilter extends... StreamFilter {
+  constructor(errorHandlerFunc
+}
+```
 ## TransformFilter
 
 ## Http Filter
