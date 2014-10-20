@@ -62,17 +62,21 @@ var clock = simpleHandler(
   args => new Date().toString(),
   'void', 'text')
 
+var clockMiddleware = inputHandlerMiddleware(
+  clock, 'clockHandler')
+
 var main = simpleHandlerBuilder(
   config => {
-    var { clock } = config
+    var { clockHandler } = config
 
     return async(function*(args, name) {
-      var time = yield clock({})
+      var time = yield clockHandler({})
       return 'Hello, ' + name + '. ' +
         'The time now is ' + time + '.'
     })
   },
-  'text', 'text)
+  'text', 'text')
+  .addMiddleware(clockMiddleware)
 ```
 
 ## Config Override Middleware
