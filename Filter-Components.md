@@ -7,14 +7,17 @@
 ## Stream Filter
 
 ```javascript
+// normalized stream handler
 streamHandler(args, streamable) => Promise<streamable>
 ```
 
 ```javascript
+// unnormalized stream handler
 streamHandlerFunc(args, streamable) => Promise?<streamable>
 ```
 
 ```javascript
+// accepts normalized handler and returns unnormalized handler
 streamFilterFunc(config, streamHandler) =>
   Promise?<streamHandlerFunc>
 ```
