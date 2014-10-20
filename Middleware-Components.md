@@ -258,7 +258,11 @@ class ConfigAliasMiddleware extends... ConfigMiddleware {
 }
 ```
 
-The `ConfigAliasMiddleware` component gives a way to alias a config key so that users can specify config on a different key than the inner builder expects.
+The `ConfigAliasMiddleware` component gives a way to alias a config key so that users can specify config on a different key than the inner builder expects. This is useful for redefining the API on how components are built independent of how the components are implemented.
+
+The config alias middleware is also useful when making [private copies](Component-Privatization) and make each of the private components configured differently.
+
+The middleware constructor accepts a table with the keys as the original keys and the values as the aliased keys. When the middleware is called, it go through each aliases and assign `config[originalKey] = config[aliasKey]`. Since the value at `config[originalKey]` is overridden, user should make sure that the original key contains only [transient value](Config#transient) and not cause side effects to unrelated components.
 
 ### Definer
 
@@ -301,4 +305,6 @@ var config = {
   imagePath: '~/Pictures',
   docPath: '~/Documents'
 }
+
+...
 ```
