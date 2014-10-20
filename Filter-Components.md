@@ -172,7 +172,7 @@ errorFilter(errorHandlerFunc) => StreamFilter
 import { errorFilter } from 'quiver-component'
 
 var errorLogger = errorFilter(
-  err => console.log('an error has occured!')
+  err => console.log('an error has occured!', err))
 ```
 
 Error filters are often used for logging errors returned from stream handlers. Above is a simple example error filter that simply logs any errors to console.
