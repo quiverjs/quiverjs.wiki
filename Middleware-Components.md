@@ -151,7 +151,7 @@ var greetHi = configOverrideMiddleware({
 var greet = simpleHandlerBuilder(
   config => {
     // greet value is always 'Hi'
-    var { greet='Hello' }
+    var { greet='Hello' } = config
 
     return (args, name) => 
       greet + ', ' + name
@@ -171,6 +171,7 @@ greet.loadHandler(config)
   ...
 })
 ```
+
 ## Config Alias Middleware
 
 ```javascript
@@ -190,4 +191,40 @@ class ConfigAliasMiddleware extends... ConfigMiddleware {
 
 ```javascript
 configAliasMiddleware(aliasConfig) => ExtensibleMiddleware
+```
+
+### Example
+
+
+```javascript
+import {
+  simpleHandlerBuilder,
+  configAliasMiddleware
+} from 'quiver-component'
+
+var sayConfig = configOverrideMiddleware({
+  greet: 'say'
+})
+
+var greet = simpleHandlerBuilder(
+  config => {
+    // same value as config.say: 'Hi'
+    var { greet='Hello' } = config
+
+    return (args, name) => 
+      greet + ', ' + name
+  },
+  'text', 'text')
+  .addMiddleware(sayConfig)
+
+...
+var config = {
+  say: 'Hi'
+}
+
+greet.loadHandler(config)
+.then(handler => {
+  // handler uses greet word 'hi' based on config.say
+  ...
+})
 ```
