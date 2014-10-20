@@ -21,7 +21,7 @@ staticRoute(staticPath)
 ### Dynamic Route
 
 ```javascript
-matcher(path, args) => bool
+matcher(path) => args?
 ```
 
 ### Param Route
@@ -30,7 +30,28 @@ matcher(path, args) => bool
 paramRoute(paramPath) => matcher
 ```
 
+```javascript
+var matcher = paramRoute('/greet/:name')
+
+matcher('/greet/john') => { name: 'john' }
+matcher('/greet/jane') => { name: 'jane' }
+matcher('/other/path') => null
+```
+
 #### Rest Path
+
+```javascript
+var matcher = paramRoute('/user/:id/:restpath')
+
+matcher('/user/john/posts') => { 
+  id: 'john', 
+  path: '/posts' 
+}
+
+matcher('/user/jane/profile/friends') => { 
+  id: 'jane', path: '/profile/friends' 
+}
+```
 
 ### Regex Route
 
