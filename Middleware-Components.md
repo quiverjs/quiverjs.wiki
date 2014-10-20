@@ -177,7 +177,7 @@ var databaseMiddleware = configMiddleware(
   })
 ```
 
-The above example shows a simple database middleware that asynchronously connects a database instance base on the database credentials in config. It is common to write config middlewares that takes in more primitive config values and inject structured objects into config so that builders can access dependencies more easily without worrying about instantiation of custom dependencies.
+The above example shows a simple database middleware that asynchronously connects a database instance base on the database credentials in config. It is common to write config middlewares that takes in more primitive config values and inject structured objects into config so that the main application logic can access dependencies more easily without worrying about instantiation of custom dependencies.
 
 ## Config Override Middleware
 
@@ -193,6 +193,10 @@ class ConfigOverrideMiddleware extends... ConfigMiddleware {
   constructor(overrideConfig, options={})
 }
 ```
+
+The `ConfigOverrideMiddleware` component creates middleware that overrides config values static values specified during component construction. This in effect creates static binding on config values and make the target component non-configurable.
+
+The config override middleware is often use to partially bind some config values to specialize the behavior of components. It can also be used to temporary reduce the number of config parameters if some config values are already known beforehand.
 
 ### Definer
 
@@ -236,6 +240,8 @@ greet.loadHandler(config)
   ...
 })
 ```
+
+The above example shows a greet handler component extended with its incoming `config.greet` value binded with the value 'Hi'. This "freezes" the greet handler and make its greet word unconfigurable.
 
 ## Config Alias Middleware
 
