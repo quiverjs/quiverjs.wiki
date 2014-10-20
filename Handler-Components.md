@@ -191,6 +191,8 @@ var greeter = simpleHandlerBuilder(
   'text', 'html')
 ```
 
+The example above shows a greet handler with its greet word configurable from `config`.
+
 ## Http Handler
 
 ```javascript
@@ -205,6 +207,10 @@ class HttpHandler extends... ExtensibleHandler {
   get handlerLoader :: httpHandlerLoader
 }
 ```
+
+The `HttpHandler` component is constructed from unnormalized [http handler function](Architecture-Overview#http-handler). Calling `loadHandler()` on a http handler component should yield a http handler, if the handler loader is not overridden.
+
+### Definer
 
 ```javascript
 httpHandler(httpHandlerFunc) => ExtensibleHandler
@@ -221,6 +227,10 @@ class HttpHandlerBuilder extends... ExtensibleHandler {
   constructor(httpHandlerBuilderFunc, options={})
 }
 ```
+
+The `HttpHandlerBuilder` component is constructed from unnormalized builder function that returns unnormalized http handler function.
+
+### Definer
 
 ```javascript
 httpHandlerBuilder(httpHandlerBuilderFunc) => ExtensibleHandler
