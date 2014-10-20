@@ -9,6 +9,8 @@
 
 ## Introduction
 
+The [middleware](Architecture-Overview#middleware) components are often used to intercept and inject configs before passing to the actual builders. Although middlewares can technically intercept both config and handler results, in practice only one interception is needed and the latter interception of handler results are grouped as [filter components](Filter-Components)
+
 ## Handleable Middleware
 
 ```javascript
