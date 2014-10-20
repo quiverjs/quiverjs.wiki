@@ -5,25 +5,48 @@ $ npm install quiver-http
 ## Http Head
 
 ```javascript
-httpHead.setHeader(header, value)
+class HttpHead {
+  constructor(rawHead={})
 
-httpHead.getHeader(header) => value
+  get headers :: Object
 
-httpHead.removeHeader(header)
+  get httpVersion :: string
 
-httpHead.headers => { }
+  setHeader(header, value) => this
 
-httpHead.httpVersion => string
+  getHeader(header) => string
+
+  removeHeader(header)
+}
 ```
 
 ## Request Head
 
 ```javascript
-new RequestHead({
-  method='GET',
-  url='/',
-  headers={}
-})
+class RequestHead extends HttpHead {
+  constructor({
+    method='GET',
+    url='/',
+    headers={}
+  })
+
+  method :: string
+  url :: string
+  path :: string
+  queryString :: string
+  protocol :: string
+  hostname :: string
+  port :: string
+  auth ::string
+
+  get query :: Object
+  get args :: Object
+  get urlComponents :: Object
+
+  setQuery(key, value)
+  setArgs(key, value)
+  
+}
 ```
 
 ```javascript
