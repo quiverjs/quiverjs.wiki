@@ -174,4 +174,29 @@ Error filters are often used for logging errors returned from stream handlers. A
 
 ## TransformFilter
 
+```javascript
+class TransformFilter extends... StreamFilter {
+  constructor(handlerComponent, transformMode, options={})
+}
+```
+
+### Definer
+
+```javascript
+transformFilter(handlerComponent, transforMode) => StreamFilter
+```
+
+### Example
+
+```javascript
+import { simpleHandler, transformFilter } from 'quiver-component'
+
+var uppercaseHandler = simpleHandler(
+  (args, body) => body.toUpperCase(),
+  'text', 'text')
+
+var uppercaseResultFilter = transformFilter(
+  uppercaseHandler, 'out')
+```
+
 ## Http Filter
