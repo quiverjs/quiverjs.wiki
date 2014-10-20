@@ -4,7 +4,7 @@
   - [Component Constructs](#component-constructs)
   - [Component Classes](#component-classes)
   - [Component Definer](#component-definer)
-  - [Unnormalized Architecture Constructs](#unnormalized-architecture-constructs)
+  - [Function Normalization](#function-normalization)
 
 ## Introduction
 
@@ -61,7 +61,7 @@ streamHandlerFunc(args, streamable) => Promise<streamable>
 
 This can potentially be confused with the actual [streamHandler](Architecture-Overview#stream-handler) architecture construct. In ambiguous context, the architecture constructs are postfixed with `Func` to indicate that they are the actual functions that are passed to the constructor.
 
-## Unnormalized Architecture Constructs
+## Function Normalization
 
 The normalized Quiver [architecture functions](Architecture-Overview), such as handlers and builders, always return their results wrapped in promises. This allows the functions to perform asynchronous operations before returning the results.
 
