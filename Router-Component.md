@@ -1,21 +1,41 @@
 ## Table of Contents
 
+  - [Introduction](#introduction)
   - [Route Types](#route-types)
   - [Router](#router)
   - [Route List](#route-list)
   - [Route](#route)
   - [Route Index](#route-index)
 
+## Introduction
+
 ## Route Types
 
 ### Static Route
 
-### Param Route
-
-### Regex Route
+```javascript
+staticRoute(staticPath)
+```
 
 ### Dynamic Route
 
+```javascript
+matcher(path, args) => bool
+```
+
+### Param Route
+
+```javascript
+paramRoute(paramPath) => matcher
+```
+
+#### Rest Path
+
+### Regex Route
+
+```javascript
+regexRoute(regex, matchFields) => matcher
+```
 
 ## Router
 
