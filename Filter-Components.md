@@ -242,3 +242,29 @@ var uppercaseResultFilter = streamFilter(
 There are more practical use cases for using transform filter, such as rendering json results with html templates, or perform stream conversions such as compression or encryption.
 
 ## Http Filter
+
+```javascript
+// normalized http handler
+httpHandler(requestHead, streamable) => Promise<[responseHead, streamable]>
+```
+
+```javascript
+// unnormalized http handler
+httpHandlerFunc(requestHead, streamable) => Promise?<[responseHead, streamable]>
+```
+
+```javascript
+// accepts normalized handler and returns unnormalized handler
+httpFilterFunc(config, httpHandler) =>
+  Promise?<httpHandlerFunc>
+```
+
+```javascript
+class HttpFilter extends... ExtensibleMiddleware {
+  constructor(httpFilterFunc, options={})
+}
+```
+
+```javascript
+httpFilter(httpFilterFunc) => ExtensibleMiddleware
+```
