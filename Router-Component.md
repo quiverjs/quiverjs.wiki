@@ -49,7 +49,8 @@ matcher('/user/john/posts') => {
 }
 
 matcher('/user/jane/profile/friends') => { 
-  id: 'jane', path: '/profile/friends' 
+  id: 'jane', 
+  path: '/profile/friends' 
 }
 ```
 
@@ -57,6 +58,10 @@ matcher('/user/jane/profile/friends') => {
 
 ```javascript
 regexRoute(regex, matchFields) => matcher
+```
+
+```javascript
+var matcher = regexRoute(/^\/user\/(\w+)(\/.*)$/, ['id', 'path'])
 ```
 
 ## Router
