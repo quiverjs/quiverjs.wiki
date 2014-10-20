@@ -1,3 +1,11 @@
+## Table of Contents
+
+  - [Introduction](#introduction)
+  - [Component Constructs](#component-constructs)
+  - [Component Classes](#component-classes)
+  - [Component Definer](#component-definer)
+  - [Unnormalized Architecture Constructs](#unnormalized-architecture-constructs)
+
 ## Introduction
 
 ```bash
