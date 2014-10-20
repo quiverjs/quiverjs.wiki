@@ -202,7 +202,7 @@ import {
   configAliasMiddleware
 } from 'quiver-component'
 
-var sayConfig = configOverrideMiddleware({
+var sayConfig = configAliasMiddleware({
   greet: 'say'
 })
 
