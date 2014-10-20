@@ -1,3 +1,12 @@
+## Table of Contents
+
+  - [Introduction](#introuction)
+  - [Http Head](#http-head)
+  - [Request Head](#request-head)
+  - [Response Head](#response-head)
+
+## Introduction
+
 ```bash
 $ npm install quiver-http
 ```
@@ -45,47 +54,21 @@ class RequestHead extends HttpHead {
 
   setQuery(key, value)
   setArgs(key, value)
-  
 }
-```
-
-```javascript
-requestHead.method => string
-
-requestHead.url => string
-
-requestHead.path => string
-
-requestHead.queryString => string
-
-requestHead.query => object
-
-requestHead.setQuery(key, value)
-
-requestHead.args => object
-
-requestHead.protocol => string
-
-requestHead.hostname => string
-
-requestHead.port => string
-
-requestHead.auth => string
 ```
 
 ## Response Head
 
 ```javascript
-new ResponseHead({
-  statusCode=200,
-  headers={}
-})
-```
+class ResponseHead extends HttpHead {
+  constructor({
+    statusCode=200,
+    headers={}
+  })
 
-```javascript
-responseHead.statusCode => int
-
-responseHead.statusMessage => string
+  statusCode :: int
+  statusMessage :: string
+}
 ```
 
 ## Subrequest
