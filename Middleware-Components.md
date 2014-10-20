@@ -122,8 +122,10 @@ overrideConfig :: {
   key: newValue,
   ...
 }
+```
 
-class ConfigOverrideMiddleware extends... ExtensibleMiddleware {
+```javascript
+class ConfigOverrideMiddleware extends... ConfigMiddleware {
   constructor(overrideConfig, options={})
 }
 ```
@@ -170,3 +172,22 @@ greet.loadHandler(config)
 })
 ```
 ## Config Alias Middleware
+
+```javascript
+aliasConfig :: {
+  oldKey: newKey,
+  ...
+}
+```
+
+```javascript
+class ConfigAliasMiddleware extends... ConfigMiddleware {
+  constructor(aliasConfig, options={})
+}
+```
+
+### Definer
+
+```javascript
+configAliasMiddleware(aliasConfig) => ExtensibleMiddleware
+```
