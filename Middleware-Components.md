@@ -99,6 +99,22 @@ class ConfigMiddleware extends ExtensibleMiddleware {
 configMiddleware(configHandler) => ExtensibleMiddleware
 ```
 
+### Example
+
+```javascript
+import { configMiddleware } from 'quiver-component'
+
+var databaseMiddleware = configMiddleware(
+  config => {
+    var { dbUsername, dbPassword } = config
+
+    return connectDb(dbUsername, dbPassword)
+    .then(db => {
+      config.db = db
+    })
+  })
+```
+
 ## Config Override Middleware
 
 ```javascript
