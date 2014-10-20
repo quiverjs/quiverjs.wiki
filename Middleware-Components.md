@@ -258,6 +258,8 @@ class ConfigAliasMiddleware extends... ConfigMiddleware {
 }
 ```
 
+The `ConfigAliasMiddleware` component gives a way to alias a config key so that users can specify config on a different key than the inner builder expects.
+
 ### Definer
 
 ```javascript
@@ -266,37 +268,37 @@ configAliasMiddleware(aliasConfig) => ExtensibleMiddleware
 
 ### Example
 
-
 ```javascript
 import {
-  simpleHandlerBuilder,
+  streamHandlerBuilder,
   configAliasMiddleware
 } from 'quiver-component'
 
-var sayConfig = configAliasMiddleware({
-  greet: 'say'
+var fileHandler = streamHandlerBuilder(
+  config => {
+    // same as config.imagePath
+    var { filePath } = config
+    ...
+  })
+
+var imagePathAlias = configAliasMiddleware({
+  filePath: 'imagePath'
 })
 
-var greet = simpleHandlerBuilder(
-  config => {
-    // same value as config.say: 'Hi'
-    var { greet='Hello' } = config
+var documentPathAlias = configAliasMiddleware({
+  filePath: 'docPath'
+})
 
-    return (args, name) => 
-      greet + ', ' + name
-  },
-  'text', 'text')
-  .addMiddleware(sayConfig)
+var imageFileHandler = fileHandler.makePrivate()
+  .addMiddleware(imagePathAlias)
+
+var documentFileHandler = fileHandler.makePrivate()
+  .addMiddleware(documentPathAlias)
 
 ...
 
 var config = {
-  say: 'Hi'
+  imagePath: '~/Pictures',
+  docPath: '~/Documents'
 }
-
-greet.loadHandler(config)
-.then(handler => {
-  // handler uses greet word 'hi' based on config.say
-  ...
-})
 ```
