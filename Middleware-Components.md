@@ -38,7 +38,7 @@ class HandleableMiddleware extends... ExtensibleMiddleware {
 }
 ```
 
-The `HandleableMiddleware` component is constructed from [unnormalized](Component-System#function-normalization) [middleware function](Architecture-Overview#middleware).
+The `HandleableMiddleware` component is constructed from [unnormalized](Component-System#function-normalization) [middleware function](Architecture-Overview#middleware). The middleware function accepts a _normalized_ [handleable builder function](Architecture-Overview#handleable-builder) that return promises that yield [handleables](Architecture-Overview#handleable) containing _normalized_ handler functions.
 
 ### Definer
 
