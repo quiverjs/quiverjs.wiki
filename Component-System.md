@@ -5,6 +5,7 @@
   - [Component Classes](#component-classes)
   - [Component Definer](#component-definer)
   - [Function Normalization](#function-normalization)
+  - [Component Privatization](Component-Privatization)
 
 ## Introduction
 
