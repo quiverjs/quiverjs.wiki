@@ -9,7 +9,13 @@
 
 ## Introduction
 
-The [middleware](Architecture-Overview#middleware) components are often used to intercept and inject configs before passing to the actual builders. Although middlewares can technically intercept both config and handler results, in practice only one interception is needed and the latter interception of handler results are grouped as [filter components](Filter-Components)
+The [middleware](Architecture-Overview#middleware) components are often used to intercept and inject configs before passing to the actual builders. Although middlewares can technically intercept both config and handler results, in practice only one interception is needed and the latter interception of handler results are grouped as [filter components](Filter-Components).
+
+### Config Side Effects
+
+The Quiver component system allow components to have complex dependencies with other components. However at configuration time the actual handler loading of subcomponents is non-deterministic depending on the exact component graph. Because of this middlewares that modify the config have to be wary when modifying config parameters that multiple components depend on.
+
+Take for example two handler components `A` and `B` that both depend on `config.foo`. If `A` depends on `B` and `A` also happens to have a middleware that modifies `config.foo`, then `B` could be configured with the new `config.foo` value, or it could be configured with the old value. It all depends on whether the middleware that modifies `config.foo` come before the middleware that loads `B`, or whether `B` was already loaded at earlier time before `A` itself is loaded.
 
 ## Handleable Middleware
 
