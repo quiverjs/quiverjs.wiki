@@ -3,6 +3,7 @@
   - [Introduction](#introduction)
   - [Route Types](#route-types)
   - [Router](#router)
+  - [Route Handler Conversion](#route-handler-conversion)
   - [Route List](#route-list)
   - [Route](#route)
   - [Route Index](#route-index)
@@ -59,6 +60,8 @@ class Router extends ExtensibleHandler {
 
 }
 ```
+
+## Route Handler Conversion
 
 ## Route List
 
