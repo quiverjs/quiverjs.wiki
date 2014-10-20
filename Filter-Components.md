@@ -68,13 +68,15 @@ The args handler function is given one `args` input. It MAY modify the `args` ob
 ### Filter conversion
 
 ```javascript
-var argsFilterToStreamFilter = argsHandler =>
+var argsHandlerToStreamFilter = argsHandler =>
   (args, streamable) =>
     new Promise(resolve =>
       resolve(argsHandler(args))
     .then((newArgs=args) => 
       handler(newArgs, streamable))
 ```
+
+Converting an args handler to stream filter is relatively straight forward. The code above demonstrates how the conversion can be done. Wrapping the call to `argsHandler` inside `new Promise()` would normalize return values into promises as well as catching any thrown exceptions and converting them into rejected promises.
 
 ### Definer
 
@@ -94,6 +96,8 @@ var adminOnlyFilter = argsFilter(
       throw error(403, 'Admin Only')
   })
 ```
+
+The above example shows a simple admin-only filter that checks on `args.username`. It is assumed that `args.username` is set by the caller or injected by some outer filters.
 
 ## Args Builder Filter
 
