@@ -138,7 +138,9 @@ class ConfigMiddleware extends ExtensibleMiddleware {
 }
 ```
 
-The `ConfigMiddleware` component simplifies the manipulation of config by accepting a config handler and converts it into a handleable middleware.
+The `ConfigMiddleware` component simplifies the manipulation of config by accepting a config handler and converts it into a handleable middleware. The config handler function accepts a config and may return a new config to replace the original config. If the handler returns undefined value, the original config is passed on to the builder. The function may return its value either immediately or as promises.
+
+If the config handler replaces the original object, it MUST use the [`moveConfigGlobal()`](Config#global) function to move global values to the new config object.
 
 ### Conversion
 
