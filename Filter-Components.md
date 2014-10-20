@@ -35,6 +35,18 @@ The `StreamFilter` component is constructed from [unnormalized](Component-System
 streamFilter(streamFilterFunc) => ExtensibleMiddleware
 ```
 
+### Example
+
+```javascript
+import { streamFilter } from 'quiver-component'
+
+var myFilter = streamFilter(
+  (config, handler) =>
+    (args, inputStreamable) =>
+      handler(args, inputStreamable).then(
+        resultStreamable => { ... })
+```
+
 ## Args Filter
 
 ```javascript
