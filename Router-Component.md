@@ -91,6 +91,19 @@ class Route extends Component {
 ## Route Index
 
 ```javascript
+RouteIndex :: {
+  staticRoutes: {
+    '/static/path': handler,
+    ...
+  },
+  dynamicRoutes: [
+    { matcher, handler },
+    ...
+  ]
+}
+```
+
+```javascript
 RouteIndexer :: {
   addStaticRoute(path, handleable)
 
