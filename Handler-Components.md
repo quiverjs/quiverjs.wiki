@@ -244,6 +244,10 @@ class Handleable extends... ExtensibleHandler {
 }
 ```
 
+The `Handleable` component trivially wraps around [handleable object](Architecture-Overview#handleable) that contains _normalized_ handler functions. NO conversion or normalization will be made on the handleable object.
+
+### Definer
+
 ```javascript
 handleable(handleableObj) => ExtensibleHandler
 ```
@@ -255,6 +259,10 @@ class HandleableBuilder extends... ExtensibleHandler {
   constructor(handleableBuilderFunc, options={})
 }
 ```
+
+The `HandleableBuilder` component is made from _unnormalized_ [builder function](Architecture-Overview#builder) that yields [handleable object](Architecture-Overview#handleable) containing _normalized_ handler functions. No conversion or normalization will be made on the returned handleable object from the builder function.
+
+### Definer
 
 ```javascript
 handleableBuilder(handleableBuilderFunc) => ExtensibleHandler
