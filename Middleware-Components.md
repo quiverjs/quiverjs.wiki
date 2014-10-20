@@ -71,6 +71,7 @@ var main = simpleHandlerBuilder(
 
     return async(function*(args, name) {
       var time = yield clockHandler({})
+
       return 'Hello, ' + name + '. ' +
         'The time now is ' + time + '.'
     })
@@ -80,5 +81,22 @@ var main = simpleHandlerBuilder(
 ```
 
 ## Config Override Middleware
+
+```javascript
+overrideConfig :: {
+  key: newValue,
+  ...
+}
+
+class ConfigOverrideMiddleware extends... ExtensibleMiddleware {
+  constructor(overrideConfig, options={})
+}
+```
+
+### Definer
+
+```javascript
+configOverrideMiddleware(overrideConfig) => ExtensibleMiddleware
+```
 
 ## Config Alias Middleware
