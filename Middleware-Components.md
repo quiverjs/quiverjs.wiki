@@ -309,4 +309,6 @@ var config = {
 ...
 ```
 
-The above example shows a practical use case of making [private copies](Component-Privatization) a file handler and specialize them to serve different file directories. The result are two new handlers that serve files specified in `config.imagePath` and `config.docPath` instead of `config.filePath`.
+The above example shows a practical use case of making [private copies](Component-Privatization) a file handler and specialize them to serve different file directories. The result are two new handlers that serve files specified in `config.imagePath` and `config.docPath` instead of `config.filePath`. 
+
+For instance in `imageFileHandler`, the config alias middleware writes the value in `config.imagePath` into `config.filePath`. So when the main file handler builder gets the config and reads `config.filePath`, it would contain the value `'~/Pictures'` which makes the file handler serves the image directory.
