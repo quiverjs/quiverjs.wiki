@@ -17,6 +17,10 @@ The Quiver component system allow components to have complex dependencies with o
 
 Take for example two handler components `A` and `B` that both depend on `config.foo`. If `A` depends on `B` and `A` also happens to have a middleware that modifies `config.foo`, then `B` could be configured with the new `config.foo` value, or it could be configured with the old value. It all depends on whether the middleware that modifies `config.foo` come before the middleware that loads `B`, or whether `B` was already loaded at earlier time before `A` itself is loaded.
 
+The simplest solution to this is to avoid writing middlewares that change shared config keys. In general middlewares usually write value to a config key only when it is undefined, i.e. middleware should only inject configuration values that are not yet defined. 
+
+Another common technique is to store the actual config at some unique location, such as in a symbol key or `config.global`, and then alias it to a transiant short config key right before the target handler is loaded. In such case the value of the short config key keeps changing throughout each component loading, but the component always get the right value regardless of naming collisions.
+
 ## Handleable Middleware
 
 ```javascript
