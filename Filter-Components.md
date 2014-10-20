@@ -70,7 +70,8 @@ The args handler function is given one `args` input. It MAY modify the `args` ob
 ```javascript
 var argsFilterToStreamFilter = argsHandler =>
   (args, streamable) =>
-    resolve(argsHandler(args))
+    new Promise(resolve =>
+      resolve(argsHandler(args))
     .then((newArgs=args) => 
       handler(newArgs, streamable))
 ```
