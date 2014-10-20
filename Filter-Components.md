@@ -245,12 +245,14 @@ There are more practical use cases for using transform filter, such as rendering
 
 ```javascript
 // normalized http handler
-httpHandler(requestHead, streamable) => Promise<[responseHead, streamable]>
+httpHandler(requestHead, requestStreamable) => 
+  Promise<[responseHead, responseStreamable]>
 ```
 
 ```javascript
 // unnormalized http handler
-httpHandlerFunc(requestHead, streamable) => Promise?<[responseHead, streamable]>
+httpHandlerFunc(requestHead, requestStreamable) => 
+  Promise?<[responseHead, responseStreamable]>
 ```
 
 ```javascript
@@ -264,6 +266,10 @@ class HttpFilter extends... ExtensibleMiddleware {
   constructor(httpFilterFunc, options={})
 }
 ```
+
+Similar to [`StreamFilter`](#stream-filter), the `HttpFilter` component is constructed from unnormalized [http filter function](Architecture-Overview#filter). The filter function accepts a _normalized_ http handler and return an _unnormalized_ filtered handler function either immediately or as promises.
+
+### Definer
 
 ```javascript
 httpFilter(httpFilterFunc) => ExtensibleMiddleware
