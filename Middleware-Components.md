@@ -160,6 +160,7 @@ var greet = simpleHandlerBuilder(
   .addMiddleware(greetHi)
 
 ...
+
 var config = {
   greet: 'Yo'
 }
@@ -218,6 +219,7 @@ var greet = simpleHandlerBuilder(
   .addMiddleware(sayConfig)
 
 ...
+
 var config = {
   say: 'Hi'
 }
