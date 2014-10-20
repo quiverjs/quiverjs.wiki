@@ -269,6 +269,10 @@ class HttpFilter extends... ExtensibleMiddleware {
 
 Similar to [`StreamFilter`](#stream-filter), the `HttpFilter` component is constructed from unnormalized [http filter function](Architecture-Overview#filter). The filter function accepts a _normalized_ http handler and return an _unnormalized_ filtered handler function either immediately or as promises.
 
+Unlike stream filter, there are currently no derivative components that simplify the construction of http filter components. The reason is that with the addition of request and response header, the possible combination of simplified http filter grows exponentially and might cause too much confusion than needed. 
+
+Http filter also often need both the context of original request and response headers in order to make decision on the protocol-specific filter actions. With most of the application-specific logic implemented in stream handlers and stream filters, http filter is considered an advanced construct which users should be comfortable enough to write full filter code.
+
 ### Definer
 
 ```javascript
