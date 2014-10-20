@@ -99,4 +99,39 @@ class ConfigOverrideMiddleware extends... ExtensibleMiddleware {
 configOverrideMiddleware(overrideConfig) => ExtensibleMiddleware
 ```
 
+### Example
+
+```javascript
+import {
+  simpleHandlerBuilder,
+  configOverrideMiddleware
+} from 'quiver-component'
+
+var greetHi = configOverrideMiddleware({
+  greet: 'Hi'
+})
+
+var greet = simpleHandlerBuilder(
+  config => {
+    // greet value is always 'Hi'
+    var { greet='Hello' }
+
+    return (args, name) => 
+      greet + ', ' + name
+  },
+  'text', 'text')
+  .addMiddleware(greetHi)
+
+...
+var config = {
+  greet: 'Yo'
+}
+
+greet.loadHandler(config)
+.then(handler => {
+  // handler always use greet word 'Hi'
+  // regardless of config
+  ...
+})
+```
 ## Config Alias Middleware
