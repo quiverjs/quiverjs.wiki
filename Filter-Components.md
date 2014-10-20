@@ -33,7 +33,7 @@ class StreamFilter extends... ExtensibleMiddleware {
 }
 ```
 
-The `StreamFilter` component is constructed from [unnormalized](Component-System#unnormalized-architecture-constructs) [stream filter function](Architecture-Overview#filter). The filter function accepts a _normalized_ stream handler, i.e. the original stream handler always return promises. The filter function MAY then return an _unnormalized_ filtered handler function either immediately or inside promises.
+The `StreamFilter` component is constructed from [unnormalized](Component-System#function-normalization) [stream filter function](Architecture-Overview#filter). The filter function accepts a _normalized_ stream handler, i.e. the original stream handler always return promises. The filter function MAY then return an _unnormalized_ filtered handler function either immediately or inside promises.
 
 ### Definer
 ```javascript
