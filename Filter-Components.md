@@ -65,6 +65,8 @@ The args filter is a simplified version of stream filter that only intercepts th
 
 The args handler function is given one `args` input. It MAY modify the `args` object or return a new object to replace the original args. Since `args` is a plain object, any modification to `args` will be visible to the original handler. If the function do not return anything, i.e. returns `undefined`, the original `args` object will be passed to the original handler. The args handler function MAY return its result either immediately or wrapped inside promises.
 
+Args filter is different from regular stream handler function that accept and return json values. The difference is that args filter may apply side effects by modifying the `args` object directly. The filter MAY also insert non-json values such as functions and class instances. This makes it more flexible but not as scalable as regular json stream handlers.
+
 ### Filter conversion
 
 ```javascript
