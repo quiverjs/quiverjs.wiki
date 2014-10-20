@@ -44,8 +44,10 @@ var myFilter = streamFilter(
   (config, handler) =>
     (args, inputStreamable) =>
       handler(args, inputStreamable).then(
-        resultStreamable => { ... })
+        resultStreamable => { ... }))
 ```
+
+The example above shows a stream filter component that modifies only the result streamable of the original handler. The filter function immediately returns a filtered handler function instead of having to wrap it around promises. The filtered handler function can confidently know that the original handler function always return promises and can safely attach `.then()` to the original result.
 
 ## Args Filter
 
