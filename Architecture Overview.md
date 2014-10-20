@@ -6,6 +6,7 @@
     - [Stream Handler](#stream-handler)
     - [HTTP Handler](#http-handler)
     - [Handleable](#handleable)
+  - [Builder](#builder)
   - [Filter](#filter)
   - [Middleware](#middleware)
 
