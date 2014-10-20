@@ -280,7 +280,7 @@ import {
 
 var fileHandler = streamHandlerBuilder(
   config => {
-    // same as config.imagePath
+    // serve files resided on given directory
     var { filePath } = config
     ...
   })
