@@ -130,7 +130,7 @@ argsBuilderFilter(argsBuilderFunc) => ExtensibleMiddleware
 ## Error Filter
 
 ```javascript
-errorHandlerFunc(err) => Promise?<resultStreamable>
+errorHandlerFunc(err) => Promise?<resultStreamable?>
 ```
 
 The error filter is a stream filter that intercepts and recover errors from a stream handler. Since it is a stream filter, the error handler function SHOULD return a streamable for any non-error result. The function is unnormalized and may return a recovery result either immediately or wrapped in promises. If the error handler function returns undefined in non-error result, the original error is re-thrown and the entire handler result remain to be rejected promises.
