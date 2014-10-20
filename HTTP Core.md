@@ -71,25 +71,33 @@ class ResponseHead extends HttpHead {
 }
 ```
 
-## Subrequest
+## subrequest()
 
 ```javascript
 subrequest(requestHead, requestStream) => 
   Promise<[responseHead, responseStream]>
+```
 
+## getRequest()
+
+```javascript
 getRequest(url, requestStream) =>
   Promise<[responseHead, responseStream]>
 ```
 
-## Handler
+## streamToHttpHandler()
 
 ```javascript
 streamToHttpHandler(streamHandler) => httpHandler
+```
 
+## httpToNodeHandler()
+
+```javascript
 httpToNodeHandler(httpHandler) => nodeHandler
 ```
 
-## Server
+## startServer()
 
 ```javascript
 startServer(handlerComponent, config) =>
