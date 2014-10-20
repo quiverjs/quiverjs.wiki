@@ -61,6 +61,10 @@ class ArgsFilter extends... StreamFilter {
 }
 ```
 
+The args filter is a simplified version of stream handler that only intercepts the `args` input of the original handler.
+
+### Filter conversion
+
 ```javascript
 var argsFilterToStreamFilter = argsHandler =>
   (args, streamable) =>
@@ -69,8 +73,23 @@ var argsFilterToStreamFilter = argsHandler =>
       handler(newArgs, streamable))
 ```
 
+### Definer
+
 ```javascript
 argsFilter(argsHandlerFunc) => ExtensibleMiddleware
+```
+
+### Example
+
+```javascript
+import { error } from 'quiver-error'
+import { argsFilter } from 'quiver-component'
+
+var adminOnlyFilter = argsFilter(
+  args => {
+    if(args.username != 'admin')
+      throw error(403, 'Admin Only')
+  })
 ```
 
 ## Args Builder Filter
