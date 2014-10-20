@@ -3,6 +3,7 @@
   - [Introduction](#introduction)
   - [Handleable Middleware](#handleable-middleware)
   - [Input Handler Middleware](#input-handler-middleware)
+  - [Config Middleware](#config-middleware)
   - [Config Override Middleware](#config-override-middleware)
   - [Config Alias Middleware](#config-alias-middleware)
 
@@ -78,6 +79,24 @@ var main = simpleHandlerBuilder(
   },
   'text', 'text')
   .addMiddleware(clockMiddleware)
+```
+
+## Config Middleware
+
+```javascript
+configHandler(config) => Promise?<config?>
+```
+
+```javascript
+class ConfigMiddleware extends ExtensibleMiddleware {
+  constructor(configHandler, options={})
+}
+```
+
+### Definer
+
+```javascript
+configMiddleware(configHandler) => ExtensibleMiddleware
 ```
 
 ## Config Override Middleware
