@@ -1,3 +1,11 @@
+## Table of Contents
+
+  - [Route Types](#route-types)
+  - [Router](#router)
+  - [Route List](#route-list)
+  - [Route](#route)
+  - [Route Index](#route-index)
+
 ## Route Types
 
 ### Static Route
