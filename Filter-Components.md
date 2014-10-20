@@ -180,6 +180,26 @@ class TransformFilter extends... StreamFilter {
 }
 ```
 
+The transform filter component is a higher-order filter component that takes a stream handler component and convert it into stream filter component. It uses other stream handlers to transform either the input or result stream of the original handler.
+
+Transform filters are useful because it is harder to extend filters and filter function signature is more complicated than handler function signature. Transform filter is similar to the [pipeline handler](Handler-Components#pipeline), except that it is more flexible and an be used to extend handler without modifying the original handler definition.
+
+### Transform Modes
+
+```javascript
+transformModes :: {
+  in
+  out
+  inout
+}
+```
+
+There are 3 transform modes that can be set for transform filter. The `in` mode makes the transform filter pipe the input streamable through the transform handler before passing it to the original handler. 
+
+The `out` mode makes the transform filter intercepts the result streamable returned by the original handler and pipe it through the transform handler. 
+
+The `inout` mode performs the same stream transformation on both the input and result streamable.
+
 ### Definer
 
 ```javascript
@@ -197,6 +217,26 @@ var uppercaseHandler = simpleHandler(
 
 var uppercaseResultFilter = transformFilter(
   uppercaseHandler, 'out')
+```
+
+Above is an example trivial transform handler that converts the original handler result to uppercase. Because the transform handler is defined as a simple handler, it is much simpler to perform string conversion directly.
+
+Defining the same filter as a stream handler otherwise would result in a lot of boilerplate code that makes it hard to understand and reusable.
+
+```javascript
+import { streamFilter } from 'quiver-component'
+import { 
+  streamableToText, textToStreamable 
+} from 'quiver-stream-util'
+
+var uppercaseResultFilter = streamFilter(
+  (config, handler) =>
+    (args, streamable) =>
+      handler(args, streamable)
+      .then(streamableToText)
+      .then(result =>
+        result.toUpperCase())
+      .then(textToStreamable)
 ```
 
 ## Http Filter
