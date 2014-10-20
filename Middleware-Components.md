@@ -153,6 +153,8 @@ var configHandlerToMiddleware = configHandler =>
       builder(newConfig))
 ```
 
+Conversion from config handler to middleware function is straight forward. The middleware first calls the config handler and then pass the modified config to the original builder. The middleware is also _universal_ since it does not modify the handler result and thus can be used with any kind of builder.
+
 ### Definer
 
 ```javascript
@@ -174,6 +176,8 @@ var databaseMiddleware = configMiddleware(
     })
   })
 ```
+
+The above example shows a simple database middleware that asynchronously connects a database instance base on the database credentials in config. It is common to write config middlewares that takes in more primitive config values and inject structured objects into config so that builders can access dependencies more easily without worrying about instantiation of custom dependencies.
 
 ## Config Override Middleware
 
