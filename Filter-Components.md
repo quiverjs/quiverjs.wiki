@@ -136,10 +136,12 @@ class ErrorFilter extends... StreamFilter {
 }
 ```
 
+The `ErrorFilter` component is constructed from an error handler function.
+
 ### Conversion Function
 
 ```javascript
-var errorHandlerToErrorFilter = errorHandler =>
+var errorHandlerToStreamFilter = errorHandler =>
   (config, handler) =>
     resolve((args, streamable) =>
       handler(args, streamable)
@@ -147,8 +149,11 @@ var errorHandlerToErrorFilter = errorHandler =>
         resolve(errorHandler(err))
         .then(result) {
           if(!result) throw err
+          return result
         }))
 ```
+
+The conversion from an error handler to stream filter is fairly straight forward and the code above demonstrates how the conversion is done. `.catch()` is used to catch any rejected promise from the original handler and pass the error to the error handler. The filter then checks for non-error result if the promise is fulfilled, and throw/reject the original error if the non-error result is undefined.
 
 ### Definer
 
@@ -164,6 +169,8 @@ import { errorFilter } from 'quiver-component'
 var errorLogger = errorFilter(
   err => console.log('an error has occured!')
 ```
+
+Error filters are often used for logging errors returned from stream handlers. Above is a simple example error filter that simply logs any errors to console.
 
 ## TransformFilter
 
