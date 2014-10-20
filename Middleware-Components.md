@@ -57,10 +57,20 @@ class InputHandlerMiddleware extends... ExtensibleMiddleware {
 }
 ```
 
+The `InputHandlerMiddleware` is a higher order component that takes a handler component and loads it to `config[configKey]` during handler loading time. This is the core middleware to allow handler and middleware components to have dependency on another handler component.
+
+### options.handlerLoader
+
+By default input handler middleware loads the handler component by calling `handlerComponent.loadHandler()`. As a result the loaded handler should be of the same type as when the handler component is defined. The loader can be overloaded by supplying a `handlerLoader` value to `options` when defining the middleware.
+
+### Config Key
+
+The input handler middleware ignores any existing value in `config[configKey]` and always override it with the loaded handler. The actual handler loaders always load only one instance of the handler component and cache them at the config-global handler table.
+
 ### Definer
 
 ```javascript
-inputHandlerMiddleware(handlerComponent, configKey) =>
+inputHandlerMiddleware(handlerComponent, configKey, options) =>
   ExtensibleMiddleware
 ```
 
@@ -95,6 +105,23 @@ var main = simpleHandlerBuilder(
   },
   'text', 'text')
   .addMiddleware(clockMiddleware)
+```
+
+### Manual Loading
+
+Users SHOULD NOT manually load other handlers without using input handler middleware. Due to the [component privatization](Component-Privatization) mechanism, hard-coding the handler loading will cause all private copy of the components to load the same instance of the handler component and may cause unintended side effects.
+
+```javascript
+var clock = simpleHandler(...)
+
+// Manual loading of handler components
+// is NOT allowed
+var main = simpleHandlerBuilder(
+  async(function*(config) {
+    var clock = yield clock(config)
+    ...
+  }),
+  ...)
 ```
 
 ## Config Middleware
