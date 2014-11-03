@@ -105,7 +105,9 @@ import { barGetHandler, barPostHandler } from './bar'
 import { bazRouter } from './baz'
 
 var main = router()
-  .staticRoute('/foo', fooHandler)
+  .staticRoute('/foo', {
+    get: fooHandler
+  })
   .paramRoute('/bar/:id', {
     get: barGetHandler,
     post: barPostHandler
