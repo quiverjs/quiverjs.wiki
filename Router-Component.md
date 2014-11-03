@@ -67,22 +67,32 @@ var matcher = regexRoute(/^\/user\/(\w+)(\/.*)$/, ['id', 'path'])
 ## Router
 
 ```javascript
+routeHandler :: union {
+  Router,
+  HandlerComponent,
+  {
+    get :: HandlerComponent,
+    post :: HandlerComponent,
+    ...
+  }
+}
+
 class Router extends ExtensibleHandler {
   constructor(options={})
+
+  staticRoute(staticPath, routeHandler) => this
+  
+  paramRoute(paramPath, routeHandler) => this
+
+  regexRoute(regex, matchFields, routeHandler) => this
+
+  dynamicRoute(matcher, routeHandler) => this
+
+  defaultRoute(routeHandler) => this
 
   addRouteList(routeList) => this
 
   addRoute(routeComponent) => this
-
-  staticRoute(staticPath, handlerComponent) => this
-  
-  paramRoute(paramPath, handlerComponent) => this
-
-  regexRoute(regex, matchFields, handlerComponent) => this
-
-  dynamicRoute(matcher, handlerComponent) => this
-
-  defaultRoute(handlerComponent) => this
 }
 ```
 
@@ -109,15 +119,15 @@ var main = router()
 
 ```javascript
 class RouteList extends Component {
-  addRoute(routeComponent) => this
-
-  addStaticRoute(handlerComponent, staticPath) => this
+  staticRoute(staticPath, routeHandler) => this
   
-  addParamRoute(handlerComponent, paramPath) => this
+  paramRoute(paramPath, routeHandler) => this
 
-  addRegexRoute(handlerComponent, regex, matchFields) => this
+  regexRoute(regex, matchFields, routeHandler) => this
 
-  addDynamicRoute(handlerComponent, matcher) => this
+  dynamicRoute(matcher, routeHandler) => this
+
+  addRoute(routeComponent) => this
 
   buildRoutes(config, routeIndex)
 }
