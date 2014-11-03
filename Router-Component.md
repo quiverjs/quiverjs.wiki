@@ -72,19 +72,35 @@ class Router extends ExtensibleHandler {
 
   addRouteList(routeList) => this
 
-  setDefaultHandler(handlerComponent) => this
-
   addRoute(routeComponent) => this
 
-  addStaticRoute(handlerComponent, staticPath) => this
+  staticRoute(staticPath, handlerComponent) => this
   
-  addParamRoute(handlerComponent, paramPath) => this
+  paramRoute(paramPath, handlerComponent) => this
 
-  addRegexRoute(handlerComponent, regex, matchFields) => this
+  regexRoute(regex, matchFields, handlerComponent) => this
 
-  addDynamicRoute(handlerComponent, matcher) => this
+  dynamicRoute(matcher, handlerComponent) => this
 
+  defaultRoute(handlerComponent) => this
 }
+```
+
+### Example
+
+```javascript
+import { router } from 'quiver-component'
+import { fooHandler } from './foo'
+import { barGetHandler, barPostHandler } from './bar'
+import { bazRouter } from './baz'
+
+var main = router()
+  .staticRoute('/foo', fooHandler)
+  .paramRoute('/bar/:id', {
+    get: barGetHandler,
+    post: barPostHandler
+  })
+  .paramRoute('/baz/:restpath', bazRouter)
 ```
 
 ## Route Handler Conversion
