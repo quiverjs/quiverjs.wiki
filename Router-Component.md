@@ -68,7 +68,6 @@ var matcher = regexRoute(/^\/user\/(\w+)(\/.*)$/, ['id', 'path'])
 
 ```javascript
 routeHandler :: union {
-  Router,
   HandlerComponent,
   {
     get :: HandlerComponent,
