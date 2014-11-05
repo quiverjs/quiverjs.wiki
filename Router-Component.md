@@ -120,7 +120,9 @@ The method router also has a few built-in http features available, including pro
 
 There is little need to construct a method router manually, as it is constructed implicitly when defining routes in the main router component.
 
-## Router Component
+## Router
+
+`Router` is the main class that combines all path routing and method routing features together.
 
 ```javascript
 RouteHandler :: HandlerComponent || MethodMap
@@ -141,8 +143,19 @@ class Router extends ExtensibleHandler {
   routeList(routeList) => this
 
   addRoute(routeComponent) => this
+
+  middleware(middlewareComponent) => this
 }
 ```
+
+### Definer
+
+```javascript
+router() => Router
+makeRouter() => Router
+```
+
+The variable name `router` can be ambiguous when used in simple application that want to call a router as simply "router". To avoid such ambiguity, a second `makeRouter()` function is provided so that users can write `var router = makeRouter()`.
 
 ### Example
 
@@ -177,7 +190,7 @@ class RouteList extends Component {
 
   addRoute(routeComponent) => this
 
-  buildRoutes(config, routeIndex)
+  middleware(middlewareComponent) => this
 }
 ```
 
