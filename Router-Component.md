@@ -1,9 +1,9 @@
 ## Table of Contents
 
   - [Introduction](#introduction)
-  - [Route Types](#route-types)
   - [Router](#router)
-  - [Method Router](#method-router)
+  - [Path Routing](#path-routing)
+  - [Method Routing](#method-routing)
   - [Route List](#route-list)
   - [Route](#route)
 
@@ -12,6 +12,83 @@
 The router component is a common building block in Quiver to combine multiple [handler components](Handler-Components) together and expose them as a single API endpoint. Router is just another handler component, and user don't necessary need to use Quiver's built in router to perform routing. But because routing is so essential in web applications, Quiver provides the router as built in component to make things easy.
 
 Router has a _dual-handler_ type, i.e. it can be loaded as either stream or http handler. Routing is mainly done based on the path and http method. Both stream and http handler can be attached to a route, with stream handler be implicitly converted into http handler. The stream router can only be used to access stream handlers, while http router can be used to access both kinds of routes.
+
+
+## Router
+
+`Router` is the main class that combines all path routing and method routing features together.
+
+```javascript
+RouteHandler :: HandlerComponent || MethodMap
+
+class Router extends ExtensibleHandler {
+  constructor(options={})
+
+  staticRoute(staticPath, routeHandler) => this
+  
+  paramRoute(paramPath, routeHandler) => this
+
+  regexRoute(regex, matchFields, routeHandler) => this
+
+  dynamicRoute(matcher, routeHandler) => this
+
+  defaultRoute(routeHandler) => this
+
+  routeList(routeList) => this
+
+  addRoute(routeComponent) => this
+
+  middleware(middlewareComponent) => this
+}
+```
+
+### router.staticRoute()
+
+### router.paramRoute()
+
+### router.regexRoute()
+
+### router.dynamicRoute()
+
+### router.defaultRoute()
+
+### router.routeList()
+
+### router.addRoute()
+
+### Definer
+
+```javascript
+router() => Router
+makeRouter() => Router
+```
+
+The variable name `router` can be ambiguous when used in simple application that want to call a router as simply "router". To avoid such ambiguity, a second `makeRouter()` function is provided so that users can write 
+
+````javascript
+var router = makeRouter()
+````
+
+### Example
+
+```javascript
+import { router } from 'quiver-component'
+import { homeHandler } from './home'
+import { getUserHandler, editUserHandler } from './user'
+import { apiRouter } from './api'
+
+var main = router()
+  .staticRoute('/', {
+    get: homeHandler
+  })
+  .paramRoute('/user/:id', {
+    get: getUserHandler,
+    post: editUserHandler
+  })
+  .paramRoute('/api/:restpath', apiRouter)
+```
+
+The above example shows a router with 3 routes. The first route binds to the static root path `/` and uses `homeHandler` to serve only http GET request. The second route extracts the `id` parameter and dispatch GET and POST requests to different user handlers. The final route mounts another router handler and add the `/api` prefix to the inner routes.
 
 ## Path Routing
 
@@ -119,68 +196,6 @@ The method router is constructed from a method map, which contains case-insensit
 If the method router receives request containing method not found in its method table, it will return a 405 Method Not Allowed response. The method router also has a few built-in http features available, including proper handling of HEAD and OPTIONS request.
 
 There is little need to construct a method router manually, as it is constructed implicitly when defining routes in the main router component.
-
-## Router
-
-`Router` is the main class that combines all path routing and method routing features together.
-
-```javascript
-RouteHandler :: HandlerComponent || MethodMap
-
-class Router extends ExtensibleHandler {
-  constructor(options={})
-
-  staticRoute(staticPath, routeHandler) => this
-  
-  paramRoute(paramPath, routeHandler) => this
-
-  regexRoute(regex, matchFields, routeHandler) => this
-
-  dynamicRoute(matcher, routeHandler) => this
-
-  defaultRoute(routeHandler) => this
-
-  routeList(routeList) => this
-
-  addRoute(routeComponent) => this
-
-  middleware(middlewareComponent) => this
-}
-```
-
-### Definer
-
-```javascript
-router() => Router
-makeRouter() => Router
-```
-
-The variable name `router` can be ambiguous when used in simple application that want to call a router as simply "router". To avoid such ambiguity, a second `makeRouter()` function is provided so that users can write 
-
-````javascript
-var router = makeRouter()
-````
-
-### Example
-
-```javascript
-import { router } from 'quiver-component'
-import { homeHandler } from './home'
-import { getUserHandler, editUserHandler } from './user'
-import { apiRouter } from './api'
-
-var main = router()
-  .staticRoute('/', {
-    get: homeHandler
-  })
-  .paramRoute('/user/:id', {
-    get: getUserHandler,
-    post: editUserHandler
-  })
-  .paramRoute('/api/:restpath', apiRouter)
-```
-
-The above example shows a router with 3 routes. The first route binds to the static root path `/` and uses `homeHandler` to serve only http GET request. The second route extracts the `id` parameter and dispatch GET and POST requests to different user handlers. The final route mounts another router handler and add the `/api` prefix to the inner routes.
 
 ## Route List
 
