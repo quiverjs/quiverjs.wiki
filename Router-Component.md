@@ -39,18 +39,21 @@ matcher(path) => matchedArgs?
 The conceptual signature of matcher is as of above. The matcher is given a path string and returns a non-null object if the path is matched. The returned object contains the extracted parameters from the path, and is merged with the `args` for stream router, or `requestHead.args` for http router.
 
 ```javascript
+// Implementation signature
 matcher(path, args) => bool
 ```
 
 In the actual implementation, to optimize away merge operations, the `args` object is passed as the second argument. With that the matcher function can assign extracted parameters directly and return a boolean matched result. The matcher function MUST NOT modify the args object if the path is NOT matched.
 
-Quiver comes with two built-in types of common dynamic routes - param route and regex route. For ease of documentation, the conceptual matcher function signature is used to document different types of dynamic matchers.
+Quiver comes with two built-in types of common dynamic routes - param route and regex route. For ease of understanding in documentation, the conceptual matcher function signature is used to document different types of dynamic matchers.
 
 ### Param Route
 
 ```javascript
-paramRoute(paramPath) => matcher
+paramRoute(paramPath :: string) => matcher
 ```
+
+The param route allow easy specification of parameterized paths in the form of string. The string path may contain named parameters prefixed with `:`, which the matcher would extract the part and assign it to `args` at the given key.
 
 ```javascript
 var matcher = paramRoute('/greet/:name')
@@ -60,7 +63,7 @@ matcher('/greet/jane') => { name: 'jane' }
 matcher('/other/path') => null
 ```
 
-#### Rest Path
+The param route also accepts a special `:restpath` parameter at the end, which will capture all remaining characters in path and assigned them as new path in `args.path`. Rest path parameter is especially useful for nested routing.
 
 ```javascript
 var matcher = paramRoute('/user/:id/:restpath')
