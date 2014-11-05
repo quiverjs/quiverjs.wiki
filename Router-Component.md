@@ -100,17 +100,25 @@ For example, the same param route example can be implemented as regex route, wit
 
 ## Method Routing
 
+Method routing is the second layer of routing and is orthogonal to path routing. Method routing is done with the `MethodRouter` component, which is a http handler that dispatch requests to its handler components based on http method.
+
+```javascript
 MethodMap :: {
   get :: HandlerComponent,
   post :: HandlerComponent,
   ...
 }
 
-```javascript
 class MethodRouter extends HttpHandlerBuilder {
   constructor(methodMap)
 }
 ```
+
+The method router is constructed from a method map, which contains case-insensitive methods as keys and handler components as value. Method dispatching is implicitly wrapped into a method router before passing to path routing as single handler component.
+
+The method router also has a few built-in http features available, including proper handling of HEAD and OPTIONS request.
+
+There is little need to construct a method router manually, as it is constructed implicitly when defining routes in the main router component.
 
 ## Router Component
 
