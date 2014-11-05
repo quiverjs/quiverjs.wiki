@@ -6,7 +6,6 @@
   - [Route Handler Conversion](#route-handler-conversion)
   - [Route List](#route-list)
   - [Route](#route)
-  - [Route Index](#route-index)
 
 ## Introduction
 
@@ -22,6 +21,10 @@ staticRoute(staticPath)
 
 ```javascript
 matcher(path) => args?
+```
+
+```javascript
+matcher(path, args)
 ```
 
 ### Param Route
@@ -87,7 +90,7 @@ class Router extends ExtensibleHandler {
 
   defaultRoute(routeHandler) => this
 
-  addRouteList(routeList) => this
+  routeList(routeList) => this
 
   addRoute(routeComponent) => this
 }
@@ -135,37 +138,21 @@ class RouteList extends Component {
 ## Route
 
 ```javascript
+StaticRouteSpec :: {
+  routeType: 'static',
+  path :: string
+}
+
+DynamicRouteSpec :: {
+  routeType: 'dynamic',
+  matcher(path, args)
+}
+
+RouteSpec :: StaticRouteSpec || DynamicRouteSpec
+
 class Route extends Component {
   constructor(handlerComponent, options={})
 
-  abstract addRoute(routeIndexer, handler)
-}
-```
-
-## Route Index
-
-```javascript
-RouteIndex :: {
-  staticRoutes: {
-    '/static/path': handler,
-    ...
-  },
-  dynamicRoutes: [
-    { matcher, handler },
-    ...
-  ]
-}
-```
-
-```javascript
-RouteIndexer :: {
-  addStaticRoute(path, handleable)
-
-  addDynamicRoute(matcher, handleable)
-
-  setDefaultRoute(handleable)
-
-  stream :: RouteIndex
-  http :: RouteIndex
+  get routeSpec :: RouteSpec
 }
 ```
