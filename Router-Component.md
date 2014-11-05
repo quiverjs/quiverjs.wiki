@@ -116,7 +116,7 @@ class MethodRouter extends HttpHandlerBuilder {
 
 The method router is constructed from a method map, which contains case-insensitive methods as keys and handler components as value. Method dispatching is implicitly wrapped into a method router before passing to path routing as single handler component.
 
-The method router also has a few built-in http features available, including proper handling of HEAD and OPTIONS request.
+If the method router receives request containing method not found in its method table, it will return a 405 Method Not Allowed response. The method router also has a few built-in http features available, including proper handling of HEAD and OPTIONS request.
 
 There is little need to construct a method router manually, as it is constructed implicitly when defining routes in the main router component.
 
@@ -155,26 +155,32 @@ router() => Router
 makeRouter() => Router
 ```
 
-The variable name `router` can be ambiguous when used in simple application that want to call a router as simply "router". To avoid such ambiguity, a second `makeRouter()` function is provided so that users can write `var router = makeRouter()`.
+The variable name `router` can be ambiguous when used in simple application that want to call a router as simply "router". To avoid such ambiguity, a second `makeRouter()` function is provided so that users can write 
+
+````javascript
+var router = makeRouter()
+````
 
 ### Example
 
 ```javascript
 import { router } from 'quiver-component'
-import { fooHandler } from './foo'
-import { barGetHandler, barPostHandler } from './bar'
-import { bazRouter } from './baz'
+import { homeHandler } from './home'
+import { getUserHandler, editUserHandler } from './user'
+import { apiRouter } from './api'
 
 var main = router()
-  .staticRoute('/foo', {
-    get: fooHandler
+  .staticRoute('/', {
+    get: homeHandler
   })
-  .paramRoute('/bar/:id', {
-    get: barGetHandler,
-    post: barPostHandler
+  .paramRoute('/user/:id', {
+    get: getUserHandler,
+    post: editUserHandler
   })
-  .paramRoute('/baz/:restpath', bazRouter)
+  .paramRoute('/api/:restpath', apiRouter)
 ```
+
+The above example shows a router with 3 routes. The first route binds to the static root path `/` and uses `homeHandler` to serve only http GET request. The second route extracts the `id` parameter and dispatch GET and POST requests to different user handlers. The final route mounts another router handler and add the `/api` prefix to the inner routes.
 
 ## Route List
 
