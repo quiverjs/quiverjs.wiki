@@ -184,6 +184,8 @@ The above example shows a router with 3 routes. The first route binds to the sta
 
 ## Route List
 
+Other than `Router`, related handlers can be grouped together in a route list component. The routes can then be added as a group to different routers. This makes it easy to define complex routes by simply organizing groups of similar routes.
+
 ```javascript
 class RouteList extends Component {
   staticRoute(staticPath, routeHandler) => this
@@ -198,6 +200,34 @@ class RouteList extends Component {
 
   middleware(middlewareComponent) => this
 }
+```
+
+A route list on its own cannot be instantiated into router handler. It has to be added to a router component using the `.routeList()` method.
+
+Route list has another handy feature, which is to apply middleware to all handler components in a list. The middleware is applied to each individual handlers. Because the middleware does not affect handler components to other route lists, this is a nice way to specify "conditional" middleware such as "I want to apply this middleware to handlers in these routes, but not other"
+
+### Example
+
+```javascript
+import { routeList, router } from 'quiver-component'
+
+import { jsHandler } from './js-asset'
+import { sassHandler } from './sass-asset'
+import { cdnMiddleware } from './cdn'
+import { apiHandler } from './api'
+import { userHandler } from './user'
+import { loggerMiddleware } from './log'
+
+var assetRouteList = routeList()
+  .paramRoute('/js/:restpath', jsHandler)
+  .paramRoute('/css/:restpath', sassHandler)
+  .middleware(cdnMiddleware)
+
+var main = router()
+  .paramRoute('/api/:restpath', apiHandler)
+  .paramRoute('/user/:id', userHandler)
+  .routeList(assetRouteList)
+  .middleware(loggerMiddleware)
 ```
 
 ## Route
