@@ -70,12 +70,14 @@ var matcher = regexRoute(/^\/user\/(\w+)(\/.*)$/, ['id', 'path'])
 ## Router
 
 ```javascript
-routeHandler :: HandlerComponent ||
-  {
-    get :: HandlerComponent,
-    post :: HandlerComponent,
-    ...
-  }
+MethodMap :: {
+  get :: HandlerComponent,
+  post :: HandlerComponent,
+  ...
+}
+
+RouteHandler :: HandlerComponent ||
+  
 
 class Router extends ExtensibleHandler {
   constructor(options={})
@@ -115,6 +117,14 @@ var main = router()
   .paramRoute('/baz/:restpath', bazRouter)
 ```
 
+## Method Router
+
+```javascript
+class MethodRouter extends HttpHandler {
+  constructor(methodMap)
+}
+```
+
 ## Route Handler Conversion
 
 ## Route List
@@ -151,8 +161,9 @@ DynamicRouteSpec :: {
 RouteSpec :: StaticRouteSpec || DynamicRouteSpec
 
 class Route extends Component {
-  constructor(handlerComponent, options={})
+  constructor(routeHandler, options={})
 
   get routeSpec :: RouteSpec
+  get handlerComponent :: HandlerComponent
 }
 ```
