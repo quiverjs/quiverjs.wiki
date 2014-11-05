@@ -9,7 +9,6 @@
   - [Method Routing](#method-routing)
   - [Router](#router)
   - [Route List](#route-list)
-  - [Route](#route)
 
 ## Introduction
 
@@ -146,9 +145,9 @@ class Router extends ExtensibleHandler {
 
   routeList(routeList) => this
 
-  addRoute(routeComponent) => this
-
   middleware(middlewareComponent) => this
+
+  get handleableBuilder
 }
 ```
 
@@ -178,9 +177,9 @@ Sets a default handler in case none of the route matches.
 
 Adds a [route list](#route-list). All routes in the route list are merged with the main route list in the router.
 
-### router.addRoute()
+### router.middleware()
 
-Adds a [custom route](#route) component.
+Adds a middleware to the router handler, same way as normal handler components.
 
 ### Definer
 
@@ -230,13 +229,13 @@ class RouteList extends Component {
 
   dynamicRoute(matcher, routeHandler) => this
 
-  addRoute(routeComponent) => this
-
   middleware(middlewareComponent) => this
 }
 ```
 
 A route list on its own cannot be instantiated into router handler. It has to be added to a router component using the `.routeList()` method.
+
+### routeList.middleware()
 
 Route list has another handy feature, which is to apply middleware to all handler components in a list. The middleware is applied to each individual handlers. Because the middleware does not affect handler components to other route lists, this is a nice way to specify "conditional" middleware such as "I want to apply this middleware to handlers in these routes, but not other"
 
@@ -265,26 +264,3 @@ var main = router()
 ```
 
 The above example shows a complex main router that include an asset route list. the `loggerMiddleware` is applied once on the router handler, which affects all subhandlers including `jsHandler` and `sassHandler`. However the `cdnMiddleware` is applied individually to only `jsHandler` and `sassHandler` respectively.
-
-## Route
-
-```javascript
-StaticRouteSpec :: {
-  routeType: 'static',
-  path :: string
-}
-
-DynamicRouteSpec :: {
-  routeType: 'dynamic',
-  matcher(path, args)
-}
-
-RouteSpec :: StaticRouteSpec || DynamicRouteSpec
-
-class Route extends Component {
-  constructor(routeHandler, options={})
-
-  get routeSpec :: RouteSpec
-  get handlerComponent :: HandlerComponent
-}
-```
