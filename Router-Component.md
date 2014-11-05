@@ -230,6 +230,8 @@ var main = router()
   .middleware(loggerMiddleware)
 ```
 
+The above example shows a complex main router that include an asset route list. the `loggerMiddleware` is applied once on the router handler, which affects all subhandlers including `jsHandler` and `sassHandler`. However the `cdnMiddleware` is applied individually to only `jsHandler` and `sassHandler` respectively.
+
 ## Route
 
 ```javascript
