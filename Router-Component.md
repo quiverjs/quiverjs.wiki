@@ -82,14 +82,29 @@ matcher('/user/jane/profile/friends') => {
 ### Regex Route
 
 ```javascript
-regexRoute(regex, matchFields) => matcher
+regexRoute(regex, matchFields :: array[string]) => matcher
 ```
+
+The regex route is a dynamic matcher that matches a path based on given regex. It will then assign matched regex results to `args` based on the keys provided in the matchedFields array.
 
 ```javascript
 var matcher = regexRoute(/^\/user\/(\w+)(\/.*)$/, ['id', 'path'])
+
+matcher('/user/john/posts') => { 
+  id: 'john', 
+  path: '/posts' 
+}
 ```
 
+For example, the same param route example can be implemented as regex route, with the regular expression capturing the parameters and assign it to fields specified in matchedFields.
+
 ## Method Routing
+
+MethodMap :: {
+  get :: HandlerComponent,
+  post :: HandlerComponent,
+  ...
+}
 
 ```javascript
 class MethodRouter extends HttpHandlerBuilder {
@@ -100,12 +115,6 @@ class MethodRouter extends HttpHandlerBuilder {
 ## Router Component
 
 ```javascript
-MethodMap :: {
-  get :: HandlerComponent,
-  post :: HandlerComponent,
-  ...
-}
-
 RouteHandler :: HandlerComponent || MethodMap
 
 class Router extends ExtensibleHandler {
