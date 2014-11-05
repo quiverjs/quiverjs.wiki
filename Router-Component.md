@@ -11,8 +11,7 @@
 
 The router component is a common building block in Quiver to combine multiple [handler components](Handler-Components) together and expose them as a single API endpoint. Router is just another handler component, and user don't necessary need to use Quiver's built in router to perform routing. But because routing is so essential in web applications, Quiver provides the router as built in component to make things easy.
 
-Router has a _dual-handler_ type, i.e. it can be loaded as either stream or http handler. Routing is mainly done based on the path and http method. Both stream and http handler can be attached to a route, with stream handler be implicitly converted into http handler. The stream router can only be used to access stream handlers, while http router can be used to access both kinds of routes.
-
+Router has a _dual-handler type_, i.e. it can be loaded as either stream or http handler. Routing is mainly done based on the path and http method. Both stream and http handler can be attached to a route, with stream handler be implicitly converted into http handler. The stream router can only be used to access stream handlers, while http router can be used to access both kinds of routes.
 
 ## Router
 
