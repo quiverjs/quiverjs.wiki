@@ -13,9 +13,15 @@ The router component is a common building block in Quiver to combine multiple [h
 
 Router has a _dual-handler_ type, i.e. it can be loaded as either stream or http handler. Routing is mainly done based on the path and http method. Both stream and http handler can be attached to a route, with stream handler be implicitly converted into http handler. The stream router can only be used to access stream handlers, while http router can be used to access both kinds of routes.
 
-## Route Types
+## Path Routing
+
+Path routing is the first layer of routing. The routing decision is made based on `args.path` in the case of stream router, and `requestHead.path` for http router. There are two main types of routes - static and dynamic routing. 
+
+Path routing does NOT consider key-value parameters such as query string. Such routing is against the RESTful API principles and user should consider third-party router components if necessary.
 
 ### Static Route
+
+Static routing is based on exact match on the path string, and is optimized as table lookup using the path as key.
 
 ```javascript
 staticRoute(staticPath)
@@ -23,13 +29,22 @@ staticRoute(staticPath)
 
 ### Dynamic Route
 
-```javascript
-matcher(path) => args?
-```
+Dynamic routing is based on an array of matcher functions, which the router try to match the route by calling each matchers. The route match is based on the first matcher that returns a positive result. Dynamic routing might be slowed down based on the number of dynamic routes.
 
 ```javascript
-matcher(path, args)
+// Conceptual signature
+matcher(path) => matchedArgs?
 ```
+
+The conceptual signature of matcher is as of above. The matcher is given a path string and returns a non-null object if the path is matched. The returned object contains the extracted parameters from the path, and is merged with the `args` for stream router, or `requestHead.args` for http router.
+
+```javascript
+matcher(path, args) => bool
+```
+
+In the actual implementation, to optimize away merge operations, the `args` object is passed as the second argument. With that the matcher function can assign extracted parameters directly and return a boolean matched result. The matcher function MUST NOT modify the args object if the path is NOT matched.
+
+Quiver comes with two built-in types of common dynamic routes - param route and regex route. For ease of documentation, the conceptual matcher function signature is used to document different types of dynamic matchers.
 
 ### Param Route
 
@@ -71,7 +86,15 @@ regexRoute(regex, matchFields) => matcher
 var matcher = regexRoute(/^\/user\/(\w+)(\/.*)$/, ['id', 'path'])
 ```
 
-## Router
+## Method Routing
+
+```javascript
+class MethodRouter extends HttpHandlerBuilder {
+  constructor(methodMap)
+}
+```
+
+## Router Component
 
 ```javascript
 MethodMap :: {
@@ -118,14 +141,6 @@ var main = router()
     post: barPostHandler
   })
   .paramRoute('/baz/:restpath', bazRouter)
-```
-
-## Method Router
-
-```javascript
-class MethodRouter extends HttpHandlerBuilder {
-  constructor(methodMap)
-}
 ```
 
 ## Route List
