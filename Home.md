@@ -17,7 +17,6 @@ For a quiver overview of Quiver, check out the [repository home](..).
 
 ## TODO
 
-  - [Router Component](Router-Component)
   - [Plain Object Protocols](Plain-Object-Protocols)
   - [Build System](Build-System)
   - [Application Phases](Application-Phases)
