@@ -3,7 +3,7 @@ Quiver Documentation
 
 ## Overview
 
-This documentation wiki is currently being actively developed. For a quiver overview of Quiver, check out the [repository home](..).
+This documentation wiki is currently being actively developed. For a overview of Quiver, check out the [repository home](..).
 
 ## Currently Completed Articles
 
