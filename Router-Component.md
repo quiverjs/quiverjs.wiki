@@ -142,7 +142,7 @@ class Router extends ExtensibleHandler {
 
   dynamicRoute(matcher, routeHandler) => this
 
-  defaultRoute(routeHandler) => this
+  defaultRoute(handlerComponent) => this
 
   routeList(routeList) => this
 
@@ -152,19 +152,35 @@ class Router extends ExtensibleHandler {
 }
 ```
 
+The router addRoute methods are named according to the type of routes. In the final arguments the route handler may either be a handler component or a method map of handler components. In latter case the method map is converted into a [method router handler](#method-routing) and then indexed based on the path.
+
 ### router.staticRoute()
+
+Adds a [static route](#static-route).
 
 ### router.paramRoute()
 
+Adds a [param route](#param-route)
+
 ### router.regexRoute()
+
+Adds a [regex route](#regex-route)
 
 ### router.dynamicRoute()
 
+Adds a [dynamic route](#dynamic-route)
+
 ### router.defaultRoute()
+
+Sets a default handler in case none of the route matches.
 
 ### router.routeList()
 
+Adds a [route list](#route-list). All routes in the route list are merged with the main route list in the router.
+
 ### router.addRoute()
+
+Adds a [custom route](#route) component.
 
 ### Definer
 
