@@ -3,11 +3,14 @@
   - [Introduction](#introduction)
   - [Route Types](#route-types)
   - [Router](#router)
-  - [Route Handler Conversion](#route-handler-conversion)
+  - [Method Router](#method-router)
   - [Route List](#route-list)
+  - [Route Handler Conversion](#route-handler-conversion)
   - [Route](#route)
 
 ## Introduction
+
+The router component is a common building block in Quiver to combine multiple [handler components](Handler-Components) together and expose them as a single API endpoint. Router is just another handler component, and user don't necessary need to use Quiver's built in router to perform router. But because routing is so essential in web applications, Quiver provides the router as built in component to make things easy.
 
 ## Route Types
 
@@ -76,8 +79,7 @@ MethodMap :: {
   ...
 }
 
-RouteHandler :: HandlerComponent ||
-  
+RouteHandler :: HandlerComponent || MethodMap
 
 class Router extends ExtensibleHandler {
   constructor(options={})
@@ -120,12 +122,10 @@ var main = router()
 ## Method Router
 
 ```javascript
-class MethodRouter extends HttpHandler {
+class MethodRouter extends HttpHandlerBuilder {
   constructor(methodMap)
 }
 ```
-
-## Route Handler Conversion
 
 ## Route List
 
@@ -144,6 +144,8 @@ class RouteList extends Component {
   buildRoutes(config, routeIndex)
 }
 ```
+
+## Route Handler Conversion
 
 ## Route
 
