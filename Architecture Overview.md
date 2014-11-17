@@ -14,11 +14,11 @@
 
 Quiver has its own streams that are different from standard [Node streams](http://nodejs.org/api/stream.html). Rather than comparing with conventional concept of streams, Quiver streams are much more similar to the channel concept in [Communicating Sequential Processes](http://www.wikiwand.com/en/Communicating_sequential_processes) (CSP) and [Go](https://golang.org/doc/effective_go.html#channels).
 
-The main reason Quiver made its own streams is because Node streams are too complex and error prone. Node streams encourage subclassing abstract stream classes to implement mechanisms for reading from a source or writing to a sink. It is also cumbersome to transform a stream by subclassing the `TransformStream` class.
+The main reason Quiver made its own streams is because Node streams are too complex and error-prone. Node streams encourage subclassing abstract stream classes to implement mechanisms for reading from a source or writing to a sink. It is also cumbersome to transform a stream by subclassing the `TransformStream` class.
 
-By contrast, Quiver streams are actually channels that are non-subclass-able. For example to "implement" a "concrete" read stream, one simply create a read/write stream channel pair, write to the write stream from any underlying source, and return the read stream end for caller to consume.
+By contrast, Quiver streams are actually channels that are non-subclass-able. For example, to "implement" a "concrete" read stream, one may simply create a read/write stream channel pair, write to the write stream from any underlying source, then return the read stream end for the caller to consume.
 
-It is technically more correct to refer to Quiver streams as channels and they may be used like a general purpose CSP channel. But we will refer to the channel construct as streams since the purpose is to use it specifically for streaming.
+It is technically more correct to refer to Quiver streams as channels, and they may be used like a general purpose CSP channel. But we will refer to them as streams since they were built specifically to be used for streaming.
 
 ### Constructor
 
@@ -26,11 +26,11 @@ It is technically more correct to refer to Quiver streams as channels and they m
 createChannel() => { readStream, writeStream }
 ```
 
-A channel constructor is a function that return fresh a readStream/writeStream pair that are interconnected from inside. Anything that is written to the writeStream will be readable from the readStream. The connection between the read stream and the write stream is hidden and inaccessible. Usually a stream constructor would create a channel pair internally and return one of the end point while reading/writing to the other end point.
+A channel constructor is a function that returns a fresh `readStream`/`writeStream` pair that are interconnected from inside. Anything that is written to the `writeStream` will be readable from the `readStream`. The connection between the read stream and the write stream is hidden and inaccessible. Usually a stream constructor would create a channel pair internally and return one of the end point while reading/writing to the other end point.
 
 ### Ownership
 
-Stream channels is strictly designed to be single ownership for each of the end point. It is a programming error to attempt to read a read stream by multiple readers, or write a writeStream by multiple writers. Users who wish to expose a read stream to multiple readers may use the [Stream Utilities](quiver-stream-util) library to split a read stream into multiple instances.
+Stream channels is strictly designed to be single ownership for each of the end point. It is a programming error for multiple readers to attempt to read a single `readStream`, or for multiple writers to write to a `writeStream`. Users who wish to expose a `readStream` to multiple readers may use the [Stream Utilities](quiver-stream-util) library to split a `readStream` into multiple instances.
 
 ### Read Stream
 
@@ -42,7 +42,7 @@ readStream.closeRead(err)
 
 A read stream is a plain object with two compulsory methods. Calling `read()` will return a promise containing the read result. The read result is an object with either the `closed` or `data` key defined. 
 
-If the `closed` value is truthy, it means the reader have finished reading all data from the read stream. Otherwise the reader can get the read result from `data`. Both `closed` and `data` MUST NOT be set at the same time. i.e. If `closed` is truthy, then `data` MUST be either undefined or null. The reader MAY NOT need to call the `closeRead()` method after the `closed` signal, since the stream channel is already closed in both ends.
+If the `closed` value is truthy, it means the reader has finished reading all data from the read stream. Otherwise the reader can get the read result from `data`. Both `closed` and `data` MUST NOT be set at the same time. i.e. If `closed` is truthy, then `data` MUST be either undefined or null. The reader MAY NOT need to call the `closeRead()` method after the `closed` signal, since the stream channel is already closed in both ends.
 
 The `read()` method MUST NOT be called again until the promise returned by previous `read()` call has been resolved. Any such call is considered an error and is potentially caused by sharing the read stream with multiple readers.
 
