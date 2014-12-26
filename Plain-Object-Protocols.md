@@ -1,6 +1,6 @@
 ## Introduction
 
-## Plain Objects
+## Protocols
 
   - [Streamable](Streamable)
   - [Handleable](Handleable)
