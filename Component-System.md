@@ -13,6 +13,8 @@
 $ npm install quiver-component
 ```
 
+The [`quiver-component`](https://github.com/quiverjs/quiver-component) package implements a component system to organize [architecture construct](Architecture-Constructs) functions into components. The component system allows components to have complex dependencies defined declaratively.
+
 ## Component Constructs
 
   - [Base Component](Base-Component)
