@@ -1,4 +1,4 @@
-The [`quiver-error`](https://github.com/quiverjs/error) package provides a helper function to create errors containing HTTP error codes.
+The [`quiver-error`](https://github.com/quiverjs/quiver-error) package provides a helper function to create errors containing HTTP error codes.
 
 ```bash
 $ npm install quiver-error
