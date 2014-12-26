@@ -12,6 +12,13 @@ The handler component classes wraps around different types of handler and eventu
 
 ## Handler Component
 
+```javascript
+interface HandlerComponent {
+  isHandlerComponent :: true
+
+  toHandleableBuilder() => HandleableBuilderFunc
+}
+```
 
 ## ExtensibleHandler
 
