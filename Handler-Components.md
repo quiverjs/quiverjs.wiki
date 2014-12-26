@@ -10,6 +10,39 @@
 
 The handler component classes wraps around different types of handler and eventually convert them into [handleable builders](Architecture-Constructs#handleable-builder). The handler component classes also extend from [ExtensibleHandler](Base-Components#extensible-handler), making them easily extensible with middleware components.
 
+## Handler Component
+
+
+## ExtensibleHandler
+
+```javascript
+class ExtensibleHandler extends ExtensibleComponent {
+  toHandleableBuilder() => HandleableBuilder
+
+  abstract toMainHandleableBuilder() => HandleableBuilder
+
+  loadHandler(config) => Promise<handler>
+
+  setLoader(handlerLoader) => this
+
+  get defaultLoader :: handleableLoader
+
+  get isHandlerComponent :: true
+}
+```
+
+### handlerComponent.toHandleableBuilder()
+
+### handlerComponent.toMainHandleableBuilder()
+
+### handlerComponent.loadHandler()
+
+### handlerComponent.setLoader()
+
+### handlerComponent.defaultLoader
+
+### handlerComponent.isHandlerComponent
+
 ## Stream Handler
 
 ```javascript
