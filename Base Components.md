@@ -12,9 +12,9 @@ class Component {
 
   factory() => ComponentFactory
 
-  map(mapper)
-
   each(iteratee)
+
+  map(mapper)
 
   implement(componentMap)
 
@@ -33,15 +33,33 @@ class Component {
 
 ### component.subComponents
 
+### component.factory()
+
+### component.each()
+
+### component.map()
+
+### component.implement()
+
+### component.clone()
+
 ### component.fork()
 
-### component.doFork()
+### component.doMap()
 
 ## Extensible Component
 
 ```javascript
 class ExtensibleComponent extends Component {
-  
+  constructor(options={})
+
+  addMiddleware(middlewareComponent) => this
+
+  middleware(middlewareComponent) => this
+
+  toExtendMiddleware() => HandleableMiddleware
+
+  get middlewareComponents :: MiddlewareComponent[]
 }
 ```
 
