@@ -1,5 +1,6 @@
 ## Table of Contents
 
+  - [Introduction](#introduction)
   - [`statFile(filePath)`](#statfile)
   - [`fileExists(filePath)`](#fileexists)
   - [`fileReadStream(filePath)`](#filereadstream)
@@ -16,7 +17,7 @@
 $ npm install quiver-file-stream
 ```
 
-The [`quiver-file-stream`](https://github.com/quiverjs/file-stream) package provides helper functions to convert between streams and files. It takes advantage of the [streamable conventions](Streamable) to create file streamables that has optimized attributes of converting the streamable back to file.
+The [`quiver-file-stream`](https://github.com/quiverjs/quiver-file-stream) package provides helper functions to convert between streams and files. It takes advantage of the [streamable conventions](Streamable) to create file streamables that has optimized attributes of converting the streamable back to file.
 
 ## statFile()
 
