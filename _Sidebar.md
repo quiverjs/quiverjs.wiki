@@ -2,7 +2,7 @@
   - [Core Libraries](Core-Libraries)
   - [Core Components](Core-Components)
   - [Architecture Constructs](Architecture-Constructs)
-  - [Protocols](Protocols)
   - [Component System](Component-System)
+  - [Protocols](Protocols)
   - [Build System](Build-System)
   - [FAQ](faq)
