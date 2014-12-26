@@ -2,47 +2,72 @@
 
 ```javascript
 class Component {
+  constructor(options={})
+
   get id :: Symbol
+
+  get isQuiverComponent :: true
 
   get subComponents :: Object
 
-  makePrivate(privateTable={}) => Component
+  factory() => ComponentFactory
 
-  privatize(privateInstance, privateTable)
+  map(mapper)
+
+  each(iteratee)
+
+  implement(componentMap)
+
+  clone()
+
+  fork(forkTable={}) => Component
+
+ protected:
+  doMap(target, mapper)
 }
 ```
 
 ### component.id
 
+### component.isQuiverComponent
+
 ### component.subComponents
 
-### component.makePrivate()
+### component.fork()
 
-### component.privatize()
+### component.doFork()
+
+## Extensible Component
+
+```javascript
+class ExtensibleComponent extends Component {
+  
+}
+```
 
 ## Handler Component
 
 ```javascript
-class HandlerComponent extends Component {
-  abstract get handleableBuilder
+class HandlerComponent extends ExtensibleComponent {
+  abstract toHandleableBuilder() :: HandleableBuilder
 
   loadHandler(config) => Promise<handler>
 
-  handlerLoader :: handleableLoader
+  get defaultLoader :: handleableLoader
 }
 ```
 
-### handlerComponent.handleableBuilder
+### handlerComponent.toHandleableBuilder()
 
 ### handlerComponent.loadHandler
 
-### handlerComponent.handlerLoader
+### handlerComponent.defaultLoader
 
 ## Middleware Component
 
 ```javascript
-class MiddlewareComponent extends Component {
-  abstract get handleableMiddleware
+class MiddlewareComponent extends ExtensibleComponent {
+  abstract toHandleableMiddleware()
 }
 ```
 
