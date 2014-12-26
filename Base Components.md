@@ -46,3 +46,19 @@ class Component {
 ### component.fork()
 
 ### component.doMap()
+
+## Extensible Component
+
+```javascript
+class ExtensibleComponent extends Component {
+  constructor(options={})
+
+  addMiddleware(middlewareComponent) => this
+
+  middleware(middlewareComponent) => this
+
+  toExtendMiddleware() => HandleableMiddleware
+
+  get middlewareComponents :: MiddlewareComponent[]
+}
+```
