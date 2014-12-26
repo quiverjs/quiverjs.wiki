@@ -18,11 +18,11 @@ class Component {
 
   implement(componentMap)
 
-  clone()
-
   fork(forkTable={}) => Component
 
  protected:
+  clone()
+
   doMap(target, mapper)
 }
 ```
