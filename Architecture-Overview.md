@@ -1,0 +1,1 @@
+Page renamed to [Architecture Constructs](Architecture-Constructs)
