@@ -53,12 +53,19 @@ class Component {
 class ExtensibleComponent extends Component {
   constructor(options={})
 
+  toExtendMiddleware() => HandleableMiddlewareFunc
+
   addMiddleware(middlewareComponent) => this
 
   middleware(middlewareComponent) => this
 
-  toExtendMiddleware() => HandleableMiddleware
-
   get middlewareComponents :: MiddlewareComponent[]
 }
 ```
+
+### extensibleComponent.toExtendMiddleware()
+
+### extensibleComponent.addMiddleware()
+### extensibleComponent.middleware()
+
+### extensibleComponent.middlewareComponents
