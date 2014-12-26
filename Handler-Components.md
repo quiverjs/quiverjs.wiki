@@ -31,17 +31,17 @@ class ExtensibleHandler extends ExtensibleComponent {
 }
 ```
 
-### handlerComponent.toHandleableBuilder()
+### extensibleHandler.toHandleableBuilder()
 
-### handlerComponent.toMainHandleableBuilder()
+### extensibleHandler.toMainHandleableBuilder()
 
-### handlerComponent.loadHandler()
+### extensibleHandler.loadHandler()
 
-### handlerComponent.setLoader()
+### extensibleHandler.setLoader()
 
-### handlerComponent.defaultLoader
+### extensibleHandler.defaultLoader
 
-### handlerComponent.isHandlerComponent
+### extensibleHandler.isHandlerComponent
 
 ## Stream Handler
 
