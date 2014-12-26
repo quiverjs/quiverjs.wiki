@@ -39,7 +39,7 @@
 
 ## Introduction
 
-The [`quiver-stream-util`](https://github.com/quiverjs/stream-util) package provides common stream utility functions to manipulate and convert Quiver streams. In most simple cases user rarely need to read directly to Quiver streams.
+The [`quiver-stream-util`](https://github.com/quiverjs/quiver-stream-util) package provides common stream utility functions to manipulate and convert Quiver streams. In most simple cases user rarely need to read directly to Quiver streams.
 
 ```bash
 $ npm install quiver-stream-util
