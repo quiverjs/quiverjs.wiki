@@ -15,13 +15,13 @@ $ npm install quiver-component
 
 ## Component Constructs
 
-  - [Base Components](Base-Components)
+  - [Base Component](Base-Component)
   - [Handler Components](Handler-Components)
   - [Filter Components](Filter-Components)
   - [Middleware Components](Middleware-Components)
   - [Router Component](Router-Component)
+  - [Abstract Component](Abstract-Component)
   - [Bundle Component](Bundle-Component)
-  - [Abstract Components](Abstract-Components)
 
 ## Component Classes
 
