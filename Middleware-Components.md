@@ -9,7 +9,7 @@
 
 ## Introduction
 
-The [middleware](Architecture-Overview#middleware) components are often used to intercept and inject configs before passing to the actual builders. Although middlewares can technically intercept both config and handler results, in practice only one interception is needed and the latter interception of handler results are grouped as [filter components](Filter-Components).
+The [middleware](Architecture-Constructs#middleware) components are often used to intercept and inject configs before passing to the actual builders. Although middlewares can technically intercept both config and handler results, in practice only one interception is needed and the latter interception of handler results are grouped as [filter components](Filter-Components).
 
 ### Config Side Effects
 
@@ -38,7 +38,7 @@ class HandleableMiddleware extends... ExtensibleMiddleware {
 }
 ```
 
-The `HandleableMiddleware` component is constructed from [unnormalized](Component-System#function-normalization) [middleware function](Architecture-Overview#middleware). The middleware function accepts a _normalized_ [handleable builder function](Architecture-Overview#handleable-builder) that return promises that yield [handleables](Architecture-Overview#handleable) containing _normalized_ handler functions.
+The `HandleableMiddleware` component is constructed from [unnormalized](Component-System#function-normalization) [middleware function](Architecture-Constructs#middleware). The middleware function accepts a _normalized_ [handleable builder function](Architecture-Constructs#handleable-builder) that return promises that yield [handleables](Architecture-Constructs#handleable) containing _normalized_ handler functions.
 
 The middleware function MAY skip the original handleable builder function and immediately return a handleable result. Regardless, the handleable MUST contain normalized handler functions and no normalization or conversion is done on the returned handleable.
 

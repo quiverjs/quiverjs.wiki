@@ -33,7 +33,7 @@ class StreamFilter extends... ExtensibleMiddleware {
 }
 ```
 
-The `StreamFilter` component is constructed from [unnormalized](Component-System#function-normalization) [stream filter function](Architecture-Overview#filter). The filter function accepts a _normalized_ stream handler, i.e. the original stream handler always return promises. The filter function MAY then return an _unnormalized_ filtered handler function either immediately or inside promises.
+The `StreamFilter` component is constructed from [unnormalized](Component-System#function-normalization) [stream filter function](Architecture-Constructs#filter). The filter function accepts a _normalized_ stream handler, i.e. the original stream handler always return promises. The filter function MAY then return an _unnormalized_ filtered handler function either immediately or inside promises.
 
 ### Definer
 ```javascript
@@ -119,7 +119,7 @@ class ArgsBuilderFilter extends... StreamFilter {
 }
 ```
 
-Similar to `ArgsFilter`, the `ArgsBuilderFilter` accepts unnormalized [builder function](Architecture-Overview#builder) that yields a args handler function. This allows args filters to be configurable with `config` while remain simple.
+Similar to `ArgsFilter`, the `ArgsBuilderFilter` accepts unnormalized [builder function](Architecture-Constructs#builder) that yields a args handler function. This allows args filters to be configurable with `config` while remain simple.
 
 ### Definer
 
@@ -272,7 +272,7 @@ class HttpFilter extends... ExtensibleMiddleware {
 }
 ```
 
-Similar to [`StreamFilter`](#stream-filter), the `HttpFilter` component is constructed from unnormalized [http filter function](Architecture-Overview#filter). The filter function accepts a _normalized_ http handler and return an _unnormalized_ filtered handler function either immediately or as promises.
+Similar to [`StreamFilter`](#stream-filter), the `HttpFilter` component is constructed from unnormalized [http filter function](Architecture-Constructs#filter). The filter function accepts a _normalized_ http handler and return an _unnormalized_ filtered handler function either immediately or as promises.
 
 Unlike stream filter, there are currently no derivative components that simplify the construction of http filter components. The reason is that with the addition of request and response header, the possible combination of simplified http filter grows exponentially and might cause too much confusion than needed. 
 

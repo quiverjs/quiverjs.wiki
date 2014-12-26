@@ -53,7 +53,7 @@ $ npm install quiver-stream-util
 createChannel() => { readStream, writeStream }
 ```
 
-Creates a readStream-writeStream pair for streaming data. The API for the stream methods is available at the [stream architecture](Architecture-Overview#stream-channel) page.
+Creates a readStream-writeStream pair for streaming data. The API for the stream methods is available at the [stream architecture](Architecture-Constructs#stream-channel) page.
 
 This is the reference implementation for creating stream channels. The actual code resides on the [`quiver-stream-channel`](https://github.com/quiverjs/stream-channel) package but re-exported by `quiver-stream-util` for convenience. Third party implementations may be written as long as the stream APIs conform to the standard.
 

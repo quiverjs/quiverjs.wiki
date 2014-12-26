@@ -8,7 +8,7 @@
 
 ## Introduction
 
-The handler component classes wraps around different types of handler and eventually convert them into [handleable builders](Architecture-Overview#handleable-builder). The handler component classes also extend from [ExtensibleHandler](Base-Components#extensible-handler), making them easily extensible with middleware components.
+The handler component classes wraps around different types of handler and eventually convert them into [handleable builders](Architecture-Constructs#handleable-builder). The handler component classes also extend from [ExtensibleHandler](Base-Components#extensible-handler), making them easily extensible with middleware components.
 
 ## Stream Handler
 
@@ -25,7 +25,7 @@ class StreamHandler extends... ExtensibleHandler {
 }
 ```
 
-The `StreamHandler` component is constructed from an [unnormalized](Component-System#function-normalization) [stream handler function](Architecture-Overview#stream-handler). Skipping the builder function, the stream handler component will ignore the provided `config` during handler loading time and return the stream handler function straight.
+The `StreamHandler` component is constructed from an [unnormalized](Component-System#function-normalization) [stream handler function](Architecture-Constructs#stream-handler). Skipping the builder function, the stream handler component will ignore the provided `config` during handler loading time and return the stream handler function straight.
 
 `StreamHandler` overrides the handlerLoader to be a stream handler loader. So calling [loadHandler()](Base-Components#handlercomponentloadhandler) on the component instance should yield a stream handler function, assuming the attribute is not overridden.
 
@@ -35,7 +35,7 @@ The `StreamHandler` component is constructed from an [unnormalized](Component-Sy
 streamHandler(streamHandlerFunc) => ExtensibleHandler
 ```
 
-The `streamHandler()` [component definer function](Component-System#component-definer), not to be confused with [stream handler function](Architecture-Overview#stream-handler), wraps around the constructor of `StreamHandler` and returns a new component instance. From caller perspective, the returned component from `streamHandler()` SHOULD NOT be assumed to be instance of `StreamHandler`, but instead a generic `ExtensibleHandler` instance.
+The `streamHandler()` [component definer function](Component-System#component-definer), not to be confused with [stream handler function](Architecture-Constructs#stream-handler), wraps around the constructor of `StreamHandler` and returns a new component instance. From caller perspective, the returned component from `streamHandler()` SHOULD NOT be assumed to be instance of `StreamHandler`, but instead a generic `ExtensibleHandler` instance.
 
 ### Example
 
@@ -62,7 +62,7 @@ class StreamHandlerBuilder extends... ExtensibleHandler {
 }
 ```
 
-Similar to `StreamHandler` component, the `StreamHandlerBuilder` component is built from an unnormalized [builder](Architecture-Overview#builder) function which returns an unnormalized stream handler function.
+Similar to `StreamHandler` component, the `StreamHandlerBuilder` component is built from an unnormalized [builder](Architecture-Constructs#builder) function which returns an unnormalized stream handler function.
 
 ### Definer
 ```javascript
@@ -71,7 +71,7 @@ streamHandlerBuilder(streamHandlerBuilderFunc) => ExtensibleHandler
 
 ## Simple Handler
 
-In many cases a stream handler implementation might just return basic types that do not require the complicated [stream manipulation](Architecture-Overview#stream-channel) features in Quiver. For these simple cases Quiver provides the `SimpleHandler` component to reduce the boilerplate of stream handler functions and give more focus on application logic.
+In many cases a stream handler implementation might just return basic types that do not require the complicated [stream manipulation](Architecture-Constructs#stream-channel) features in Quiver. For these simple cases Quiver provides the `SimpleHandler` component to reduce the boilerplate of stream handler functions and give more focus on application logic.
 
 ```javascript
 simpleHandlerFunc(args, body :: InputType) => 
@@ -168,7 +168,7 @@ class SimpleHandlerBuilder extends... StreamHandler {
 }
 ```
 
-Similar to `SimpleHandler`, `SimpleHandlerBuilder` is constructed from an unnormalized [builder function](Architecture-Overview#builder) that yields a simple handler function of provided simple types.
+Similar to `SimpleHandler`, `SimpleHandlerBuilder` is constructed from an unnormalized [builder function](Architecture-Constructs#builder) that yields a simple handler function of provided simple types.
 
 ### Definer
 
@@ -208,7 +208,7 @@ class HttpHandler extends... ExtensibleHandler {
 }
 ```
 
-The `HttpHandler` component is constructed from unnormalized [http handler function](Architecture-Overview#http-handler). Calling `loadHandler()` on a http handler component should yield a http handler, if the handler loader is not overridden.
+The `HttpHandler` component is constructed from unnormalized [http handler function](Architecture-Constructs#http-handler). Calling `loadHandler()` on a http handler component should yield a http handler, if the handler loader is not overridden.
 
 ### Definer
 
@@ -244,7 +244,7 @@ class Handleable extends... ExtensibleHandler {
 }
 ```
 
-The `Handleable` component trivially wraps around [handleable object](Architecture-Overview#handleable) that contains _normalized_ handler functions. NO conversion or normalization will be made on the handleable object.
+The `Handleable` component trivially wraps around [handleable object](Architecture-Constructs#handleable) that contains _normalized_ handler functions. NO conversion or normalization will be made on the handleable object.
 
 ### Definer
 
@@ -260,7 +260,7 @@ class HandleableBuilder extends... ExtensibleHandler {
 }
 ```
 
-The `HandleableBuilder` component is made from _unnormalized_ [builder function](Architecture-Overview#builder) that yields [handleable object](Architecture-Overview#handleable) containing _normalized_ handler functions. No conversion or normalization will be made on the returned handleable object from the builder function.
+The `HandleableBuilder` component is made from _unnormalized_ [builder function](Architecture-Constructs#builder) that yields [handleable object](Architecture-Constructs#handleable) containing _normalized_ handler functions. No conversion or normalization will be made on the returned handleable object from the builder function.
 
 ### Definer
 
