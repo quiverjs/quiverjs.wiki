@@ -7,7 +7,7 @@ This documentation wiki is currently being actively developed. For a quick overv
 
 ## Currently Completed Articles
 
-  - [Architecture Overview](Architecture-Constructs)
+  - [Architecture Constructs](Architecture-Constructs)
   - [Streamable](Streamable)
   - [Component-System](Component-System)
   - [Stream Utilities](Stream-Utilities)
