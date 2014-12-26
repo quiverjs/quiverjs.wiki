@@ -17,9 +17,9 @@ The handler component classes wraps around different types of handler and eventu
 
 ```javascript
 class ExtensibleHandler extends ExtensibleComponent {
-  toHandleableBuilder() => HandleableBuilder
+  toHandleableBuilder() => HandleableBuilderFunc
 
-  abstract toMainHandleableBuilder() => HandleableBuilder
+  abstract toMainHandleableBuilder() => HandleableBuilderFunc
 
   loadHandler(config) => Promise<handler>
 
