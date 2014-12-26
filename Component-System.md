@@ -55,8 +55,8 @@ streamHandler(...) => StreamHandler
 
 As an example, the `quiver-component` library exports the `streamHandler()` function that is really a definer function that has the same signature as the `StreamHandler` constructor.
 
-```
-// At architecture level streamHandler is referred to this function
+```javascript
+// At architecture level, streamHandler is referred to this function
 streamHandlerFunc(args, streamable) => Promise<streamable>
 ```
 
