@@ -1,5 +1,6 @@
 ## Libraries
 
+  - [Core](Core)
   - [Errors](Errors)
   - [Promises](Promises)
   - [Object Copying](Object-Copying)
@@ -11,6 +12,7 @@
 
 ### Library Packages
 
+  - [`quiver-core`](Core)
   - [`quiver-error`](Errors)
   - [`quiver-object`](https://github.com/quiverjs/object)
   - [`quiver-promise`](Promises)
