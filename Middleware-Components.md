@@ -21,6 +21,25 @@ The simplest solution to this is to avoid writing middlewares that change shared
 
 Another common technique is to store the actual config at some unique location, such as in a symbol key or `config.global`, and then alias it to a transiant short config key right before the target handler is loaded. In such case the value of the short config key keeps changing throughout each component loading, but the component always get the right value regardless of naming collisions.
 
+## Extensible Middleware
+
+```javascript
+class ExtensibleMiddleware extends ExtensibleComponent {
+  toHandleableMiddleware() => HandleableMiddlewareFunc
+
+  toMainHandleableMiddleware() => HandleableMiddlewareFunc
+
+  get isMiddlewareComponent :: true
+}
+```
+
+### extensibleMiddleware.toHandleableMiddleware()
+
+### extensibleMiddleware.toMainHandleableMiddleware()
+
+### extensibleMiddleware.isMiddlewareComponent
+
+
 ## Handleable Middleware
 
 ```javascript
