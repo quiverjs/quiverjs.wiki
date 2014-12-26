@@ -15,7 +15,7 @@ This documentation wiki is currently being actively developed. For a quick overv
 
 ## TODO
 
-  - [Plain Object Protocols](Plain-Object-Protocols)
+  - [Protocols](Protocols)
   - [Build System](Build-System)
   - [Application Phases](Application-Phases)
   - [Component Privatization](Component-Privatization)
