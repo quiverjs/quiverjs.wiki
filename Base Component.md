@@ -60,6 +60,14 @@ class ExtensibleComponent extends Component {
   middleware(middlewareComponent) => this
 
   get middlewareComponents :: MiddlewareComponent[]
+
+  inputHandler(handlerComponent, configKey, options={}) => this
+
+  inputHandlers(handlerMap) => this
+
+  configOverride(overrideMap) => this
+
+  configAlias(aliasMap) => this
 }
 ```
 
