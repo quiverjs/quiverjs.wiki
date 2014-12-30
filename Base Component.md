@@ -29,6 +29,12 @@ class Component {
 
 ### component.id
 
+```javascript
+component.id :: Symbol
+```
+
+Every component has a component ID that uniquely identify the component. [ES6 Symbol](http://www.2ality.com/2014/12/es6-symbols.html) is used as the ID type to guarantee key uniqueness. It is used to identify loaded handler instances from `config` during loading time so that it is only loaded once. When a component is cloned or forked, the new component will get a different ID.
+
 ### component.isQuiverComponent
 
 ### component.subComponents
