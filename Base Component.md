@@ -68,19 +68,18 @@ Iterate through all subcomponents using an iteratee function.
 ```javascript
 function mapper(Component) => Component
 
-component.map(mapper)
+component.map(mapper) => Component
 ```
 
-Map all subcomponents by converting them into some other component.
+Map all subcomponents by converting them into some other component. This is useful for component manipulation where we want to manipulate a component together with its subcomponents. The result of the map will return a new copy of the component containing the mapped subcomponents. The original component _should_ remain the same after mapping.
+
+For example, let's say if we want to add a debug middleware to a component and all its subcomponents. We can use `.map()` to do something similar as follow:
 
 ```javascript
 // Example
 var debuggableComponent = component =>
-  component.map(
-    subcomponent =>
-      subcomponent.fork()
-        .middleware(debugMiddleware))
-  .middleware(debugMiddleware)
+  component.map(debuggableComponent)
+    .middleware(debugMiddleware)
 ```
 
 ### component.clone()
