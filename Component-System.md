@@ -1,19 +1,10 @@
 ## Table of Contents
 
-  - [Introduction](#introduction)
   - [Component Constructs](#component-constructs)
+  - [Introduction](#introduction)
   - [Component Classes](#component-classes)
   - [Component Definer](#component-definer)
   - [Function Normalization](#function-normalization)
-  - [Component Privatization](Component-Privatization)
-
-## Introduction
-
-```bash
-$ npm install quiver-component
-```
-
-The [`quiver-component`](https://github.com/quiverjs/quiver-component) package implements a component system to organize [architecture construct](Architecture-Constructs) functions into components. The component system allows components to have complex dependencies defined declaratively.
 
 ## Component Constructs
 
@@ -24,6 +15,14 @@ The [`quiver-component`](https://github.com/quiverjs/quiver-component) package i
   - [Router Component](Router-Component)
   - [Abstract Component](Abstract-Component)
   - [Bundle Component](Bundle-Component)
+
+## Introduction
+
+```bash
+$ npm install quiver-component
+```
+
+The [`quiver-component`](https://github.com/quiverjs/quiver-component) package implements a component system to organize [architecture construct](Architecture-Constructs) functions into components. The component system allows components to have complex dependencies defined declaratively.
 
 ## Component Classes
 
