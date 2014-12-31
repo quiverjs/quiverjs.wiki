@@ -8,7 +8,7 @@ class Component {
 
   get isQuiverComponent :: true
 
-  get subComponents :: Object
+  get subComponents :: ObjectMap<Component>
 
   factory() => ComponentFactory
 
@@ -37,23 +37,59 @@ Every component has a component ID that uniquely identify the component. [ES6 Sy
 
 ### component.isQuiverComponent
 
+```javascript
+component.isQuiverComponent :: true
+```
+
 This is a duck-typing check to see if an object is a quiver component. Objects having this set to true are expected to have the same methods and behaviors as the official `Component` class.
 
 ### component.subComponents
 
-Get a map of sub-components used inside a component. This is used as convenient place for subclasses to store sub-components. Sub-components _should_ be stored in this map unless traversal methods `.each()` and `.doMap()` are overridden.
+```javascript
+component.subComponents :: ObjectMap<Component>
+```
+
+Get a map of subcomponents used inside a component. This is not meant to be exhaustive list of all subcomponents. For proper list of all subcomponents, use `component.each()`.
+
+This is used as convenient place for subclasses to store sub-components. Subcomponents _should_ be stored in this map unless traversal methods `.each()` and `.doMap()` are overridden.
 
 ### component.each()
 
+```javascript
+function iteratee(Component)
+
+component.each(iteratee)
+```
+
+Iterate through all subcomponents using an iteratee function.
+
 ### component.map()
 
-### component.implement()
+```javascript
+function mapper(Component) => Component
+
+component.map(mapper)
+```
+
+Map all subcomponents by converting them into some other component.
+
+```javascript
+// Example
+var debuggableComponent = component =>
+  component.map(
+    subcomponent =>
+      subcomponent.fork()
+        .middleware(debugMiddleware))
+  .middleware(debugMiddleware)
+```
 
 ### component.clone()
 
 ### component.fork()
 
 ### component.factory()
+
+### component.implement()
 
 ### component.doMap()
 
