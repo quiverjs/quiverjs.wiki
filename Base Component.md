@@ -37,9 +37,11 @@ Every component has a component ID that uniquely identify the component. [ES6 Sy
 
 ### component.isQuiverComponent
 
+This is a duck-typing check to see if an object is a quiver component. Objects having this set to true are expected to have the same methods and behaviors as the official `Component` class.
+
 ### component.subComponents
 
-### component.factory()
+Get a map of sub-components used inside a component. This is used as convenient place for subclasses to store sub-components. Sub-components _should_ be stored in this map unless traversal methods `.each()` and `.doMap()` are overridden.
 
 ### component.each()
 
@@ -50,6 +52,8 @@ Every component has a component ID that uniquely identify the component. [ES6 Sy
 ### component.clone()
 
 ### component.fork()
+
+### component.factory()
 
 ### component.doMap()
 
