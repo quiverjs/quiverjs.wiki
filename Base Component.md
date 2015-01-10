@@ -1,3 +1,9 @@
+## Introduction
+
+The Quiver component system is made of instances of `Component`. The `Component` base class is designed to be a data structure resembling a node inside a [directed acyclic graph](http://en.wikipedia.org/wiki/Directed_acyclic_graph). The key role of the `Component` class is to contain any number of subcomponents that are also instance of `Component`.
+
+The `Component` base class provides various methods to manipulate its subcomponent graphs, including ways to create new and distinct copies of component graph.
+
 ```javascript
 class Component {
   constructor(options={})
