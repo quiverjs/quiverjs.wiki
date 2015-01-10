@@ -1,8 +1,24 @@
+## Table of Contents
+  - [Introduction](#introduction)
+  - [Class Overview](#class-overview)
+  - [component.id](#componentid)
+  - [component.isQuiverComponent](#componentisquivercomponent)
+  - [component.subComponents](#componentsubcomponents)
+  - [component.each()](#componenteach)
+  - [component.map()](#componentmap)
+  - [component.clone()](#componentclone)
+  - [component.fork()](#componentfork)
+  - [component.factory()](#componentfactory)
+  - [component.implement()](#componentimplement)
+  - [component.doMap()](#componentdomap)
+
 ## Introduction
 
 The Quiver component system is made of instances of `Component`. The `Component` base class is designed to be a data structure resembling a node inside a [directed acyclic graph](http://en.wikipedia.org/wiki/Directed_acyclic_graph). The key role of the `Component` class is to contain any number of subcomponents that are also instance of `Component`.
 
 The `Component` base class provides various methods to manipulate its subcomponent graphs, including ways to create new and distinct copies of component graph.
+
+## Class Overview
 
 ```javascript
 class Component {
@@ -14,19 +30,19 @@ class Component {
 
   get subComponents :: ObjectMap<Component>
 
-  factory() => ComponentFactory
-
   each(iteratee)
 
   map(mapper)
 
-  implement(componentMap)
+  clone()
 
   fork(forkTable={}) => Component
 
- protected:
-  clone()
+  factory() => ComponentFactory
 
+  implement(componentMap)
+
+ protected:
   doMap(target, mapper)
 }
 ```
