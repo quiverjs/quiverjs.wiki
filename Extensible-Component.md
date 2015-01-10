@@ -1,14 +1,18 @@
+## Introduction
+
+The `ExtensibleComponent` class enables component instances to add [middleware components](Middleware-Components) as its subcomponents. The middleware components can then be combined into a single [handleable middleware](Architecture-Constructs#middleware) that can be applied to other handler or middleware constructs.
+
+## Class Overview
+
 ```javascript
 class ExtensibleComponent extends Component {
-  constructor(options={})
-
-  toExtendMiddleware() => HandleableMiddlewareFunc
-
   addMiddleware(middlewareComponent) => this
 
   middleware(middlewareComponent) => this
 
   get middlewareComponents :: MiddlewareComponent[]
+
+  toExtendMiddleware() => HandleableMiddlewareFunc
 
   inputHandler(handlerComponent, configKey, options={}) => this
 
@@ -20,9 +24,30 @@ class ExtensibleComponent extends Component {
 }
 ```
 
-### extensibleComponent.toExtendMiddleware()
-
 ### extensibleComponent.addMiddleware()
 ### extensibleComponent.middleware()
 
+```javascript
+extensibleComponent.addMiddleware(middlewareComponent) => this
+```
+
+Adds a middleware component to the end of the component's middleware list.
+
 ### extensibleComponent.middlewareComponents
+
+```javascript
+extensibleComponent.middlewareComponents => MiddlewareComponent[]
+```
+
+Get the array of middleware components added.
+
+### extensibleComponent.toExtendMiddleware()
+
+```javascript
+function handeableMiddlewareFunc(config, handleableBuilderFunc) => 
+  Promise<handleable>
+
+extensibleComponent.toExtendMiddleware() => handeableMiddlewareFunc
+```
+
+Combines the [handleable middleware functions](Architecture-Constructs#handleable-middleware) of all middleware components and returns a single handleable middleware function.
