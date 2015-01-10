@@ -1,3 +1,11 @@
+## Table of Contents
+
+  - [Introduction](#introduction)
+  - [Class Overview](#class-overview)
+  - [extensibleComponent.addMiddleware()](#extensiblecomponentaddmiddleware)
+  - [extensibleComponent.middlewareComponents](#extensiblecomponentmiddlewarecomponents)
+  - [extensibleComponent.toExtendMiddleware()](#extensiblecomponenttoextendmiddleware)
+
 ## Introduction
 
 The `ExtensibleComponent` class enables component instances to add [middleware components](Middleware-Components) as its subcomponents. The middleware components can then be combined into a single [handleable middleware](Architecture-Constructs#middleware) that can be applied to other handler or middleware constructs.
@@ -31,7 +39,7 @@ class ExtensibleComponent extends Component {
 extensibleComponent.addMiddleware(middlewareComponent) => this
 ```
 
-Adds a middleware component to the end of the component's middleware list.
+Adds a middleware component to the end of the component's middleware list. The `.middleware()` method is a short hand alias to `.addMiddleware()`.
 
 ### extensibleComponent.middlewareComponents
 
@@ -51,3 +59,4 @@ extensibleComponent.toExtendMiddleware() => handeableMiddlewareFunc
 ```
 
 Combines the [handleable middleware functions](Architecture-Constructs#handleable-middleware) of all middleware components and returns a single handleable middleware function.
+
