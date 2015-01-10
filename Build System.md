@@ -52,6 +52,40 @@ module.exports = require('./es5/lib/component.js')
 
 ## Compilation
 
+The source directories containing ES6 code can be transpiled into ES5 using the traceur command as follow:
+
 ```bash
 $ traceur --dir lib es5/lib --modules commonjs
+```
+
+Refer to [Traceur documentation](https://github.com/google/traceur-compiler/wiki/Options-for-Compiling) for other options in transpiling ES6 code.
+
+## Package.json
+
+We can use the [npm scripts](https://docs.npmjs.com/misc/scripts) and [npm run](http://substack.net/task_automation_with_npm_run) features to automate the building process. Following is an example script field inside [`package.json`](https://github.com/quiverjs/quiver-component/blob/master/package.json):
+
+```json
+// package.json
+{
+  "name": "my-first-quiver-component"
+  ...
+  "scripts": {
+    "test": "mocha es5/test",
+    "pretest": "npm run build",
+    "prepublish": "npm run build",
+    "build": "npm run build-lib && npm run build-test",
+    "build-lib": "traceur --dir lib es5/lib --modules commonjs",
+    "build-test": "traceur --dir test es5/test --modules commonjs"
+  }
+}
+```
+
+The npm scripts above will automatically recompile all ES6 code before testing and publishing. So to run the unit tests, one can simply run `npm test`. The source files can also be manually compiled using the `npm run build` command.
+
+```bash
+# Run all unit tests
+$ npm test
+
+# Compile all ES6 source files
+$ npm run build
 ```
