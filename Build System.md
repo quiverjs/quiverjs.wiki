@@ -64,11 +64,11 @@ Refer to [Traceur documentation](https://github.com/google/traceur-compiler/wiki
 
 We can use the [npm scripts](https://docs.npmjs.com/misc/scripts) and [npm run](http://substack.net/task_automation_with_npm_run) features to automate the building process. Following is an example script field inside [`package.json`](https://github.com/quiverjs/quiver-component/blob/master/package.json):
 
-```json
+```javascript
 // package.json
 {
-  "name": "my-first-quiver-component"
-  ...
+  "name": "my-first-quiver-component",
+  ...,
   "scripts": {
     "test": "mocha es5/test",
     "pretest": "npm run build",
