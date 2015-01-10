@@ -5,6 +5,11 @@
   - [extensibleComponent.addMiddleware()](#extensiblecomponentaddmiddleware)
   - [extensibleComponent.middlewareComponents](#extensiblecomponentmiddlewarecomponents)
   - [extensibleComponent.toExtendMiddleware()](#extensiblecomponenttoextendmiddleware)
+  - [extensibleComponent.inputHandler()](#extensiblecomponentinputhandler)
+  - [extensibleComponent.inputHandlers()](#extensiblecomponentinputhandlers)
+  - [extensibleComponent.argsFilter()](#extensiblecomponentargsfilter)
+  - [extensibleComponent.configOverride()](#extensiblecomponentconfigoverride)
+  - [extensibleComponent.configAlias()](#extensiblecomponentconfigalias)
 
 ## Introduction
 
@@ -68,7 +73,8 @@ Combines the [handleable middleware functions](Architecture-Constructs#handleabl
 extensibleComponent.inputHandler(handlerComponent, configKey) => this
 
 // short hand for
-extensibleComponent.middleware(inputHandlerMiddleware(handlerComponent, configKey))
+extensibleComponent.middleware(
+  inputHandlerMiddleware(handlerComponent, configKey))
 ```
 
 Short hand for adding [input handler middleware component](Middleware-Components#input-handler-middleware)
@@ -80,6 +86,19 @@ extensibleComponent.inputHandler(handlerComponents) => this
 ```
 
 Short hand for adding multiple input handler middleware components, with the key being the config key.
+
+### extensibleComponent.argsFilter()
+
+```javascript
+function argsFilterFunc(args) => Promise?<args?>
+
+extensibleComponent.argsFilter(argsFilterFunc) => this
+
+// short hand for
+extensibleComponent.middleware(argsFilter(argsFilterFunc)) => this
+```
+
+Short hand for adding an [args filter component](Filter-Components#args-filter)
 
 ### extensibleComponent.configOverride()
 
