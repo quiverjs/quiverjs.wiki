@@ -134,6 +134,12 @@ export var makeCustomComponent = customComponent.factory()
 
 ### component.implement()
 
+```javascript
+component.implement(implTable :: ObjectMap<Component>)
+```
+
+Implements [abstract subcomponents](Abstract-Component) by providing an table containing the implementation mapping. This allows user declare dependencies to abstract component and wait for a concrete component to be "injected" later during application setup.
+
 ### component.doMap()
 
 ## Extensible Component
