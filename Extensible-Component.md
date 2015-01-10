@@ -22,9 +22,11 @@ class ExtensibleComponent extends Component {
 
   toExtendMiddleware() => HandleableMiddlewareFunc
 
-  inputHandler(handlerComponent, configKey, options={}) => this
+  inputHandler(handlerComponent, configKey) => this
 
   inputHandlers(handlerMap) => this
+
+  argsFilter(argsFilterFunc) => this
 
   configOverride(overrideMap) => this
 
@@ -60,3 +62,43 @@ extensibleComponent.toExtendMiddleware() => handeableMiddlewareFunc
 
 Combines the [handleable middleware functions](Architecture-Constructs#handleable-middleware) of all middleware components and returns a single handleable middleware function.
 
+### extensibleComponent.inputHandler()
+
+```javascript
+extensibleComponent.inputHandler(handlerComponent, configKey) => this
+
+// short hand for
+extensibleComponent.middleware(inputHandlerMiddleware(handlerComponent, configKey))
+```
+
+Short hand for adding [input handler middleware component](Middleware-Components#input-handler-middleware)
+
+### extensibleComponent.inputHandlers()
+
+```javascript
+extensibleComponent.inputHandler(handlerComponents) => this
+```
+
+Short hand for adding multiple input handler middleware components, with the key being the config key.
+
+### extensibleComponent.configOverride()
+
+```javascript
+extensibleComponent.configOverride(overrideMap) => this
+
+// short hand for
+extensibleComponent.middleware(configOverrideMiddleware(overrideMap))
+```
+
+Short hand for adding a [config override middleware component](Middleware-Components#config-override-middleware)
+
+### extensibleComponent.configAlias()
+
+```javascript
+extensibleComponent.configAlias(aliasMap) => this
+
+// short hand for
+extensibleComponent.middleware(configAliasMiddleware(aliasMap))
+```
+
+Short hand for adding a [config alias middleware component](Middleware-Components#config-alias-middleware)
