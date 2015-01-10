@@ -4,10 +4,10 @@
   - [createPromise()](#createpromise)
   - [resolve()](#resolve)
   - [reject()](#reject)
+  - [timeout()](#timeout)
   - [safePromised()](#safepromised)
   - [promisify()](#promisify)
   - [async()](#async)
-  - [timeout()](#timeout)
   - [promisifyMethod()](#promisifymethod)
   - [promisifyMethods()](#promisifymethods)
 
@@ -44,6 +44,21 @@ reject(err) => Promise
 ```
 
 Short hand for `Promise.reject()`
+
+## timeout()
+
+```javascript
+timeout(milliseconds) => Promise
+```
+
+Convenient function for creating a timeout promise.
+
+```javascript
+// Implementation
+var timeout = time =>
+  createPromise(resolve =>
+    setTimeout(resolve, time))
+```
 
 ## safePromised()
 
@@ -100,34 +115,37 @@ var promiseFunction = (foo, bar) =>
       compute(fooResult, barResult)))
 ```
 
-## timeout()
+Quiver uses the `async()` wrapper function instead of transpiling [async-await code from Traceur](https://github.com/google/traceur-compiler/wiki/LanguageFeatures#async-functions-experimental). This is because async-await is still in standardization process in ES7 and it is uncertain when it will be available natively. 
 
-```javascript
-timeout(milliseconds) => Promise
-```
-
-```javascript
-// Implementation
-
-```
+Quiver aims to remove dependency on Traceur or any ES6 transpiler once ES6 becomes implemented on Node.js. Therefore it is best to not rely on ES7 features that require longer period of transpiler dependency.
 
 ## promisifyMethod()
 
 ```javascript
-promisifyMethod(object, method) => promisifiedMethod
+promisifyMethod(object, method :: string) => promisifiedMethod
 ```
+
+Promisify an object method while retaining the original `this` binding.
 
 ```javascript
 // Implementation
-
+var promisifyMethod = (object, method) =>
+  promisify((...args) =>
+    object[method](...args))
 ```
 ## promisifyMethods()
 
 ```javascript
-promisifyMethods(object, methods) => promisifiedObject
+promisifyMethods(object, methods :: string[]) => promisifiedObject
 ```
+
+Promisify an object with some of its methods promisified. The promisified method names are specified as an array in the second argument. The returned object is created from `Object.create(object)`.
 
 ```javascript
 // Implementation
-
+var promisifyMethods = (object, methods) =>
+  methods.reduce((result, method) => {
+    result[method] = promisifyMethod(object, method)
+    return result
+  }, Object.create(object))
 ```
