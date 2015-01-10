@@ -66,21 +66,35 @@ Iterate through all subcomponents using an iteratee function.
 ### component.map()
 
 ```javascript
-function mapper(Component) => Component
+function mapper(component, mapTable) => Component
 
-component.map(mapper) => Component
+component.map(mapper, mapTable={}) => Component
 ```
+
+[Status: Unstable]
 
 Map all subcomponents by converting them into some other component. This is useful for component manipulation where we want to manipulate a component together with its subcomponents. The result of the map will return a new copy of the component containing the mapped subcomponents. The original component _should_ remain the same after mapping.
 
 For example, let's say if we want to add a debug middleware to a component and all its subcomponents. We can use `.map()` to do something similar as follow:
 
 ```javascript
-// Example
 var debuggableComponent = component =>
-  component.map(debuggableComponent)
-    .middleware(debugMiddleware)
+  component.map(subComponent =>
+    subComponent.middleware(debugMiddleware))
+  .middleware(debugMiddleware)
 ```
+
+The second argument `mapTable` passed to the mapper function is a mapping table that keep tracks mapping between the original component and mapped component. This is so that if a subcomponent is referenced multiple times at different places, the map table information will allow the component mapper to map that subcomponent into the same mapped instance.
+
+The following example adds a debug middleware to all nested subcomponents of a component:
+
+```javascript
+var nestedDebuggableComponent = (component, mapTable={}) =>
+  component.map(nestedDebuggableComponent, mapTable)
+  .middleware(debugMiddleware)
+```
+
+The map table is forwarded to `component.map()`, which is then forwarded to the mapper function again. The same `mapTable` is forwarded recursively to every nested subcomponents, but the mapper function is called only once for each unique component.
 
 ### component.clone()
 
