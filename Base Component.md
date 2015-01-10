@@ -18,6 +18,8 @@ The Quiver component system is made of instances of `Component`. The `Component`
 
 The `Component` base class provides various methods to manipulate its subcomponent graphs, including ways to create new and distinct copies of component graph.
 
+The component system currently do _not_ support cyclic component graph. Creating cycling components might cause infinite loop. Runtime checks will be added in near future to raise errors when cyclic component graph is detected.
+
 ## Class Overview
 
 ```javascript
@@ -131,6 +133,8 @@ component.fork(forkTable={}) => Component
 ```
 
 Creates a copy of a component together with all its subcomponents. The forked component have different identity from the original component and thus both can be loaded at the same time with no interference.
+
+Viewing it as a graph, `component.fork()` returns a new graph that has the same structure as the original graph, that can then be modified independently.
 
 An optional fork table can be passed in to allow the forked component to share the same forked subcomponent from other component. It is the same as the map table used in `component.map()`.
 
