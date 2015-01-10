@@ -8,7 +8,8 @@
 
 ## Component Constructs
 
-  - [Base Components](Base-Components)
+  - [Base Component](Base-Component)
+  - [Extensible Component](Extensible-Component)
   - [Handler Components](Handler-Components)
   - [Filter Components](Filter-Components)
   - [Middleware Components](Middleware-Components)
