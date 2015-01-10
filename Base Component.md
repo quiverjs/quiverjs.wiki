@@ -142,6 +142,13 @@ Implements [abstract subcomponents](Abstract-Component) by providing an table co
 
 ### component.doMap()
 
+```javascript
+// protected
+component.doMap(target, mapper, mapTable)
+```
+
+For Component subclasses that contain subcomponents at custom location, they are required to override this method to call the map its subcomponents using the mapper provided.
+
 ## Extensible Component
 
 ```javascript
