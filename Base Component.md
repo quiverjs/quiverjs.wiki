@@ -1,5 +1,3 @@
-## Component
-
 ```javascript
 class Component {
   constructor(options={})
@@ -148,34 +146,3 @@ component.doMap(target, mapper, mapTable)
 ```
 
 For Component subclasses that contain subcomponents at custom location, they are required to override this method to call the map its subcomponents using the mapper provided.
-
-## Extensible Component
-
-```javascript
-class ExtensibleComponent extends Component {
-  constructor(options={})
-
-  toExtendMiddleware() => HandleableMiddlewareFunc
-
-  addMiddleware(middlewareComponent) => this
-
-  middleware(middlewareComponent) => this
-
-  get middlewareComponents :: MiddlewareComponent[]
-
-  inputHandler(handlerComponent, configKey, options={}) => this
-
-  inputHandlers(handlerMap) => this
-
-  configOverride(overrideMap) => this
-
-  configAlias(aliasMap) => this
-}
-```
-
-### extensibleComponent.toExtendMiddleware()
-
-### extensibleComponent.addMiddleware()
-### extensibleComponent.middleware()
-
-### extensibleComponent.middlewareComponents
