@@ -1,23 +1,15 @@
-Quiver Documentation
-====================
+Quiver API Documentation
+========================
 
 ## Overview
 
-This documentation wiki is currently being actively developed. For a quick overview of Quiver, check out the [repository home](..).
+For a quick overview of Quiver, refer to the [repository README](..).
 
-## Currently Completed Articles
+## Table of Contents
 
   - [Architecture Constructs](Architecture-Constructs)
-  - [Streamable](Streamable)
-  - [Component-System](Component-System)
-  - [Stream Utilities](Stream-Utilities)
-  - [File Streams](File-Streams)
-
-## TODO
-
+  - [Component System](Component-System)
+  - [Core Libraries](Core-Libraries)
+  - [Core Components](Core-Components)
   - [Protocols](Protocols)
   - [Build System](Build-System)
-  - [Application Phases](Application-Phases)
-  - [Component Privatization](Component-Privatization)
-  - [Bundle Component](Bundle-Component)
-  - [Abstract Components](Abstract-Components)
