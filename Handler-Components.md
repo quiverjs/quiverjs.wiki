@@ -8,7 +8,7 @@
 
 ## Introduction
 
-The handler component classes wraps around different types of handler and eventually convert them into [handleable builders](Architecture-Constructs#handleable-builder). The handler component classes also extend from [ExtensibleHandler](Base-Components#extensible-handler), making them easily extensible with middleware components.
+The handler component classes wraps around different types of handler and eventually convert them into [handleable builders](Architecture-Constructs#handleable-builder). The handler component classes extends from [`ExtensibleHandler`](#extensible-handler), making them easily extensible with middleware components.
 
 ## Handler Component
 
@@ -20,7 +20,7 @@ interface HandlerComponent {
 }
 ```
 
-## ExtensibleHandler
+## Extensible Handler
 
 ```javascript
 class ExtensibleHandler extends ExtensibleComponent {
