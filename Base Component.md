@@ -71,7 +71,7 @@ function mapper(component, mapTable) => Component
 component.map(mapper, mapTable={}) => Component
 ```
 
-[Status: Unstable]
+[Status: Experimental]
 
 Map all subcomponents by converting them into some other component. This is useful for component manipulation where we want to manipulate a component together with its subcomponents. The result of the map will return a new copy of the component containing the mapped subcomponents. The original component _should_ remain the same after mapping.
 
@@ -98,9 +98,39 @@ The map table is forwarded to `component.map()`, which is then forwarded to the 
 
 ### component.clone()
 
+```javascript
+component.clone() => Component
+```
+
+Creates a copy of a component that has a different ID. The cloning is done by simply `Object.create(component)` and assigning a new ID to it. The cloned component share the same subcomponents as the original. To create a complete copy of a component together with all its subcomponents, use `component.fork()`.
+
 ### component.fork()
 
+```javascript
+component.fork(forkTable={}) => Component
+```
+
+Creates a copy of a component together with all its subcomponents. The forked component have different identity from the original component and thus both can be loaded at the same time with no interference.
+
+An optional fork table can be passed in to allow the forked component to share the same forked subcomponent from other component. It is the same as the map table used in `component.map()`.
+
 ### component.factory()
+
+```javascript
+function componentFactory() => Component
+
+component.factory() => componentFactory
+```
+
+Returns a function that creates a forked instance of the component every time it is called. This is often used when exporting a component to be used by third parties. Since every call to the factory function will return a different copy of the component, the component library can safely be used and modified by multiple users without them interfering with each others.
+
+```javascript
+// Original component is private and not exported
+var customComponent = simpleHandler(...)
+
+// Export factory function that makes a copy of the original component
+export var makeCustomComponent = customComponent.factory()
+```
 
 ### component.implement()
 
