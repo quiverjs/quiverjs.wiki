@@ -1,7 +1,7 @@
 ## Libraries
 
   - [Core](Core)
-  - [Errors](Errors)
+  - [Error](Error)
   - [Promises](Promises)
   - [Object](Object)
   - [Stream Utilities](Stream-Utilities)
