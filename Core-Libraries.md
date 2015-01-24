@@ -3,7 +3,7 @@
   - [Core](Core)
   - [Errors](Errors)
   - [Promises](Promises)
-  - [Object Copying](Object-Copying)
+  - [Object](Object)
   - [Stream Utilities](Stream-Utilities)
   - [File Streams](File-Streams)
   - [HTTP Core](HTTP-Core)
