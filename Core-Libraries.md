@@ -6,7 +6,7 @@
   - [Object](Object)
   - [Stream Utilities](Stream-Utilities)
   - [File Streams](File-Streams)
-  - [HTTP Core](HTTP-Core)
+  - [HTTP](HTTP)
 
 ## NPM Packages
 
