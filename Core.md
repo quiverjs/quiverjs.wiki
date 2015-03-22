@@ -4,11 +4,11 @@
 $ npm install quiver
 ```
 
-The [`quiver`](https://github.com/quiverjs/quiver-core) package is a meta npm package that includes the core quiver packages up to the `quiver-component` package. The main rational for `quiver-core` is to make it easy to install and manage versions of Quiver library packages by simply npm install the latest `quiver-core` package.
+The [`quiver`](https://github.com/quiverjs/quiver-core) package is a meta npm package that includes the core quiver packages up to the `quiver-component` package. The main rational for `quiver-core` is to make it easy to install and manage versions of Quiver library packages by simply npm install the latest `quiver` package.
 
 ## Core Subpackages
 
-Instead of requiring individual Quiver packages directly, users should load the modules at the subpath of `quiver-core`. For example, the `quiver-component` package can be loaded from `quiver-core/component`.
+Instead of requiring individual Quiver packages directly, users should load the modules at the subpath of `quiver`. For example, the `quiver-component` package can be loaded from `quiver/component`.
 
   - [`quiver-error`](Error) -> `quiver/error`
   - `quiver-object` -> `quiver/object`
