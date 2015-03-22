@@ -10,11 +10,11 @@ The [`quiver`](https://github.com/quiverjs/quiver-core) package is a meta npm pa
 
 Instead of requiring individual Quiver packages directly, users should load the modules at the subpath of `quiver-core`. For example, the `quiver-component` package can be loaded from `quiver-core/component`.
 
-  - [`quiver-error`](Error) -> `quiver-core/error`
-  - `quiver-object` -> `quiver-core/object`
-  - [`quiver-promise`](Promises) -> `quiver-core/promise`
-  - `quiver-stream-channel` -> `quiver-core/stream-channel`
-  - [`quiver-stream-util`](Stream-Utilities) -> `quiver-core/stream-util`
-  - [`quiver-file-stream`](File-Streams) -> `quiver-core/file-stream`
-  - `quiver-simple-handler` -> `quiver-core/simple-handler`
-  - [`quiver-component`](Component-System) -> `quiver-core/component`
+  - [`quiver-error`](Error) -> `quiver/error`
+  - `quiver-object` -> `quiver/object`
+  - [`quiver-promise`](Promises) -> `quiver/promise`
+  - `quiver-stream-channel` -> `quiver/stream-channel`
+  - [`quiver-stream-util`](Stream-Utilities) -> `quiver/stream-util`
+  - [`quiver-file-stream`](File-Streams) -> `quiver/file-stream`
+  - `quiver-simple-handler` -> `quiver/simple-handler`
+  - [`quiver-component`](Component-System) -> `quiver/component`
