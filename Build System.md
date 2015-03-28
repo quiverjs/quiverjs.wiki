@@ -6,7 +6,7 @@ If you just want to try out Quiver quickly, you can write your test code in ES6 
 
 ```bash
 $ npm install -g traceur
-$ npm install quiver-core
+$ npm install quiver
 ```
 
 After the installation your scripts can be run with `traceur` instead of `node`.

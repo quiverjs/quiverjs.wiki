@@ -12,7 +12,7 @@
 
 ### Library Packages
 
-  - [`quiver-core`](Core)
+  - [`quiver`](Core)
   - [`quiver-error`](Errors)
   - [`quiver-object`](https://github.com/quiverjs/object)
   - [`quiver-promise`](Promises)
